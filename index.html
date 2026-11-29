@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:120px;overflow-x:hidden;position:relative}
+body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:90px;overflow-x:hidden;position:relative}
 .bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px 320px at 8% 5%,rgba(168,85,247,.55),transparent 60%),radial-gradient(520px 360px at 92% 28%,rgba(236,72,153,.45),transparent 60%),radial-gradient(650px 420px at 50% 95%,rgba(124,58,237,.5),transparent 60%);animation:glowMove 8s ease-in-out infinite}
 @keyframes glowMove{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .light-beam{position:fixed;top:0;left:-30%;width:32%;height:100%;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),rgba(236,72,153,.35),transparent);filter:blur(8px);animation:beam 3.2s linear infinite}
@@ -21,163 +21,466 @@ body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:120px;overf
 @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(236,72,153,.6);transform:scale(1)}50%{box-shadow:0 0 0 28px rgba(236,72,153,0);transform:scale(1.06)}100%{box-shadow:0 0 0 0 rgba(236,72,153,0);transform:scale(1)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 .fade{animation:fadeUp .7s ease both}.fade2{animation:fadeUp .7s .12s ease both}.fade3{animation:fadeUp .7s .25s ease both}.fade4{animation:fadeUp .7s .38s ease both}
-.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:rgba(10,10,24,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(168,85,247,.3)}
-.topbar b{letter-spacing:1px;font-size:13px;color:#aaa}.topbar b span{color:#fff}
-.countdown{background:#ec4899;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900}
-.header-tabs{position:relative;z-index:2;display:flex;gap:8px;padding:12px 15px}
-.header-tabs button{flex:1;padding:12px;border-radius:20px;border:0;font-weight:800;letter-spacing:1px;cursor:pointer}
-.tab-active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;box-shadow:0 0 22px rgba(236,72,153,.65)}.tab-off{background:rgba(26,26,46,.9);color:#aaa}
-.hero{position:relative;z-index:2;margin:0 15px 14px;border-radius:26px;overflow:hidden;height:370px;background:linear-gradient(160deg,#2e1065,#7c3aed,#05050d);border:1px solid rgba(236,72,153,.55);box-shadow:0 0 40px rgba(168,85,247,.55)}
-.hero::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:heroShine 2.6s ease-in-out infinite;z-index:1}
-@keyframes heroShine{0%{left:-100%}60%,100%{left:150%}}
-.hero img{width:100%;height:100%;object-fit:cover;opacity:.88}
-.hero-text{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,#05050d);z-index:2}
-.hero-text h1{font-size:40px;margin:0;letter-spacing:2px;text-shadow:0 0 22px rgba(236,72,153,.9)}.hero-text h1 span{color:#e879f9}
-.hero-text p{color:#d8b4fe;margin:6px 0;font-size:14px}
-.pill{display:inline-block;background:#ec4899;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:800;box-shadow:0 0 16px rgba(236,72,153,.85)}
-.canal-btn{display:inline-block;margin-top:10px;background:#fff;color:#000;padding:11px 18px;border-radius:20px;font-weight:900;text-decoration:none;font-size:13px}
-.info{position:relative;z-index:2;display:flex;gap:10px;padding:0 15px;overflow:auto;scrollbar-width:none}.info::-webkit-scrollbar{display:none}
-.info div{background:rgba(21,16,38,.92);border:1px solid #4c1d95;border-radius:16px;padding:12px;min-width:132px;text-align:center;font-size:13px}
-.search{position:relative;z-index:2;margin:15px}
-.search input{width:100%;padding:13px;border-radius:18px;border:1px solid #a855f7;background:#151026;color:#fff;font-size:15px;outline:none;margin:4px 0}
-.toolbar{display:flex;gap:8px;margin:0 15px 10px;position:relative;z-index:2}
-.toolbar button{flex:1;padding:10px;border-radius:16px;border:1px solid #4c1d95;background:#1a1a2e;color:#c4b5fd;font-weight:800;cursor:pointer;font-size:12px}
-.toolbar button.active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff}
-.carousel-wrap{position:relative;z-index:2}.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 15px 15px;scrollbar-width:none}.carousel::-webkit-scrollbar{display:none}
-.card{flex:0 0 86%;max-width:330px;scroll-snap-align:center;background:linear-gradient(160deg,#2e1065,#120a24 60%,#0a0a1a);border-radius:24px;padding:2px;text-align:left;box-shadow:0 12px 32px rgba(124,58,237,.5);position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:-50%;background:conic-gradient(transparent,transparent,transparent,#a855f7,#ec4899,transparent);animation:rotateBorder 3.5s linear infinite;z-index:0}
-@keyframes rotateBorder{to{transform:rotate(360deg)}}
-.card-inner{position:relative;z-index:1;background:linear-gradient(160deg,#2e1065,#120a24 60%,#0a0a1a);border-radius:22px;padding:16px}
-.card-top{display:flex;justify-content:space-between;align-items:start}.card-top .icon{width:44px;height:44px;background:rgba(255,255,255,.08);border:1px solid #a855f7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
-.fav-btn{background:rgba(0,0,0,.5);border:1px solid #ec4899;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
-.fav-btn.on{background:#ec4899}
-.stock{font-size:12px;font-weight:800;margin-top:6px}.stock.ok{color:#22c55e}.stock.low{color:#facc15}
-.card video{width:100%;border-radius:16px;height:210px;object-fit:cover;background:#000;margin-top:12px;border:1px solid rgba(255,255,255,.15)}
-.card img{width:100%;border-radius:16px;height:210px;object-fit:cover;background:#000;margin-top:12px;border:1px solid rgba(255,255,255,.15)}
-.card h3{margin:12px 0 6px;font-size:23px;text-shadow:0 0 12px rgba(236,72,153,.6)}.card p{font-size:13px;color:#c4b5fd;margin:0;min-height:32px;line-height:1.4}
-.check{font-size:13px;color:#d8b4fe;margin:12px 0;line-height:1.9}.check span{color:#22c55e;font-weight:900}
-.price{color:#fff;font-weight:900;font-size:14px;margin:8px 0}.price b{font-size:29px;color:#e879f9;text-shadow:0 0 16px rgba(236,72,153,.7)}.stars{color:#facc15;font-size:13px}
-.arrow{position:absolute;top:44%;width:38px;height:38px;border-radius:50%;background:#fff;color:#000;border:0;font-size:20px;font-weight:900;z-index:5;cursor:pointer}.arrow.left{left:8px}.arrow.right{right:8px}
-.dots{text-align:center;color:#a78bfa;font-size:13px;position:relative;z-index:2}
-button.commander{background:linear-gradient(90deg,#c084fc,#ec4899);border:0;color:#fff;padding:15px;border-radius:18px;width:100%;font-weight:900;letter-spacing:1px;cursor:pointer;margin-top:10px;font-size:14px;box-shadow:0 0 22px rgba(236,72,153,.5);animation:btnPulse 2s infinite}
-@keyframes btnPulse{0%,100%{box-shadow:0 0 10px rgba(236,72,153,.4)}50%{box-shadow:0 0 28px rgba(236,72,153,.9)}}
-button.add-cart{background:#fff;color:#000;border:0;padding:14px;border-radius:18px;width:100%;font-weight:900;cursor:pointer;margin-top:8px}
-button:active{transform:scale(.98)}
-button:disabled{opacity:.6}
-.variant-box{margin:12px 0 0;background:#0a0a1a;border:1px solid #4c1d95;border-radius:14px;padding:10px}.variant-box label{font-size:12px;color:#c4b5fd;font-weight:800;letter-spacing:1px}
-.variant-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{padding:8px 11px;border-radius:20px;border:1px solid #4c1d95;background:#1a1a2e;color:#c4b5fd;font-size:12px;font-weight:800;cursor:pointer}.chip.active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border-color:#fff;box-shadow:0 0 12px rgba(236,72,153,.7)}
+
+/* ===== TOPBAR ===== */
+.topbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(8,6,20,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(168,85,247,.35)}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#a855f7,#ec4899);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 18px rgba(236,72,153,.5)}
+.logo-text{line-height:1.15}
+.logo-text b{font-size:15px;letter-spacing:1.5px;display:block}
+.logo-text span{font-size:10px;color:#c4b5fd;letter-spacing:2px}
+.status-pill{background:rgba(34,197,94,.15);border:1px solid #22c55e;color:#4ade80;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:6px}
+.status-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 8px #22c55e}
+
+/* ===== TABS ===== */
+.header-tabs{position:relative;z-index:2;display:flex;gap:8px;padding:12px 14px}
+.header-tabs button{flex:1;padding:11px 8px;border-radius:18px;border:0;font-weight:800;letter-spacing:.5px;cursor:pointer;font-size:12px}
+.tab-active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;box-shadow:0 0 20px rgba(236,72,153,.55)}
+.tab-off{background:rgba(26,26,46,.9);color:#aaa;border:1px solid rgba(76,29,149,.5)}
+
+/* ===== HERO ===== */
+.hero{position:relative;z-index:2;margin:0 14px 14px;border-radius:22px;overflow:hidden;height:210px;background:linear-gradient(160deg,#2e1065,#7c3aed,#05050d);border:1px solid rgba(236,72,153,.45);box-shadow:0 0 36px rgba(168,85,247,.4)}
+.hero img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:linear-gradient(transparent 20%,rgba(5,5,13,.92))}
+.hero-text h1{font-size:26px;margin:0 0 4px;letter-spacing:1px;text-shadow:0 0 18px rgba(236,72,153,.8)}
+.hero-text h1 span{color:#e879f9}
+.hero-text p{color:#d8b4fe;margin:0 0 10px;font-size:12px}
+.canal-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;padding:9px 16px;border-radius:18px;font-weight:800;text-decoration:none;font-size:12px;box-shadow:0 0 16px rgba(236,72,153,.5);width:fit-content}
+
+/* ===== INFO ROW ===== */
+.info{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px;margin-bottom:6px}
+.info div{background:rgba(21,16,38,.95);border:1px solid rgba(124,58,237,.45);border-radius:14px;padding:10px 6px;text-align:center;font-size:11px;line-height:1.35}
+.info div b{display:block;margin-top:3px;color:#e9d5ff;font-size:11px}
+.info .ico{font-size:16px;margin-bottom:2px}
+
+/* ===== SEARCH + TOOLBAR ===== */
+.search{position:relative;z-index:2;margin:12px 14px 8px}
+.search input{width:100%;padding:13px 16px 13px 42px;border-radius:16px;border:1px solid rgba(168,85,247,.5);background:#12101f;color:#fff;font-size:14px;outline:none}
+.search::before{content:"🔍";position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.7}
+.toolbar{display:flex;gap:8px;margin:0 14px 12px;position:relative;z-index:2}
+.toolbar button{flex:1;padding:10px 6px;border-radius:14px;border:1px solid rgba(76,29,149,.6);background:#1a1a2e;color:#c4b5fd;font-weight:800;cursor:pointer;font-size:11px}
+.toolbar button.active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border-color:transparent}
+
+/* ===== GRID 2 COLONNES ===== */
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 20px;position:relative;z-index:2}
+.card{background:linear-gradient(165deg,#1e1235 0%,#120a24 70%,#0a0a18);border-radius:18px;overflow:hidden;border:1px solid rgba(124,58,237,.4);box-shadow:0 8px 24px rgba(0,0,0,.4);position:relative}
+.card-media{position:relative;width:100%;aspect-ratio:1/1;background:#0a0a14;overflow:hidden}
+.card-media video,.card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.stock-badge{position:absolute;top:8px;left:8px;font-size:10px;font-weight:800;padding:4px 8px;border-radius:10px;z-index:3;backdrop-filter:blur(6px)}
+.stock-badge.ok{background:rgba(34,197,94,.85);color:#fff}
+.stock-badge.low{background:rgba(250,204,21,.9);color:#000}
+.fav-btn{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(236,72,153,.6);background:rgba(0,0,0,.55);color:#fff;font-size:15px;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center}
+.fav-btn.on{background:#ec4899;border-color:#fff}
+.card-body{padding:11px 11px 13px}
+.card h3{margin:0 0 4px;font-size:15px;letter-spacing:.3px;color:#f5e8ff}
+.card .desc{font-size:11px;color:#b8a0e0;margin:0 0 8px;line-height:1.35;min-height:28px}
+.check{font-size:11px;color:#c4b5fd;margin:0 0 8px;line-height:1.55}
+.check span{color:#a78bfa;font-weight:900;margin-right:3px}
+.variant-box{margin:0 0 8px}
+.variant-box label{font-size:10px;color:#a78bfa;font-weight:800;letter-spacing:.5px;display:block;margin-bottom:5px}
+.variant-chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{padding:5px 7px;border-radius:10px;border:1px solid rgba(76,29,149,.7);background:#1a1a2e;color:#c4b5fd;font-size:10px;font-weight:800;cursor:pointer}
+.chip.active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border-color:transparent}
+.stars{color:#facc15;font-size:11px;margin:4px 0 2px}
+.price-line{font-size:12px;color:#ddd;margin:4px 0 8px}
+.price-line b{font-size:18px;color:#e879f9;text-shadow:0 0 12px rgba(236,72,153,.5)}
+button.add-cart,button.commander{width:100%;border:0;border-radius:12px;font-weight:900;cursor:pointer;font-size:12px;padding:10px 6px;letter-spacing:.3px}
+button.add-cart{background:#fff;color:#1a0a2e;margin-bottom:6px}
+button.commander{background:linear-gradient(90deg,#c084fc,#ec4899);color:#fff;box-shadow:0 0 14px rgba(236,72,153,.4)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55}
+
+/* ===== SECTIONS ===== */
+.section{position:relative;z-index:2;margin:14px;background:linear-gradient(160deg,#1e1033,#120a24);border:1px solid rgba(76,29,149,.6);border-radius:20px;padding:16px;box-shadow:0 0 22px rgba(124,58,237,.25)}
+.review{background:#0a0a1a;border:1px solid #333;padding:12px;border-radius:14px;margin:8px 0}
+.badge-avis{background:#22c55e;color:#fff;padding:3px 9px;border-radius:16px;font-size:11px;font-weight:800}
 input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #444;background:#1a1a2e;color:#fff;outline:none}
-.hidden{display:none}.section{position:relative;z-index:2;margin:15px;background:linear-gradient(160deg,#1e1033,#120a24);border:1px solid #4c1d95;border-radius:24px;padding:18px;box-shadow:0 0 26px rgba(124,58,237,.3)}
-.review{background:#0a0a1a;border:1px solid #333;padding:12px;border-radius:16px;margin:10px 0}.badge-avis{background:#22c55e;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:90;background:rgba(10,10,24,.92);backdrop-filter:blur(14px);border-top:1px solid rgba(168,85,247,.4);display:flex;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
-.bottom-nav button{flex:1;background:transparent;border:0;color:#aaa;font-size:11px;font-weight:800;cursor:pointer;padding:6px 0}
-.bottom-nav button.active{color:#e879f9}.bottom-nav button span{display:block;font-size:20px;margin-bottom:2px}
-.cart-float{position:fixed;bottom:72px;left:15px;right:15px;z-index:95;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border:0;padding:15px;border-radius:20px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 0 28px rgba(236,72,153,.75);display:none;animation:btnPulse 2s infinite}
-.cart-modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;display:none;align-items:end}.cart-box{background:#120a24;width:100%;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px;padding-bottom:30px}
-.cart-item{display:flex;gap:10px;background:#1e1033;border:1px solid #4c1d95;border-radius:16px;padding:10px;margin:10px 0;align-items:center}.cart-item img,.cart-item video{width:60px;height:60px;object-fit:cover;border-radius:10px}
-.qty-btn{background:#a855f7;color:#fff;border:0;width:30px;height:30px;border-radius:8px;font-weight:900;cursor:pointer;font-size:16px}
-#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:#22c55e;color:#fff;padding:12px 18px;border-radius:20px;font-weight:900;z-index:300;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 0 20px rgba(34,197,94,.6);white-space:nowrap}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:90;background:rgba(8,6,20,.95);backdrop-filter:blur(16px);border-top:1px solid rgba(168,85,247,.35);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav button{flex:1;background:transparent;border:0;color:#888;font-size:10px;font-weight:700;cursor:pointer;padding:6px 0}
+.bottom-nav button.active{color:#e879f9}
+.bottom-nav button span{display:block;font-size:20px;margin-bottom:2px}
+.cart-badge{position:absolute;top:2px;right:calc(20% - 8px);background:#ec4899;color:#fff;font-size:10px;font-weight:900;min-width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center}
+
+/* ===== CART ===== */
+.cart-float{position:fixed;bottom:78px;left:14px;right:14px;z-index:95;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border:0;padding:14px;border-radius:18px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 0 26px rgba(236,72,153,.7);display:none}
+.cart-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:none;align-items:end}
+.cart-box{background:#120a24;width:100%;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px;padding-bottom:30px}
+.cart-item{display:flex;gap:10px;background:#1e1033;border:1px solid #4c1d95;border-radius:14px;padding:10px;margin:10px 0;align-items:center}
+.cart-item img,.cart-item video{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.qty-btn{background:#a855f7;color:#fff;border:0;width:28px;height:28px;border-radius:8px;font-weight:900;cursor:pointer;font-size:15px}
+.pay-title{font-size:13px;font-weight:900;letter-spacing:1px;margin:14px 0 8px;color:#e879f9}
+.pay-row{display:flex;gap:8px}
+.pay-btn{flex:1;padding:13px 6px;border-radius:14px;border:1px solid #4c1d95;background:#1a1a2e;color:#fff;font-weight:900;cursor:pointer;font-size:12px}
+.pay-btn.active{background:linear-gradient(90deg,#a855f7,#ec4899);border-color:#fff}
+.pay-box{background:#0a0a1a;border:1px solid #4c1d95;border-radius:14px;padding:12px;margin-top:8px;font-size:13px;line-height:1.55}
+.pay-box b{color:#e879f9}
+.addr-box{background:#000;border:1px dashed #a855f7;border-radius:10px;padding:10px;word-break:break-all;font-size:12px;color:#fff;margin:8px 0}
+.copy-btn{background:#fff;color:#000;border:0;padding:11px;border-radius:12px;width:100%;font-weight:900;cursor:pointer;margin-top:6px}
+.warn{background:rgba(250,204,21,.12);border:1px solid #facc15;border-radius:12px;padding:10px;margin-top:10px;font-size:12px;line-height:1.5;color:#fde68a}
+.qr-wrap{background:#fff;border-radius:16px;padding:12px;text-align:center;margin:10px 0}
+.qr-wrap img{width:180px;height:180px;max-width:100%}
+.qr-wrap p{color:#000;font-weight:900;margin:6px 0 0;font-size:12px}
+.order-head{display:flex;justify-content:space-between;align-items:center;background:#1e1033;border:1px solid #a855f7;border-radius:12px;padding:9px 11px;margin-top:8px;font-size:12px}
+.order-head b{color:#e879f9}
+.wallet-tg{background:linear-gradient(135deg,#0088cc,#00c6ff);border:0;color:#fff;padding:14px;border-radius:14px;width:100%;font-weight:900;cursor:pointer;font-size:13px;margin-top:8px}
+.tournee-row{display:flex;gap:8px;margin-top:8px}
+.tournee-btn{flex:1;padding:12px 4px;border-radius:14px;border:1px solid #4c1d95;background:#1a1a2e;color:#fff;font-weight:900;cursor:pointer;font-size:13px}
+.tournee-btn.active{background:linear-gradient(90deg,#a855f7,#ec4899);border-color:#fff}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:#22c55e;color:#fff;padding:11px 16px;border-radius:18px;font-weight:900;z-index:300;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #successBox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:400;display:none;align-items:center;justify-content:center;padding:20px}
-#successBox .inner{background:#120a24;border:1px solid #22c55e;border-radius:24px;padding:24px;text-align:center;max-width:360px;width:100%}
-.pay-title{font-size:14px;font-weight:900;letter-spacing:1px;margin:14px 0 8px;color:#e879f9}
-.pay-row{display:flex;gap:8px}
-.pay-btn{flex:1;padding:14px 8px;border-radius:16px;border:1px solid #4c1d95;background:#1a1a2e;color:#fff;font-weight:900;cursor:pointer;font-size:13px}
-.pay-btn.active{background:linear-gradient(90deg,#a855f7,#ec4899);border-color:#fff;box-shadow:0 0 16px rgba(236,72,153,.7)}
-.pay-box{background:#0a0a1a;border:1px solid #4c1d95;border-radius:16px;padding:14px;margin-top:10px;font-size:13px;line-height:1.6}
-.pay-box b{color:#e879f9}
-.addr-box{background:#000;border:1px dashed #a855f7;border-radius:12px;padding:10px;word-break:break-all;font-size:12px;color:#fff;margin:8px 0}
-.copy-btn{background:#fff;color:#000;border:0;padding:11px;border-radius:12px;width:100%;font-weight:900;cursor:pointer;margin-top:6px}
-.warn{background:rgba(250,204,21,.12);border:1px solid #facc15;border-radius:12px;padding:10px;margin-top:10px;font-size:12px;line-height:1.6;color:#fde68a}
-.qr-wrap{background:#fff;border-radius:18px;padding:14px;text-align:center;margin:10px 0}
-.qr-wrap img{width:200px;height:200px;max-width:100%}
-.qr-wrap p{color:#000;font-weight:900;margin:8px 0 0;font-size:13px}
-.order-head{display:flex;justify-content:space-between;align-items:center;background:#1e1033;border:1px solid #a855f7;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:12px}
-.order-head b{color:#e879f9;font-size:14px}
-.wallet-tg{background:linear-gradient(135deg,#0088cc,#00c6ff);border:0;color:#fff;padding:15px;border-radius:16px;width:100%;font-weight:900;cursor:pointer;font-size:14px;margin-top:10px;box-shadow:0 0 18px rgba(0,136,204,.6)}
-.tournee-row{display:flex;gap:8px;margin-top:8px}
-.tournee-btn{flex:1;padding:14px 6px;border-radius:16px;border:1px solid #4c1d95;background:#1a1a2e;color:#fff;font-weight:900;cursor:pointer;font-size:14px}
-.tournee-btn.active{background:linear-gradient(90deg,#a855f7,#ec4899);border-color:#fff;box-shadow:0 0 16px rgba(236,72,153,.7)}
+#successBox .inner{background:#120a24;border:1px solid #22c55e;border-radius:22px;padding:22px;text-align:center;max-width:340px;width:100%}
+.hidden{display:none}
+
+/* BONUS */
+.daily-bonus{margin:14px;padding:18px;border-radius:20px;background:linear-gradient(145deg,#2e1065,#120a24);border:1px solid #c084fc;box-shadow:0 0 22px rgba(168,85,247,.25);text-align:center;color:#fff;position:relative;z-index:2}
+.daily-bonus h2{color:#e879f9;margin:0 0 8px;font-size:18px}
+.daily-bonus p{color:#d8b4fe;font-size:12px}
+.bonus-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:14px 0}
+.bonus-day{padding:10px 2px;background:#1a1a2e;border:1px solid #4c1d95;border-radius:10px;font-size:10px;color:#c4b5fd}
+.bonus-day.done{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff}
+.bonus-progress{height:8px;background:#090914;border-radius:20px;overflow:hidden;margin:12px 0}
+.bonus-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a855f7,#ec4899);transition:width .4s}
+.bonus-button{width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:900;font-size:13px;cursor:pointer}
+.bonus-button:disabled{opacity:.55;cursor:default}
+
+/* PUB */
+.pub-section{padding:16px;color:#fff;background:rgba(12,16,27,.9);border-radius:18px;margin:14px;position:relative;z-index:2}
+.pub-section h2{text-align:center;font-size:18px;margin-bottom:16px}
+.pub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pub-card{background:#171d2d;border:1px solid #244caa;border-radius:16px;padding:12px 8px;text-align:center}
+.pub-card img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #168cff}
+.pub-card h3{font-size:14px;margin:8px 0}
+.pub-card button{width:100%;padding:10px 4px;border:none;border-radius:24px;background:linear-gradient(90deg,#168cff,#064bdc);color:#fff;font-weight:bold;font-size:12px;cursor:pointer}
+
+/* VIP */
+.vip-button{background:linear-gradient(135deg,#963ee9,#5716a5);color:#fff;border:1px solid #bd8aff;border-radius:20px;padding:10px 18px;font-weight:bold;cursor:pointer;box-shadow:0 0 14px #913cff66;letter-spacing:1px;margin:10px auto;display:block}
+.vip-overlay{display:none;position:fixed;inset:0;background:#080510ed;z-index:99999;align-items:center;justify-content:center;padding:18px}
+.vip-overlay.active{display:flex}
+.vip-login{position:relative;width:100%;max-width:340px;padding:30px 22px;text-align:center;color:#fff;background:#171020;border:1px solid #9a55e8;border-radius:16px}
+.vip-close{position:absolute;right:12px;top:8px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+.vip-crown{font-size:38px;color:#bd8aff}
+.vip-login input{width:100%;padding:13px;margin:12px 0;border:1px solid #7541a5;border-radius:9px;background:#0e0a14;color:#fff;text-align:center}
+.vip-submit{width:100%;padding:13px;color:#fff;background:linear-gradient(135deg,#963ee9,#5716a5);border:none;border-radius:9px;font-weight:bold;cursor:pointer}
+.vip-message{min-height:16px;color:#ff7777;font-size:12px}
+.vip-content{width:min(94%,620px);margin:24px auto;padding:18px;color:#fff;background:#130d1c;border:1px solid #9145d6;border-radius:16px;position:relative;z-index:2}
+.vip-header{display:flex;justify-content:space-between;align-items:center;color:#c99aff;font-weight:bold;letter-spacing:2px}
+.vip-tag{padding:5px 9px;border:1px solid #9145d6;border-radius:16px;font-size:10px}
+.vip-subtitle{color:#b6a9c5}
+.vip-tabs{display:flex;gap:6px;margin:18px 0}
+.vip-tab{flex:1;padding:10px 4px;color:#fff;background:#251832;border:1px solid #55316f;border-radius:9px;cursor:pointer;font-size:12px}
+.vip-tab.active{background:#792dc0;border-color:#c18aff}
+.vip-banner{padding:22px 14px;text-align:center;border-radius:12px;background:linear-gradient(135deg,#40205b,#170e25);border:1px solid #7541a5}
+.vip-banner span{color:#d5b0ff;letter-spacing:3px;font-size:11px}
+.vip-banner h3{font-size:22px;letter-spacing:3px}
+.vip-item{display:flex;gap:12px;padding:14px;margin:10px 0;background:#241832;border-radius:10px}
+.vip-item>span{color:#c18aff;font-size:20px}
+.vip-item p{color:#b6a9c5;margin:0}
+.vip-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.vip-photo-card{min-width:0;padding:7px;background:#241832;border:1px solid #7541a5;border-radius:10px;text-align:center}
+.vip-photo-card img{display:block;width:100%;height:90px;object-fit:cover;border-radius:7px;margin-bottom:6px}
+.vip-photo-card strong{font-size:11px;color:#d5b0ff}
+.vip-contact{margin-top:18px;padding:14px;background:#241832;border:1px solid #7541a5;border-radius:12px;text-align:center}
+.vip-telegram,.vip-offer{display:block;width:100%;padding:12px 8px;margin-top:10px;border-radius:9px;color:#fff;text-decoration:none;font-weight:bold;font-size:12px;text-align:center;background:linear-gradient(135deg,#963ee9,#5716a5);border:1px solid #bd8aff}
+.vip-offer{background:linear-gradient(135deg,#583080,#301449)}
+.vip-exit{margin-top:18px}
 </style>
 </head>
 <body>
-<div class="bg-glow"></div><div class="light-beam"></div><div id="toast">✅ Ajouté !</div>
-<div id="successBox"><div class="inner"><div style="font-size:50px">✅</div><h2 style="margin:10px 0">Commande copier !</h2><p id="successText" style="color:#c4b5fd;line-height:1.6"></p><p style="font-size:12px;color:#888">Le message est copié, tu as juste à appuyer sur ENVOYER chez @Simone750</p><button class="commander" onclick="closeSuccess()">OK, CONTINUER →</button></div></div>
-<div id="splash"><div class="splash-logo"></div><h1>SIMONE</h1><p>PARIS • 75 • LIVRAISON</p></div>
-<div class="header-tabs fade2"><button class="tab-active" onclick="showTab('home',this)">ACCUEIL</button><button class="tab-off" onclick="showTab('shopSec',this)">BOUTIQUE</button><button class="tab-off" onclick="showTab('avisSec',this)">AVIS</button></div>
+<div class="bg-glow"></div>
+<div class="light-beam"></div>
+<div id="toast">✅ Ajouté !</div>
+
+<div id="successBox">
+  <div class="inner">
+    <div style="font-size:46px">✅</div>
+    <h2 style="margin:8px 0">Commande copiée !</h2>
+    <p id="successText" style="color:#c4b5fd;line-height:1.55"></p>
+    <p style="font-size:12px;color:#888">Le message est copié, appuie sur ENVOYER chez @Simone750</p>
+    <button class="commander" onclick="closeSuccess()">OK, CONTINUER →</button>
+  </div>
+</div>
+
+<div id="splash">
+  <div class="splash-logo">♛</div>
+  <h1>SIMONE</h1>
+  <p>PARIS • 75 • LIVRAISON</p>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar fade">
+  <div class="logo-wrap">
+    <div class="logo-icon">♛</div>
+    <div class="logo-text">
+      <b>SIMONE PARIS</b>
+      <span>CBD • PARIS</span>
+    </div>
+  </div>
+  <div class="status-pill">
+    <span class="status-dot"></span>
+    11:00 - 23:00 Ouvert
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="header-tabs fade2">
+  <button class="tab-active" onclick="showTab('home',this)">ACCUEIL</button>
+  <button class="tab-off" onclick="showTab('shopSec',this)">BOUTIQUE</button>
+  <button class="tab-off" onclick="showTab('avisSec',this)">AVIS</button>
+</div>
+
 <div id="shop">
+  <!-- HERO -->
   <div class="hero fade2">
     <img src="sim .JPG" onerror="this.src='https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80'">
-    <div class="hero-text"><span class="pill">✨ SIMONE • PARIS ✨</span><h1><span></span></h1><p> &nbsp;&nbsp; &nbsp;&nbsp;  &nbsp;&nbsp; </p><a class="canal-btn" href="https://t.me/simoneparis75" target="_blank">📢 CANAL OFFICIEL →</a></div>
+    <div class="hero-text">
+      <h1>SIMONE <span>PARIS</span></h1>
+      <p>Qualité • Discrétion • Livraison Rapide</p>
+      <a class="canal-btn" href="https://t.me/simoneparis75" target="_blank">📢 CANAL OFFICIEL →</a>
+    </div>
   </div>
-  <div class="info fade3"><div>🕐 11:00 - 23:00<br><b>Ouvert</b></div><div>💶 Cash<br><b>Espèces</b></div><div>🪙 USDT TON<br><b>Crypto</b></div><div>🚀 Livraison<br><b>Rapide Paris</b></div></div>
+
+  <!-- INFO -->
+  <div class="info fade3">
+    <div><div class="ico">🕐</div>11:00-23:00<br><b>Ouvert</b></div>
+    <div><div class="ico">💶</div>Cash<br><b>Espèces</b></div>
+    <div><div class="ico">🪙</div>USDT TON<br><b>Crypto</b></div>
+    <div><div class="ico">🚀</div>Livraison<br><b>Rapide Paris</b></div>
+  </div>
+
+  <!-- HOME / PRODUITS -->
   <div id="home" class="tabSec">
-    <div class="search fade3"><input id="search" placeholder="🔍 Rechercher un produit..." oninput="render()"></div>
-    <div class="toolbar"><button id="btnAll" class="active" onclick="setFilter('all',this)">TOUS</button><button id="btnFav" onclick="setFilter('fav',this)">❤️ FAVORIS</button><button onclick="toggleSort()">🔃 TRIER : <span id="sortLabel">POPULAIRE</span></button></div>
-    <div class="carousel-wrap fade4"><button class="arrow left" onclick="scrollCar(-1)">‹</button><div id="products" class="carousel"></div><button class="arrow right" onclick="scrollCar(1)">›</button></div>
-    <div class="dots" id="dots">← Fais glisser pour voir tous les produits →</div>
-    <p id="empty" style="text-align:center;color:#aaa;padding:30px">Aucun produit.</p>
+    <div class="search fade3"><input id="search" placeholder="Rechercher un produit..." oninput="render()"></div>
+    <div class="toolbar">
+      <button id="btnAll" class="active" onclick="setFilter('all',this)">TOUS</button>
+      <button id="btnFav" onclick="setFilter('fav',this)">❤️ FAVORIS</button>
+      <button onclick="toggleSort()">🔃 <span id="sortLabel">POPULAIRE</span></button>
+    </div>
+
+    <div id="products" class="products-grid fade4"></div>
+    <p id="empty" style="text-align:center;color:#aaa;padding:24px;display:none">Aucun produit.</p>
   </div>
-  <div id="shopSec" class="tabSec hidden"><div class="section"><h2>🛍️ Boutique Telegram</h2><p style="color:#c4b5fd;font-size:14px">Choisis ton produit, choisis ton poids, ajoute au panier.</p><button class="commander" onclick="showTab('home',document.querySelectorAll('.header-tabs button')[0])">VOIR LES PRODUITS →</button></div></div>
-  <div id="avisSec" class="tabSec hidden"><div class="section"><h2>⭐ Avis Clients <span class="badge-avis" id="avgBadge2">4.9 / 5</span></h2><div id="reviews2"></div><h3 style="margin-top:20px">✍️ Laisser un avis</h3><input id="rName2" placeholder="Ton prénom"><select id="rStars2"><option value="5">⭐⭐⭐⭐⭐ - 5 étoiles</option><option value="4">⭐⭐⭐⭐ - 4 étoiles</option><option value="3">⭐⭐⭐ - 3 étoiles</option><option value="2">⭐⭐ - 2 étoiles</option><option value="1">⭐ - 1 étoile</option></select><textarea id="rText2" placeholder="Ton avis..."></textarea><button class="commander" onclick="addReview2()">PUBLIER MON AVIS</button></div></div>
-  <div class="section"><h2>⭐ Avis Clients <span class="badge-avis" id="avgBadge">4.9 / 5</span></h2><div id="reviews"></div><h3 style="margin-top:20px">✍️ Laisser un avis</h3><input id="rName" placeholder="Ton prénom"><select id="rStars"><option value="5">⭐⭐⭐⭐⭐ - 5 étoiles</option><option value="4">⭐⭐⭐⭐ - 4 étoiles</option><option value="3">⭐⭐⭐ - 3 étoiles</option><option value="2">⭐⭐ - 2 étoiles</option><option value="1">⭐ - 1 étoile</option></select><textarea id="rText" placeholder="Ton avis..."></textarea><button class="commander" onclick="addReview()">PUBLIER MON AVIS</button></div>
-  <div class="section"><h2>ℹ️ INFO</h2><p style="color:#c4b5fd;font-size:14px;line-height:1.7">💶 ESPECES - 50minimum à la livraison<br>📍Livrons à domicile choisissez une tournée et votre commande sera livree a l'heure.<br>🪙 USDT TON - 200minimum paiement avant envoi<br>📦 Nous expédions discrètement par colis avec des transporteurs de confiance en point relais.<br>☎️ SEUL CONTACT @simone750</p></div>
+
+  <div id="shopSec" class="tabSec hidden">
+    <div class="section">
+      <h2>🛍️ Boutique Telegram</h2>
+      <p style="color:#c4b5fd;font-size:14px">Choisis ton produit, ton poids, ajoute au panier.</p>
+      <button class="commander" onclick="showTab('home',document.querySelectorAll('.header-tabs button')[0])">VOIR LES PRODUITS →</button>
+    </div>
+  </div>
+
+  <div id="avisSec" class="tabSec hidden">
+    <div class="section">
+      <h2>⭐ Avis Clients <span class="badge-avis" id="avgBadge2">4.9 / 5</span></h2>
+      <div id="reviews2"></div>
+      <h3 style="margin-top:18px">✍️ Laisser un avis</h3>
+      <input id="rName2" placeholder="Ton prénom">
+      <select id="rStars2">
+        <option value="5">⭐⭐⭐⭐⭐ - 5 étoiles</option>
+        <option value="4">⭐⭐⭐⭐ - 4 étoiles</option>
+        <option value="3">⭐⭐⭐ - 3 étoiles</option>
+        <option value="2">⭐⭐ - 2 étoiles</option>
+        <option value="1">⭐ - 1 étoile</option>
+      </select>
+      <textarea id="rText2" placeholder="Ton avis..."></textarea>
+      <button class="commander" onclick="addReview2()">PUBLIER MON AVIS</button>
+    </div>
+  </div>
+
+  <!-- BONUS -->
+  <div class="daily-bonus" id="simoneDailyBonus">
+    <h2>🎁 BONUS SIMONE PARIS</h2>
+    <p>Reviens chaque jour récupérer ton bonus !<br>7 jours de fidélité = une récompense.</p>
+    <div class="bonus-days" id="bonusDays"></div>
+    <div class="bonus-progress"><div class="bonus-progress-fill" id="bonusProgress"></div></div>
+    <p id="bonusStatus">Chargement...</p>
+    <button class="bonus-button" id="bonusButton" type="button">🎁 RÉCUPÉRER MON BONUS</button>
+    <p id="bonusReward" aria-live="polite"></p>
+  </div>
+
+  <!-- AVIS (home) -->
+  <div class="section">
+    <h2>⭐ Avis Clients <span class="badge-avis" id="avgBadge">4.9 / 5</span></h2>
+    <div id="reviews"></div>
+    <h3 style="margin-top:18px">✍️ Laisser un avis</h3>
+    <input id="rName" placeholder="Ton prénom">
+    <select id="rStars">
+      <option value="5">⭐⭐⭐⭐⭐ - 5 étoiles</option>
+      <option value="4">⭐⭐⭐⭐ - 4 étoiles</option>
+      <option value="3">⭐⭐⭐ - 3 étoiles</option>
+      <option value="2">⭐⭐ - 2 étoiles</option>
+      <option value="1">⭐ - 1 étoile</option>
+    </select>
+    <textarea id="rText" placeholder="Ton avis..."></textarea>
+    <button class="commander" onclick="addReview()">PUBLIER MON AVIS</button>
+  </div>
+
+  <!-- INFO -->
+  <div class="section">
+    <h2>ℹ️ INFO</h2>
+    <p style="color:#c4b5fd;font-size:13px;line-height:1.65">
+      💶 ESPECES - 50€ minimum à la livraison<br>
+      📍 Livraison à domicile – choisis ta tournée<br>
+      🪙 USDT TON - 200€ minimum, paiement avant envoi<br>
+      📦 Envoi discret en point relais possible<br>
+      ☎️ SEUL CONTACT @simone750
+    </p>
+  </div>
+
+  <!-- PUB -->
+  <section class="pub-section">
+    <h2>📣 Publicité & Annonces</h2>
+    <div class="pub-grid">
+      <div class="pub-card">
+        <img src="vip.JPG" alt="Vip">
+        <h3>Vip</h3>
+        <button onclick="location.href='https://t.me/+KTI1bVpK1dMwMDRk'">Rejoindre</button>
+      </div>
+      <div class="pub-card">
+        <img src="soso.JPG" alt="Simone">
+        <h3>Simone</h3>
+        <button onclick="location.href='https://t.me/simone750'">Voir le profil</button>
+      </div>
+      <div class="pub-card">
+        <img src="lisa.jpg" alt="Lisa">
+        <h3>Lisa</h3>
+        <button onclick="location.href='https://t.me/lisaparis'">Voir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP BUTTON -->
+  <button id="vipButton" class="vip-button">♛ VIP ACCESS</button>
 </div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="active" onclick="navGo('home',this)"><span>🏠</span>Accueil</button>
+  <button onclick="navGo('shopSec',this)"><span>🛍️</span>Boutique</button>
+  <button onclick="navGo('avisSec',this)"><span>⭐</span>Avis</button>
+  <button onclick="openCart()" style="position:relative"><span>🛒</span>Panier<span id="cartBadge" class="cart-badge">0</span></button>
+  <button onclick="document.getElementById('vipButton').click()"><span>⚙️</span>Plus</button>
+</div>
+
 <button id="cartFloat" class="cart-float" onclick="openCart()">🛒 VOIR MON PANIER</button>
 
-<div id="cartModal" class="cart-modal"><div class="cart-box">
-<h2>🛒 Mon Panier</h2>
-<div id="cartItems"></div>
-<div id="cartTotal" style="font-size:20px;font-weight:900;margin:15px 0"></div>
+<!-- CART MODAL -->
+<div id="cartModal" class="cart-modal">
+  <div class="cart-box">
+    <h2>🛒 Mon Panier</h2>
+    <div id="cartItems"></div>
+    <div id="cartTotal" style="font-size:18px;font-weight:900;margin:12px 0"></div>
 
-<div class="pay-title">CHOISIS TON PAIEMENT :</div>
-<div class="pay-row">
-  <button id="payCashBtn" class="pay-btn active" onclick="setPayment('cash')">💵 ESPÈCES</button>
-  <button id="payUsdtBtn" class="pay-btn" onclick="setPayment('usdt')">🪙 USDT TON</button>
+    <div class="pay-title">CHOISIS TON PAIEMENT :</div>
+    <div class="pay-row">
+      <button id="payCashBtn" class="pay-btn active" onclick="setPayment('cash')">💵 ESPÈCES</button>
+      <button id="payUsdtBtn" class="pay-btn" onclick="setPayment('usdt')">🪙 USDT TON</button>
+    </div>
+
+    <div id="payCashBox" class="pay-box">
+      💵 <b>Espèces à la livraison</b><br><br>
+      <b id="cashAmount">0€</b>
+    </div>
+
+    <div id="payUsdtBox" class="pay-box" style="display:none">
+      <div class="order-head"><span>Commande : <b id="orderId">LISA-00000</b></span></div>
+      <p style="text-align:center;margin:10px 0 0">🪙 <b>USDT - Réseau TON</b><br>Montant : <b id="usdtAmount" style="font-size:16px">0€ en USDT</b></p>
+      <div class="qr-wrap"><img id="qrImg" src="" alt="QR USDT TON"><p>Scanne pour payer</p></div>
+      <button class="wallet-tg" onclick="openTelegramWallet()">💙 OUVRIR WALLET TELEGRAM →</button>
+      <b>Adresse USDT TON :</b>
+      <div class="addr-box">UQCtFJuu1lWedOSx9lnBpFR3P_dddEPRRllhS7kpWkgSg4vT</div>
+      <button class="copy-btn" onclick="copyAddress()">📋 COPIER L'ADRESSE</button>
+      <button class="copy-btn" style="background:#a855f7;color:#fff" onclick="copyAmount()">💰 COPIER LE MONTANT : <span id="copyAmountTxt">0€</span></button>
+      <div class="warn">⚠️ <b>PAIEMENT AVANT ENVOI</b><br>Envoie le montant exact en USDT <b>réseau TON</b>, puis capture à @Simone750.<br>Pas de SOL / ETH.</div>
+    </div>
+
+    <div class="pay-title">🚚 CHOISIS TA TOURNÉE :</div>
+    <div class="tournee-row">
+      <button id="tour13" class="tournee-btn" onclick="setTournee('13H')">🕐 13H</button>
+      <button id="tour18" class="tournee-btn active" onclick="setTournee('18H')">🕕 18H</button>
+      <button id="tour23" class="tournee-btn" onclick="setTournee('23H')">🕚 23H</button>
+    </div>
+    <p style="font-size:12px;color:#a78bfa;margin:6px 0 0;text-align:center">Tournée : <b id="tourneeLabel" style="color:#e879f9">18H</b></p>
+
+    <input id="clientName" placeholder="Ton num : téléphone">
+    <input id="clientCity" placeholder="Adresse exacte + code postal">
+    <textarea id="clientNote" placeholder="Message pour LISA (optionnel)"></textarea>
+    <button class="commander" id="checkoutBtn" onclick="checkout()">ENVOYER MA COMMANDE SUR @Simone750 →</button>
+    <button onclick="closeCart()" style="background:#333;color:#fff;border:0;padding:11px;border-radius:12px;width:100%;margin-top:8px">Continuer mes achats</button>
+    <button onclick="clearCart()" style="background:transparent;color:#ff6b6b;border:1px solid #ff6b6b;padding:9px;border-radius:12px;width:100%;margin-top:8px">Vider le panier</button>
+  </div>
 </div>
 
-<div id="payCashBox" class="pay-box">
-💵 <b>Espèces à la livraison</b><br>
-<br>
-<b id="cashAmount">0€</b>
+<!-- VIP MODAL + CONTENT -->
+<div id="vipModal" class="vip-overlay">
+  <div class="vip-login">
+    <button id="vipClose" class="vip-close">×</button>
+    <div class="vip-crown">♛</div>
+    <h2>SIMONE PARIS</h2>
+    <p>ACCÈS PRIVÉ VIP</p>
+    <input id="vipCode" type="password" placeholder="Entrez votre code VIP" autocomplete="off">
+    <button id="vipSubmit" class="vip-submit">DÉVERROUILLER</button>
+    <p id="vipMessage" class="vip-message"></p>
+  </div>
 </div>
 
-<div id="payUsdtBox" class="pay-box" style="display:none">
-<div class="order-head"><span>Commande : <b id="orderId">LISA-00000</b></span></div>
-<p style="text-align:center;margin:12px 0 0">🪙 <b>USDT - Réseau TON</b><br>Montant à envoyer : <b id="usdtAmount" style="font-size:18px">0€ en USDT</b></p>
+<section id="vipContent" class="vip-content" hidden>
+  <div class="vip-header">
+    <span>♛ VIP</span>
+    <span class="vip-tag">MEMBRE VIP</span>
+  </div>
+  <h2>Bienvenue dans le club privé</h2>
+  <p class="vip-subtitle">Votre espace exclusif vous attend</p>
+  <nav class="vip-tabs">
+    <button class="vip-tab active" data-tab="home">Accueil</button>
+    <button class="vip-tab" data-tab="offers">Offres</button>
+    <button class="vip-tab" data-tab="menu">Menu VIP</button>
+  </nav>
+  <div id="vip-home" class="vip-panel">
+    <div class="vip-banner">
+      <span>SIMONE PARIS</span>
+      <h3>PRIVATE CLUB</h3>
+      <p>Un espace réservé à nos membres</p>
+    </div>
+    <h3>Votre espace VIP</h3>
+    <p>Retrouvez ici vos offres et votre sélection exclusive</p>
+  </div>
+  <div id="vip-offers" class="vip-panel" hidden>
+    <h3>Offres exclusives</h3>
+    <div class="vip-item">
+      <span>✦</span>
+      <div>
+        <strong>CODE PROMO -20%</strong>
+        <p>dipo jusqu'au 3 décembre</p>
+      </div>
+    </div>
+    <a class="vip-telegram" href="https://t.me/simone750" target="_blank" rel="noopener">✦ CONTACT PRIVÉ</a>
+  </div>
+  <div id="vip-menu" class="vip-panel" hidden>
+    <h3>♛ MENU VIP</h3>
+    <p class="vip-subtitle">Découvrez notre sélection exclusive.</p>
+    <div class="vip-gallery">
+      <div class="vip-photo-card"><img src="papaya.JPG" alt="01"><strong>FILTRE 50G 200€</strong></div>
+      <div class="vip-photo-card"><img src="calm.JPG" alt="02"><strong>CALIMOUSSE 50G 180€</strong></div>
+      <div class="vip-photo-card"><img src="caliab .mov" alt="03"><strong>CALI US 50G 350€</strong></div>
+      <div class="vip-photo-card"><img src="amn.MP4" alt="04"><strong>AMNESIA 50G 260€</strong></div>
+      <div class="vip-photo-card"><img src="mous.MOV" alt="05"><strong>MOUSSEUX 50G 150€</strong></div>
+    </div>
+    <div class="vip-contact">
+      <p>Une question ? Contactez-nous directement.</p>
+      <a class="vip-telegram" href="https://t.me/simone750" target="_blank" rel="noopener">💬 CONTACTER SIMONE</a>
+      <a class="vip-offer" href="https://t.me/simone750" target="_blank" rel="noopener">✦ FAIRE UNE DEMANDE</a>
+    </div>
+  </div>
+  <button id="vipLogout" class="vip-submit vip-exit">QUITTER L'ESPACE VIP</button>
+</section>
 
-<div class="qr-wrap"><img id="qrImg" src="" alt="QR USDT TON"><p>Scanne pour payer en USDT TON</p></div>
-
-<button class="wallet-tg" onclick="openTelegramWallet()">💙 OUVRIR WALLET TELEGRAM →</button>
-<p style="text-align:center;font-size:11px;color:#a78bfa;margin:6px 0 0">Adresse déjà copiée, tu as juste à coller dans Wallet</p>
-
-<b>Adresse USDT TON :</b>
-<div class="addr-box">UQCtFJuu1lWedOSx9lnBpFR3P_dddEPRRllhS7kpWkgSg4vT</div>
-<button class="copy-btn" onclick="copyAddress()">📋 COPIER L'ADRESSE</button>
-<button class="copy-btn" style="background:#a855f7;color:#fff" onclick="copyAmount()">💰 COPIER LE MONTANT : <span id="copyAmountTxt">0€</span></button>
-
-<div class="warn">
-⚠️ <b>PAIEMENT AVANT ENVOI</b><br>
-Envoie le montant exact en USDT <b>réseau TON uniquement</b>, puis envoie ta capture à @Simone750.<br>
-Ne pas envoyer en SOL / ETH, sinon perdu.
+<div style="text-align:center;padding:18px;color:#666;font-size:12px;position:relative;z-index:2">
+  SIMONE PARIS © 2026<br>
+  <a href="https://t.me/simone750" style="color:#e879f9">@simone750</a> • BOUTIQUE OFFICIELLE
 </div>
-</div>
-
-<div class="pay-title">🚚 CHOISIS TA TOURNÉE :</div>
-<div class="tournee-row">
-  <button id="tour13" class="tournee-btn" onclick="setTournee('13H')">🕐 13H</button>
-  <button id="tour18" class="tournee-btn active" onclick="setTournee('18H')">🕕 18H</button>
-  <button id="tour23" class="tournee-btn" onclick="setTournee('23H')">🕚 23H</button>
-</div>
-<p style="font-size:12px;color:#a78bfa;margin:6px 0 0;text-align:center">Tournée choisie : <b id="tourneeLabel" style="color:#e879f9">18H</b></p>
-
-<input id="clientName" placeholder="Ton num : telephone">
-<input id="clientCity" placeholder="Adresse exacte : code postale">
-<textarea id="clientNote" placeholder="Message pour LISA (optionnel)"></textarea>
-<button class="commander" id="checkoutBtn" onclick="checkout()">ENVOYER MA COMMANDE SUR @Simone750 →</button>
-<button onclick="closeCart()" style="background:#333;color:#fff;border:0;padding:12px;border-radius:12px;width:100%;margin-top:10px">Continuer mes achats</button>
-<button onclick="clearCart()" style="background:transparent;color:#ff6b6b;border:1px solid #ff6b6b;padding:10px;border-radius:12px;width:100%;margin-top:10px">Vider le panier</button>
-</div></div>
 
 <script>
 const TELEGRAM_ORDER = "Simone750";
@@ -187,34 +490,39 @@ let selectedTournee = '18H';
 let orderId = 'LISA-' + Math.floor(10000 + Math.random()*89999);
 let isSending = false;
 let pendingMsg = '';
+
 const PRODUCTS = [
-  {id:1, name:"MOUSSEUX", desc:"🧽Mousse maroco - livraison rapide Paris.", video:"avant.mov", stock:1, variants:[{label:"10g",price:50},{label:"25g",price:100},{label:"50g",price:170},{label:"100g",price:300}]},
-  {id:2, name:"CALIMOUSSE", desc:"🧽Best mousseux californie - Top qualité.", video:"mous20.mov", stock:0, variants:[{label:"10g",price:60}]},
-  {id:3, name:"GLUE PUNCH", desc:"🍫Hash premium super qualite.", video:"-6574841214704923018.mp4", stock:0, variants:[{label:"10g",price:110},{label:"20g",price:200},{label:"50g",price:400}]},
-  {id:4, name:"CALI", desc:"🍀🇪🇸CALI ESPAGNE - Qualité US.", video:"espa.mov", stock:2, variants:[{label:"5g",price:60}]},
-  {id:5, name:"LEMON", desc:"🍀🍋LEMON CITRUS - Best qualité.", video:"LEMON.MP4", stock:3, variants:[{label:"5g",price:60},{label:"10g",price:110},{label:"25g",price:210},{label:"50g",price:390}]},
-  {id:6, name:"CALI", desc:"🥬🇪🇸CALI ESPA.", video:"cali.mp4.PNG.MP4", stock:0, variants:[{label:"5g",price:50},{label:"10g",price:90},{label:"25g",price:200}]},
-  {id:7, name:"PURPLE", desc:"🍀🍇Poudre de cali - Nouvelle arrivage tres limite.", video:"purple .mov", stock:0, variants:[{label:"4g",price:80}]},
-  {id:8, name:"CALI PURPLE", desc:"🍀🍇Caliweed - Nouvelle arrivage aussi limite que la poudre de cali.", video:"lpurple .mov", stock:0, variants:[{label:"4g",price:60}]},
-  {id:9, name:"AMNESIA HAZE", desc:"🍀Amnesia haze - Nouvelle arrivage.", video:"-6966475422894871226.mp4", stock:3, variants:[{label:"5g",price:50}]},
-  {id:10, name:"AMNESIA", desc:"🍀Amnesia indor - Qualité premium.", video:"amn.MP4", stock:3, variants:[{label:"5g",price:50},{label:"11g",price:100}]}
+  {id:1, name:"MOUSSEUX", desc:"Mousse marocco - livraison rapide Paris.", video:"avant.mov", stock:1, variants:[{label:"10g",price:50},{label:"25g",price:100},{label:"50g",price:170},{label:"100g",price:300}]},
+  {id:2, name:"CALIMOUSSE", desc:"Best mousseux californie - Top qualité.", video:"mous20.mov", stock:2, variants:[{label:"10g",price:60},{label:"25g",price:120},{label:"50g",price:220}]},
+  {id:3, name:"GLUE PUNCH", desc:"Hash premium super qualité.", video:"-6574841214704923018.mp4", stock:0, variants:[{label:"10g",price:110},{label:"20g",price:200},{label:"50g",price:400}]},
+  {id:4, name:"CALI", desc:"CALI ESPAGNE - Qualité US.", video:"espa.mov", stock:2, variants:[{label:"5g",price:60}]},
+  {id:5, name:"LEMON", desc:"LEMON CITRUS - Best qualité.", video:"LEMON.MP4", stock:3, variants:[{label:"5g",price:60},{label:"10g",price:110},{label:"25g",price:210},{label:"50g",price:390}]},
+  {id:6, name:"CALI", desc:"CALI ESPA.", video:"cali.mp4.PNG.MP4", stock:0, variants:[{label:"5g",price:50},{label:"10g",price:90},{label:"25g",price:200}]},
+  {id:7, name:"PURPLE", desc:"Poudre de cali - Nouvelle arrivage très limité.", video:"purple .mov", stock:0, variants:[{label:"4g",price:80}]},
+  {id:8, name:"CALI PURPLE", desc:"Caliweed - Nouvelle arrivage limité.", video:"lpurple .mov", stock:0, variants:[{label:"4g",price:60}]},
+  {id:9, name:"AMNESIA HAZE", desc:"Amnesia haze - Nouvelle arrivage.", video:"-6966475422894871226.mp4", stock:3, variants:[{label:"5g",price:50}]},
+  {id:10, name:"AMNESIA", desc:"Amnesia indoor - Qualité premium.", video:"amn.MP4", stock:3, variants:[{label:"5g",price:50},{label:"11g",price:100}]}
 ];
+
 let products = JSON.parse(JSON.stringify(PRODUCTS));
-let reviews = [{name:"Az", stars:5, text:"Cali carre livraison a l'eure jaime ca👌", date:"Il y a 5jours"},{name:"Sa.", stars:5, text:"Rapide ! Produit nickel.", date:"Il y a 8jours"},{name:"Sa.", stars:5, text:"Commandé à 14h, reçu à 15h. Parfait !", date:"Il y a 15jours"}];
+let reviews = [
+  {name:"Az", stars:5, text:"Cali carré livraison à l'heure j'aime ça 👌", date:"Il y a 5 jours"},
+  {name:"Sa.", stars:5, text:"Rapide ! Produit nickel.", date:"Il y a 8 jours"},
+  {name:"Sa.", stars:5, text:"Commandé à 14h, reçu à 15h. Parfait !", date:"Il y a 15 jours"}
+];
 let cart = []; try{ cart = JSON.parse(localStorage.getItem('lisa_cart') || '[]'); }catch(e){ cart=[]; }
 let favs = []; try{ favs = JSON.parse(localStorage.getItem('lisa_favs') || '[]'); }catch(e){ favs=[]; }
 let selectedVariant = {};
 let currentFilter = 'all';
 let sortMode = 'pop';
+
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function videoSrc(name){ return encodeURI(name); }
 function vibrate(){ try{ if(window.Telegram?.WebApp?.HapticFeedback) Telegram.WebApp.HapticFeedback.impactOccurred('light'); }catch(e){} }
 function showToast(msg){ let t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
 function pauseAllVideos(){ document.querySelectorAll('video').forEach(v=>{ try{v.pause();}catch(e){} }); }
-function openTG(url){
-  try{ if(window.Telegram?.WebApp?.openTelegramLink){ Telegram.WebApp.openTelegramLink(url); return true; } }catch(e){}
-  return false;
-}
+function openTG(url){ try{ if(window.Telegram?.WebApp?.openTelegramLink){ Telegram.WebApp.openTelegramLink(url); return true; } }catch(e){} return false; }
+
 function setTournee(h){
   selectedTournee = h;
   document.getElementById('tour13').classList.toggle('active', h==='13H');
@@ -227,12 +535,34 @@ function save(){ try{ localStorage.setItem('lisa_cart', JSON.stringify(cart)); l
 function setFilter(f,btn){ currentFilter=f; document.getElementById('btnAll').classList.toggle('active',f==='all'); document.getElementById('btnFav').classList.toggle('active',f==='fav'); render(); }
 function toggleSort(){ sortMode = sortMode==='pop' ? 'low' : sortMode==='low' ? 'high' : 'pop'; document.getElementById('sortLabel').textContent = sortMode==='pop'?'POPULAIRE':sortMode==='low'?'PRIX ↓':'PRIX ↑'; render(); }
 function toggleFav(id){ if(favs.includes(id)) favs=favs.filter(x=>x!==id); else { favs.push(id); showToast('❤️ Ajouté aux favoris'); } save(); }
-function showTab(id,btn){ document.querySelectorAll('.tabSec').forEach(s=>s.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.querySelectorAll('.header-tabs button').forEach(b=>{b.className='tab-off'}); if(btn) btn.className='tab-active'; window.scrollTo({top:0,behavior:'smooth'}); vibrate(); }
-function navGo(id,btn){ document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); let tabs=document.querySelectorAll('.header-tabs button'); let map={home:0,shopSec:1,avisSec:2}; showTab(id, tabs[map[id]]||null); }
-function scrollCar(dir){ document.getElementById('products').scrollBy({left:dir*300, behavior:'smooth'}); }
+function showTab(id,btn){
+  document.querySelectorAll('.tabSec').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.header-tabs button').forEach(b=>{b.className='tab-off'});
+  if(btn) btn.className='tab-active';
+  window.scrollTo({top:0,behavior:'smooth'});
+  vibrate();
+}
+function navGo(id,btn){
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  let tabs=document.querySelectorAll('.header-tabs button');
+  let map={home:0,shopSec:1,avisSec:2};
+  showTab(id, tabs[map[id]]||null);
+}
 function selectVariant(pid,idx){ selectedVariant[pid]=idx; vibrate(); render(); }
 function getSel(p){ let idx=selectedVariant[p.id]||0; if(idx>=p.variants.length) idx=0; return {idx,v:p.variants[idx]}; }
-function setPayment(m){ paymentMethod=m; document.getElementById('payCashBtn').classList.toggle('active',m==='cash'); document.getElementById('payUsdtBtn').classList.toggle('active',m==='usdt'); document.getElementById('payCashBox').style.display = m==='cash'?'block':'none'; document.getElementById('payUsdtBox').style.display = m==='usdt'?'block':'none'; document.getElementById('checkoutBtn').textContent = m==='usdt' ? '🪙 J\'AI PAYÉ EN USDT - ENVOYER MA COMMANDE →' : 'ENVOYER MA COMMANDE SUR @Simone750 →'; if(m==='usdt') updateQR(); vibrate(); }
+
+function setPayment(m){
+  paymentMethod=m;
+  document.getElementById('payCashBtn').classList.toggle('active',m==='cash');
+  document.getElementById('payUsdtBtn').classList.toggle('active',m==='usdt');
+  document.getElementById('payCashBox').style.display = m==='cash'?'block':'none';
+  document.getElementById('payUsdtBox').style.display = m==='usdt'?'block':'none';
+  document.getElementById('checkoutBtn').textContent = m==='usdt' ? '🪙 J\'AI PAYÉ EN USDT - ENVOYER →' : 'ENVOYER MA COMMANDE SUR @Simone750 →';
+  if(m==='usdt') updateQR();
+  vibrate();
+}
 function updateQR(){
   const oid = document.getElementById('orderId'); if(oid) oid.textContent = orderId;
   const qr = document.getElementById('qrImg'); if(!qr) return;
@@ -240,17 +570,60 @@ function updateQR(){
 }
 function openTelegramWallet(){
   try{ if(navigator.clipboard) navigator.clipboard.writeText(USDT_ADDRESS).catch(()=>{}); }catch(e){}
-  showToast('📋 Adresse copiée ! Ouverture Wallet...');
+  showToast('📋 Adresse copiée !');
   let ok = openTG("https://t.me/wallet");
   if(!ok){ try{ window.location.href = "tg://resolve?domain=wallet"; }catch(e){} }
 }
 function copyAddress(){ try{ if(navigator.clipboard) navigator.clipboard.writeText(USDT_ADDRESS).then(()=>showToast('📋 Adresse copiée !')).catch(()=>{}); }catch(e){} }
-function copyAmount(){ try{ if(navigator.clipboard) navigator.clipboard.writeText(String(cartTotal())).then(()=>showToast('💰 Montant copié : '+cartTotal()+' USDT')).catch(()=>{}); }catch(e){} }
-function addToCart(id){ let p=products.find(x=>x.id===id); let {v}=getSel(p); let key=p.id+"_"+v.label; let f=cart.find(x=>x.key===key); if(f) f.qty++; else cart.push({key:key,id:p.id,name:p.name,variant:v.label,price:Number(v.price),photo:p.photo,video:p.video,qty:1}); vibrate(); save(); showToast('✅ '+p.name+' - '+v.label+' ajouté !'); }
+function copyAmount(){ try{ if(navigator.clipboard) navigator.clipboard.writeText(String(cartTotal())).then(()=>showToast('💰 Montant copié')).catch(()=>{}); }catch(e){} }
+
+function addToCart(id){
+  let p=products.find(x=>x.id===id);
+  let {v}=getSel(p);
+  let key=p.id+"_"+v.label;
+  let f=cart.find(x=>x.key===key);
+  if(f) f.qty++; else cart.push({key:key,id:p.id,name:p.name,variant:v.label,price:Number(v.price),video:p.video,qty:1});
+  vibrate(); save(); showToast('✅ '+p.name+' - '+v.label+' ajouté !');
+}
 function cartTotal(){ return cart.reduce((a,c)=>a+c.price*c.qty,0); }
 function cartCount(){ return cart.reduce((a,c)=>a+c.qty,0); }
-function updateCartFloat(){ let b=document.getElementById('cartFloat'); if(cart.length===0){ b.style.display='none'; return; } b.style.display='block'; b.textContent=`🛒 VOIR MON PANIER (${cartCount()}) - ${cartTotal()}€ →`; }
-function openCart(){ let box=document.getElementById('cartItems'); if(cart.length===0){ box.innerHTML='<p>Ton panier est vide.</p>'; } else { box.innerHTML=cart.map((c,i)=>`<div class="cart-item">${c.video?`<video src="${videoSrc(c.video)}" muted playsinline preload="none"></video>`:`<img src="${esc(c.photo)}">`}<div style="flex:1"><b>${esc(c.name)}</b><br><span style="color:#e879f9;font-weight:800">⚖️ ${esc(c.variant)}</span><br>${c.price}€ x ${c.qty} = <b>${c.price*c.qty}€</b></div><button class="qty-btn" onclick="changeQty(${i},-1)">-</button><b>${c.qty}</b><button class="qty-btn" onclick="changeQty(${i},1)">+</button><button class="qty-btn" style="background:#ff4444" onclick="removeFromCart(${i})">✕</button></div>`).join(''); } document.getElementById('cartTotal').textContent='TOTAL : '+cartTotal()+'€ - '+(paymentMethod==='usdt'?'USDT TON':'Cash'); document.getElementById('cashAmount').textContent=cartTotal()+'€'; document.getElementById('usdtAmount').textContent=cartTotal()+'€ en USDT'; document.getElementById('copyAmountTxt').textContent=cartTotal()+'€'; if(paymentMethod==='usdt') updateQR(); document.getElementById('cartModal').style.display='flex'; }
+
+function updateCartFloat(){
+  let b=document.getElementById('cartFloat');
+  let badge=document.getElementById('cartBadge');
+  let count=cartCount();
+  if(count===0){ b.style.display='none'; badge.style.display='none'; return; }
+  b.style.display='block';
+  b.textContent=`🛒 VOIR MON PANIER (${count}) - ${cartTotal()}€ →`;
+  badge.style.display='flex';
+  badge.textContent=count;
+}
+
+function openCart(){
+  let box=document.getElementById('cartItems');
+  if(cart.length===0){ box.innerHTML='<p>Ton panier est vide.</p>'; }
+  else {
+    box.innerHTML=cart.map((c,i)=>`
+      <div class="cart-item">
+        ${c.video?`<video src="${videoSrc(c.video)}" muted playsinline preload="none"></video>`:`<img src="">`}
+        <div style="flex:1">
+          <b>${esc(c.name)}</b><br>
+          <span style="color:#e879f9;font-weight:800">⚖️ ${esc(c.variant)}</span><br>
+          ${c.price}€ x ${c.qty} = <b>${c.price*c.qty}€</b>
+        </div>
+        <button class="qty-btn" onclick="changeQty(${i},-1)">-</button>
+        <b>${c.qty}</b>
+        <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+        <button class="qty-btn" style="background:#ff4444" onclick="removeFromCart(${i})">✕</button>
+      </div>`).join('');
+  }
+  document.getElementById('cartTotal').textContent='TOTAL : '+cartTotal()+'€ - '+(paymentMethod==='usdt'?'USDT TON':'Cash');
+  document.getElementById('cashAmount').textContent=cartTotal()+'€';
+  document.getElementById('usdtAmount').textContent=cartTotal()+'€ en USDT';
+  document.getElementById('copyAmountTxt').textContent=cartTotal()+'€';
+  if(paymentMethod==='usdt') updateQR();
+  document.getElementById('cartModal').style.display='flex';
+}
 function closeCart(){ document.getElementById('cartModal').style.display='none'; }
 function closeSuccess(){
   document.getElementById('successBox').style.display='none';
@@ -264,7 +637,18 @@ function closeSuccess(){
 function changeQty(i,d){ cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); save(); openCart(); }
 function removeFromCart(i){ cart.splice(i,1); save(); openCart(); }
 function clearCart(){ cart=[]; save(); openCart(); }
-function buildCartMessage(){ let n=document.getElementById('clientName').value||''; let c=document.getElementById('clientCity').value||''; let note=document.getElementById('clientNote').value||''; let lines=cart.map(x=>`• ${x.name} - ${x.variant} x${x.qty} - ${x.price*x.qty}€`).join('\n'); let pay = paymentMethod==='usdt' ? `🪙 PAIEMENT : USDT TON via WALLET TELEGRAM @wallet\nCOMMANDE : ${orderId}\n📍 ADRESSE : ${USDT_ADDRESS}\n💰 MONTANT : ${cartTotal()} USDT\n⚠️ PAIEMENT AVANT ENVOI - Capture à envoyer` : `💵 PAIEMENT : ESPÈCES à la livraison`; return `🛒 NOUVELLE COMMANDE\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n🚚 TOURNÉE : ${selectedTournee}\n📦 PRODUITS :\n${lines}\n💰 TOTAL : ${cartTotal()}€\n${pay}`+(note?`\n📝 ${note}`:''); }
+
+function buildCartMessage(){
+  let n=document.getElementById('clientName').value||'';
+  let c=document.getElementById('clientCity').value||'';
+  let note=document.getElementById('clientNote').value||'';
+  let lines=cart.map(x=>`• ${x.name} - ${x.variant} x${x.qty} - ${x.price*x.qty}€`).join('\n');
+  let pay = paymentMethod==='usdt'
+    ? `🪙 PAIEMENT : USDT TON via WALLET TELEGRAM\nCOMMANDE : ${orderId}\n📍 ADRESSE : ${USDT_ADDRESS}\n💰 MONTANT : ${cartTotal()} USDT\n⚠️ PAIEMENT AVANT ENVOI - Capture à envoyer`
+    : `💵 PAIEMENT : ESPÈCES à la livraison`;
+  return `🛒 NOUVELLE COMMANDE\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n🚚 TOURNÉE : ${selectedTournee}\n📦 PRODUITS :\n${lines}\n💰 TOTAL : ${cartTotal()}€\n${pay}`+(note?`\n📝 ${note}`:'');
+}
+
 function checkout(){
   if(isSending) return;
   if(cart.length===0){ showToast('Ton panier est vide'); return; }
@@ -275,7 +659,9 @@ function checkout(){
   let msg = buildCartMessage();
   let oldId = orderId;
   let total = cartTotal();
-  let payTxt = paymentMethod==='usdt' ? '🪙 USDT TON : envoie ta capture à @Simone750<br>🚚 Tournée : '+selectedTournee : '💵 Espèces à la livraison<br>🚚 Tournée : '+selectedTournee+'<br>Va sur @Simone750';
+  let payTxt = paymentMethod==='usdt'
+    ? '🪙 USDT TON : envoie ta capture à @Simone750<br>🚚 Tournée : '+selectedTournee
+    : '💵 Espèces à la livraison<br>🚚 Tournée : '+selectedTournee;
   pendingMsg = msg;
   cart=[]; save(); closeCart();
   orderId = 'LISA-' + Math.floor(10000 + Math.random()*89999);
@@ -283,699 +669,149 @@ function checkout(){
   document.getElementById('successText').innerHTML = 'Commande <b>'+oldId+'</b><br>Total : <b>'+total+'€</b><br>'+payTxt;
   document.getElementById('successBox').style.display='flex';
   btn.disabled = false;
-  btn.textContent = paymentMethod==='usdt' ? '🪙 J\'AI PAYÉ EN USDT - ENVOYER MA COMMANDE →' : 'ENVOYER MA COMMANDE SUR @Simone750 →';
+  btn.textContent = paymentMethod==='usdt' ? '🪙 J\'AI PAYÉ EN USDT - ENVOYER →' : 'ENVOYER MA COMMANDE SUR @Simone750 →';
   isSending = false;
   vibrate();
 }
-function render(){ const q=(document.getElementById('search')?.value||'').toLowerCase(); let list=products.filter(p=>p.name.toLowerCase().includes(q)); if(currentFilter==='fav') list=list.filter(p=>favs.includes(p.id)); if(sortMode==='low') list=[...list].sort((a,b)=>a.variants[0].price-b.variants[0].price); if(sortMode==='high') list=[...list].sort((a,b)=>b.variants[0].price-a.variants[0].price); const box=document.getElementById('products'); box.innerHTML=''; document.getElementById('empty').style.display=list.length?'none':'block'; if(currentFilter==='fav'&&!list.length) document.getElementById('empty').textContent='Aucun favori. Clique sur ❤️'; else document.getElementById('empty').textContent='Aucun produit.'; document.getElementById('dots').textContent=list.length?`← Fais glisser → ${list.length} produit(s)`:''; list.forEach(p=>{ let {idx,v}=getSel(p); let inCart=cart.filter(c=>c.id===p.id).reduce((a,c)=>a+c.qty,0); let isFav=favs.includes(p.id); box.innerHTML+=`<div class="card"><div class="card-inner"><div class="card-top"><div class="icon">🛍️</div><button class="fav-btn ${isFav?'on':''}" onclick="toggleFav(${p.id})">${isFav?'❤️':'🤍'}</button></div><video src="${videoSrc(p.video)}" controls preload="none" playsinline muted></video><div class="stock ${p.stock<=3?'low':'ok'}">${p.stock<=3?'⚠️ Plus que '+p.stock+' en stock !':'✅ En stock'}</div><h3>${esc(p.name)}</h3><p>${esc(p.desc||'')}</p><div class="check"><span>✓</span> 100% THC<br><span>✓</span> Livraison rapide Paris<br><span>✓</span> Paiement CASH & USDT<br><span>✓</span> Support @simone750</div><div class="variant-box"><label>CHOISIS TON POIDS / TA QUANTITÉ :</label><div class="variant-chips">${p.variants.map((vv,i)=>`<button class="chip ${i===idx?'active':''}" onclick="selectVariant(${p.id},${i})">${esc(vv.label)} - ${vv.price}€</button>`).join('')}</div></div><div class="stars">⭐⭐⭐⭐⭐ 5.0</div><div class="price">Tu as choisi : <b>${esc(v.label)}</b><br>À partir de <br><b>${v.price}€</b></div><button class="add-cart" onclick="addToCart(${p.id})">${inCart?'✅ DANS LE PANIER ('+inCart+') - AJOUTER +':'🛒 AJOUTER AU PANIER - '+esc(v.label)}</button><button class="commander" onclick="addToCart(${p.id});openCart()">COMMANDER ${esc(v.label)} →</button></div></div>`; }); let avg=reviews.length?(reviews.reduce((a,r)=>a+Number(r.stars),0)/reviews.length).toFixed(1):'4.9'; document.getElementById('avgBadge').textContent=avg+' / 5 - '+reviews.length+' avis'; document.getElementById('avgBadge2').textContent=avg+' / 5 - '+reviews.length+' avis'; const html=reviews.slice(0,6).map(r=>`<div class="review"><b>${esc(r.name)}</b> - <span style="color:#facc15">${'⭐'.repeat(r.stars)}</span><br><small>${esc(r.date)}</small><p style="margin:6px 0">${esc(r.text)}</p></div>`).join(''); document.getElementById('reviews').innerHTML=html; document.getElementById('reviews2').innerHTML=html; updateCartFloat(); }
-function addReview(){ const n=document.getElementById('rName').value,t=document.getElementById('rText').value,s=document.getElementById('rStars').value; if(!n||!t){ showToast('Mets prénom + avis'); return; } reviews.unshift({name:n,stars:Number(s),text:t,date:"À l'instant"}); save(); showToast('Merci ! Avis publié ❤️'); document.getElementById('rName').value=''; document.getElementById('rText').value=''; }
-function addReview2(){ const n=document.getElementById('rName2').value,t=document.getElementById('rText2').value,s=document.getElementById('rStars2').value; if(!n||!t){ showToast('Mets prénom + avis'); return; } reviews.unshift({name:n,stars:Number(s),text:t,date:"À l'instant"}); save(); showToast('Merci ! Avis publié ❤️'); document.getElementById('rName2').value=''; document.getElementById('rText2').value=''; }
-function updateCountdown(){ let now=new Date(); let end=new Date(); end.setHours(23,0,0,0); if(now>end) end.setDate(end.getDate()+1); let diff=end-now; let h=Math.floor(diff/3600000), m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000); let el=document.getElementById('countdown'); if(el) el.textContent=`⏰ ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
-setInterval(updateCountdown,1000); updateCountdown(); updateQR();
-if(window.Telegram?.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); try{ Telegram.WebApp.setHeaderColor('#05050d'); Telegram.WebApp.setBackgroundColor('#05050d'); }catch(e){} }
-render();
-</script>
 
-<!-- BONUS QUOTIDIEN SIMONE PARIS -->
-<style>
-.daily-bonus {
-  margin: 15px;
-  padding: 22px;
-  border-radius: 24px;
-  background: linear-gradient(145deg,#2e1065,#120a24);
-  border: 1px solid #c084fc;
-  box-shadow: 0 0 25px rgba(168,85,247,.3);
-  text-align: center;
-  color: white;
-}
-.daily-bonus h2 { color: #e879f9; margin: 0 0 10px; }
-.daily-bonus p { color: #d8b4fe; font-size: 13px; }
-.bonus-days {
-  display: grid;
-  grid-template-columns: repeat(7,1fr);
-  gap: 6px;
-  margin: 18px 0;
-}
-.bonus-day {
-  padding: 12px 2px;
-  background: #1a1a2e;
-  border: 1px solid #4c1d95;
-  border-radius: 12px;
-  font-size: 11px;
-  color: #c4b5fd;
-}
-.bonus-day.done {
-  background: linear-gradient(135deg,#a855f7,#ec4899);
-  color: white;
-}
-.bonus-progress {
-  height: 10px;
-  background: #090914;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 15px 0;
-}
-.bonus-progress-fill {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg,#a855f7,#ec4899);
-  transition: width .4s;
-}
-.bonus-button {
-  width: 100%;
-  padding: 15px;
-  border: 0;
-  border-radius: 16px;
-  background: linear-gradient(90deg,#a855f7,#ec4899);
-  color: white;
-  font-weight: 900;
-  font-size: 14px;
-  cursor: pointer;
-}
-.bonus-button:disabled { opacity: .6; cursor: default; }
-</style>
+function render(){
+  const q=(document.getElementById('search')?.value||'').toLowerCase();
+  let list=products.filter(p=>p.name.toLowerCase().includes(q));
+  if(currentFilter==='fav') list=list.filter(p=>favs.includes(p.id));
+  if(sortMode==='low') list=[...list].sort((a,b)=>a.variants[0].price-b.variants[0].price);
+  if(sortMode==='high') list=[...list].sort((a,b)=>b.variants[0].price-a.variants[0].price);
 
-<div class="daily-bonus" id="simoneDailyBonus">
-  <h2>🎁 BONUS SIMONE PARIS</h2>
-  <p>Reviens chaque jour récupérer ton bonus !<br>
-  7 jours de fidélité = une récompense promotionnelle.</p>
+  const box=document.getElementById('products');
+  box.innerHTML='';
+  document.getElementById('empty').style.display=list.length?'none':'block';
+  if(currentFilter==='fav'&&!list.length) document.getElementById('empty').textContent='Aucun favori.';
+  else document.getElementById('empty').textContent='Aucun produit.';
 
-  <div class="bonus-days" id="bonusDays"></div>
-  <div class="bonus-progress">
-    <div class="bonus-progress-fill" id="bonusProgress"></div>
-  </div>
+  list.forEach(p=>{
+    let {idx,v}=getSel(p);
+    let inCart=cart.filter(c=>c.id===p.id).reduce((a,c)=>a+c.qty,0);
+    let isFav=favs.includes(p.id);
+    let stockClass = p.stock<=0 ? 'low' : (p.stock<=3 ? 'low' : 'ok');
+    let stockTxt = p.stock<=0 ? 'Rupture' : (p.stock<=3 ? 'Plus que '+p.stock+' !' : 'En stock');
 
-  <p id="bonusStatus">Chargement...</p>
-  <button class="bonus-button" id="bonusButton" type="button">
-    🎁 RÉCUPÉRER MON BONUS
-  </button>
-  <p id="bonusReward" aria-live="polite"></p>
-</div>
-
-<script>
-(function () {
-  const KEY = "simone_daily_bonus_v1";
-  const daysEl = document.getElementById("bonusDays");
-  const progressEl = document.getElementById("bonusProgress");
-  const statusEl = document.getElementById("bonusStatus");
-  const buttonEl = document.getElementById("bonusButton");
-  const rewardEl = document.getElementById("bonusReward");
-
-  function today() {
-    const d = new Date();
-    return d.getFullYear() + "-" +
-      String(d.getMonth()+1).padStart(2,"0") + "-" +
-      String(d.getDate()).padStart(2,"0");
-  }
-
-  function yesterday() {
-    const d = new Date();
-    d.setDate(d.getDate()-1);
-    return d.getFullYear() + "-" +
-      String(d.getMonth()+1).padStart(2,"0") + "-" +
-      String(d.getDate()).padStart(2,"0");
-  }
-
-  function load() {
-    try {
-      const data = JSON.parse(localStorage.getItem(KEY));
-      if (data && Number.isInteger(data.streak) &&
-          data.streak >= 0 && data.streak <= 7) return data;
-    } catch (e) {}
-    return { streak: 0, lastDate: "", reward: false };
-  }
-
-  function save(data) {
-    localStorage.setItem(KEY, JSON.stringify(data));
-  }
-
-  function render() {
-    const data = load();
-    daysEl.innerHTML = "";
-
-    for (let i = 1; i <= 7; i++) {
-      const day = document.createElement("div");
-      day.className = "bonus-day" + (i <= data.streak ? " done" : "");
-      day.textContent = i <= data.streak ? "✓ J" + i : "J" + i;
-      daysEl.appendChild(day);
-    }
-
-    progressEl.style.width = (data.streak / 7 * 100) + "%";
-
-    if (data.reward) {
-      statusEl.textContent = "🏆 Tes 7 jours sont terminés !";
-      rewardEl.textContent = "🎉 Ta récompense promotionnelle est débloquée.";
-      buttonEl.textContent = "RÉCOMPENSE DÉBLOQUÉE";
-      buttonEl.disabled = true;
-    } else if (data.lastDate === today()) {
-      statusEl.textContent = "✅ Bonus déjà récupéré aujourd'hui !";
-      rewardEl.textContent = "Reviens demain pour continuer.";
-      buttonEl.textContent = "À DEMAIN ❤️";
-      buttonEl.disabled = true;
-    } else {
-      statusEl.textContent = "🔥 Jour " + (data.streak + 1) + " sur 7";
-      rewardEl.textContent = "";
-      buttonEl.textContent = "🎁 RÉCUPÉRER MON BONUS";
-      buttonEl.disabled = false;
-    }
-  }
-
-  buttonEl.addEventListener("click", function () {
-    const data = load();
-    const date = today();
-
-    if (data.lastDate === date || data.reward) return;
-
-    if (data.lastDate !== yesterday()) data.streak = 0;
-
-    data.streak = Math.min(7, data.streak + 1);
-    data.lastDate = date;
-
-    if (data.streak === 7) data.reward = true;
-
-    save(data);
-    render();
+    box.innerHTML += `
+      <div class="card">
+        <div class="card-media">
+          <video src="${videoSrc(p.video)}" muted playsinline preload="metadata" loop></video>
+          <div class="stock-badge ${stockClass}">${stockTxt}</div>
+          <button class="fav-btn ${isFav?'on':''}" onclick="toggleFav(${p.id})">${isFav?'❤️':'🤍'}</button>
+        </div>
+        <div class="card-body">
+          <h3>${esc(p.name)}</h3>
+          <p class="desc">${esc(p.desc||'')}</p>
+          <div class="check">
+            <span>✓</span> 100% THC<br>
+            <span>✓</span> Livraison rapide<br>
+            <span>✓</span> CASH & USDT
+          </div>
+          <div class="variant-box">
+            <label>CHOISIS TON POIDS :</label>
+            <div class="variant-chips">
+              ${p.variants.map((vv,i)=>`<button class="chip ${i===idx?'active':''}" onclick="selectVariant(${p.id},${i})">${esc(vv.label)} ${vv.price}€</button>`).join('')}
+            </div>
+          </div>
+          <div class="stars">⭐⭐⭐⭐⭐ 5.0</div>
+          <div class="price-line">À partir de <b>${v.price}€</b></div>
+          <button class="add-cart" onclick="addToCart(${p.id})">${inCart?'✅ DANS LE PANIER ('+inCart+')':'🛒 AJOUTER AU PANIER'}</button>
+          <button class="commander" onclick="addToCart(${p.id});openCart()">COMMANDER →</button>
+        </div>
+      </div>`;
   });
 
-  render();
+  let avg=reviews.length?(reviews.reduce((a,r)=>a+Number(r.stars),0)/reviews.length).toFixed(1):'4.9';
+  document.getElementById('avgBadge').textContent=avg+' / 5 - '+reviews.length+' avis';
+  document.getElementById('avgBadge2').textContent=avg+' / 5 - '+reviews.length+' avis';
+  const html=reviews.slice(0,6).map(r=>`<div class="review"><b>${esc(r.name)}</b> - <span style="color:#facc15">${'⭐'.repeat(r.stars)}</span><br><small>${esc(r.date)}</small><p style="margin:5px 0">${esc(r.text)}</p></div>`).join('');
+  document.getElementById('reviews').innerHTML=html;
+  document.getElementById('reviews2').innerHTML=html;
+  updateCartFloat();
+}
+
+function addReview(){
+  const n=document.getElementById('rName').value,t=document.getElementById('rText').value,s=document.getElementById('rStars').value;
+  if(!n||!t){ showToast('Mets prénom + avis'); return; }
+  reviews.unshift({name:n,stars:Number(s),text:t,date:"À l'instant"});
+  save(); showToast('Merci ! Avis publié ❤️');
+  document.getElementById('rName').value=''; document.getElementById('rText').value='';
+}
+function addReview2(){
+  const n=document.getElementById('rName2').value,t=document.getElementById('rText2').value,s=document.getElementById('rStars2').value;
+  if(!n||!t){ showToast('Mets prénom + avis'); return; }
+  reviews.unshift({name:n,stars:Number(s),text:t,date:"À l'instant"});
+  save(); showToast('Merci ! Avis publié ❤️');
+  document.getElementById('rName2').value=''; document.getElementById('rText2').value='';
+}
+
+/* BONUS */
+(function(){
+  const KEY="simone_daily_bonus_v1";
+  const daysEl=document.getElementById("bonusDays");
+  const progressEl=document.getElementById("bonusProgress");
+  const statusEl=document.getElementById("bonusStatus");
+  const buttonEl=document.getElementById("bonusButton");
+  const rewardEl=document.getElementById("bonusReward");
+  function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function yesterday(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function load(){try{const data=JSON.parse(localStorage.getItem(KEY));if(data&&Number.isInteger(data.streak)&&data.streak>=0&&data.streak<=7)return data;}catch(e){}return{streak:0,lastDate:"",reward:false};}
+  function save(data){localStorage.setItem(KEY,JSON.stringify(data));}
+  function renderBonus(){
+    const data=load();daysEl.innerHTML="";
+    for(let i=1;i<=7;i++){const day=document.createElement("div");day.className="bonus-day"+(i<=data.streak?" done":"");day.textContent=i<=data.streak?"✓ J"+i:"J"+i;daysEl.appendChild(day);}
+    progressEl.style.width=(data.streak/7*100)+"%";
+    if(data.reward){statusEl.textContent="🏆 Tes 7 jours sont terminés !";rewardEl.textContent="🎉 Ta récompense est débloquée.";buttonEl.textContent="RÉCOMPENSE DÉBLOQUÉE";buttonEl.disabled=true;}
+    else if(data.lastDate===today()){statusEl.textContent="✅ Bonus déjà récupéré aujourd'hui !";rewardEl.textContent="Reviens demain.";buttonEl.textContent="À DEMAIN ❤️";buttonEl.disabled=true;}
+    else{statusEl.textContent="🔥 Jour "+(data.streak+1)+" sur 7";rewardEl.textContent="";buttonEl.textContent="🎁 RÉCUPÉRER MON BONUS";buttonEl.disabled=false;}
+  }
+  buttonEl.addEventListener("click",function(){
+    const data=load();const date=today();
+    if(data.lastDate===date||data.reward)return;
+    if(data.lastDate!==yesterday())data.streak=0;
+    data.streak=Math.min(7,data.streak+1);data.lastDate=date;
+    if(data.streak===7)data.reward=true;
+    save(data);renderBonus();
+  });
+  renderBonus();
 })();
-</script>
 
-<section class="pub-section">
-  <h2>📣 Publicité & Annonces</h2>
-
-  <div class="pub-grid">
-
-    <div class="pub-card">
-      <img src="vip.JPG" alt="Canaux">
-      <h3>Vip</h3>
-      <button onclick="location.href='https://t.me/+KTI1bVpK1dMwMDRk'">
-        Rejoindre le canal
-      </button>
-    </div>
-
-    <div class="pub-card">
-      <img src="soso.JPG" alt="Profil vérifié">
-      <h3>Simone</h3>
-      <button onclick="location.href='https://t.me/simone750'">
-        Voir le profil
-      </button>
-    </div>
-
-    <div class="pub-card">
-      <img src="lisa.jpg" alt="Livreur">
-      <h3>Lisa</h3>
-      <button onclick="location.href='https://t.me/lisaparis'">
-        Voir
-      </button>
-    </div>
-
-  </div>
-</section>
-
-<style>
-.pub-section {
-  padding: 20px;
-  color: white;
-  background: #0c101b;
-  border-radius: 20px;
-}
-
-.pub-section h2 {
-  text-align: center;
-  font-size: 23px;
-  margin-bottom: 25px;
-}
-
-.pub-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.pub-card {
-  background: #171d2d;
-  border: 1px solid #244caa;
-  border-radius: 20px;
-  padding: 15px 10px;
-  text-align: center;
-}
-
-.pub-card img {
-  width: 115px;
-  height: 115px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid #168cff;
-}
-
-.pub-card h3 {
-  font-size: 17px;
-  margin: 12px 0;
-}
-
-.pub-card button {
-  width: 100%;
-  padding: 12px 5px;
-  border: none;
-  border-radius: 30px;
-  background: linear-gradient(90deg, #168cff, #064bdc);
-  color: white;
-  font-weight: bold;
-  font-size: 14px;
-  cursor: pointer;
-}
-</style>
-
-
-
-
-
-
-<!-- ========== SIMONE PARIS VIP ========== -->
-
-<button id="vipButton" class="vip-button">♛ VIP ACCESS</button>
-
-<div id="vipModal" class="vip-overlay">
-  <div class="vip-login">
-    <button id="vipClose" class="vip-close">×</button>
-    <div class="vip-crown">♛</div>
-    <h2>SIMONE PARIS</h2>
-    <p>ACCÈS PRIVÉ VIP</p>
-    <input id="vipCode" type="password"
-      placeholder="Entrez votre code VIP" autocomplete="off">
-    <button id="vipSubmit" class="vip-submit">DÉVERROUILLER</button>
-    <p id="vipMessage" class="vip-message"></p>
-  </div>
-</div>
-
-<section id="vipContent" class="vip-content" hidden>
-
-  <div class="vip-header">
-    <span>♛ VIP</span>
-    <span class="vip-tag">MEMBRE VIP</span>
-  </div>
-
-  <h2>Bienvenue dans le club privé</h2>
-  <p class="vip-subtitle">Votre espace exclusif vous attend</p>
-
-  <nav class="vip-tabs">
-    <button class="vip-tab active" data-tab="home">Accueil</button>
-    <button class="vip-tab" data-tab="offers">Offres</button>
-    <button class="vip-tab" data-tab="menu">Menu VIP</button>
-  </nav>
-
-  <div id="vip-home" class="vip-panel">
-    <div class="vip-banner">
-      <span>SIMONE PARIS</span>
-      <h3>PRIVATE CLUB</h3>
-      <p>Un espace réservé à nos membres</p>
-    </div>
-    <h3>Votre espace VIP</h3>
-    <p>Retrouvez ici vos offres et votre sélection exclusive</p>
-  </div>
-
-  <div id="vip-offers" class="vip-panel" hidden>
-    <h3>Offres exclusives</h3>
-
-    <div class="vip-item">
-      <span>✦</span>
-      <div>
-        <strong>CODE PROMO -20%</strong>
-        <p>dipo jusquau 3 decembre</p>
-      </div>
-    </div>
-
-    <a class="vip-telegram" href="https://t.me/simone750"
-       target="_blank" rel="noopener">
-       ✦ CONTACT PRIVÉ
-    </a>
-  </div>
-
-  <div id="vip-menu" class="vip-panel" hidden>
-    <h3>♛ MENU VIP</h3>
-    <p class="vip-subtitle">Découvrez notre sélection exclusive.</p>
-
-    <div class="vip-gallery">
-
-      <div class="vip-photo-card">
-        <img src="papaya.JPG" alt="Collection 01">
-        <strong>FILTRE 50G 200€</strong>
-      </div>
-
-      <div class="vip-photo-card">
-        <img src="calm.JPG" alt="Collection 02">
-        <strong>CALIMOUSSE 50G 180€</strong>
-      </div>
-
-      <div class="vip-photo-card">
-        <img src="caliab .mov" alt="Collection 03">
-        <strong>CALI US 50G 350€</strong>
-      </div>
-
-      <div class="vip-photo-card">
-        <img src="amn.MP4" alt="Collection 04">
-        <strong>AMNESIA 50G 260</strong>
-      </div>
-
-      <div class="vip-photo-card">
-        <img src="mous.MOV" alt="Collection 05">
-        <strong>MOUSSEUX 50G 150€</strong>
-      </div>
-
-    </div>
-
-    <div class="vip-contact">
-      <h3></h3>
-      <p>Une question ? Contactez-nous directement.</p>
-
-      <a class="vip-telegram" href="https://t.me/simone750"
-         target="_blank" rel="noopener">
-         💬 CONTACTER SIMONE SUR TELEGRAM
-      </a>
-
-      <a class="vip-offer" href="https://t.me/simone750"
-         target="_blank" rel="noopener">
-         ✦ FAIRE UNE DEMANDE
-      </a>
-    </div>
-  </div>
-
-  <button id="vipLogout" class="vip-submit vip-exit">
-    QUITTER L'ESPACE VIP
-  </button>
-
-</section>
-
-<style>
-.vip-button {
-  background:linear-gradient(135deg,#963ee9,#5716a5);
-  color:white;
-  border:1px solid #bd8aff;
-  border-radius:22px;
-  padding:11px 20px;
-  font-weight:bold;
-  cursor:pointer;
-  box-shadow:0 0 15px #913cff66;
-  letter-spacing:1px;
-}
-
-.vip-overlay {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#080510ed;
-  z-index:99999;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-}
-
-.vip-overlay.active {display:flex;}
-
-.vip-login {
-  position:relative;
-  box-sizing:border-box;
-  width:100%;
-  max-width:360px;
-  padding:35px 25px;
-  text-align:center;
-  color:white;
-  background:#171020;
-  border:1px solid #9a55e8;
-  border-radius:18px;
-}
-
-.vip-close {
-  position:absolute;
-  right:15px;
-  top:10px;
-  background:none;
-  border:0;
-  color:white;
-  font-size:28px;
-  cursor:pointer;
-}
-
-.vip-crown {
-  font-size:42px;
-  color:#bd8aff;
-}
-
-.vip-login input {
-  box-sizing:border-box;
-  width:100%;
-  padding:14px;
-  margin:15px 0;
-  border:1px solid #7541a5;
-  border-radius:9px;
-  background:#0e0a14;
-  color:white;
-  text-align:center;
-}
-
-.vip-submit {
-  width:100%;
-  padding:14px;
-  color:white;
-  background:linear-gradient(135deg,#963ee9,#5716a5);
-  border:none;
-  border-radius:9px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.vip-message {
-  min-height:18px;
-  color:#ff7777;
-  font-size:13px;
-}
-
-.vip-content {
-  box-sizing:border-box;
-  width:min(94%,650px);
-  margin:30px auto;
-  padding:22px;
-  color:white;
-  background:#130d1c;
-  border:1px solid #9145d6;
-  border-radius:18px;
-}
-
-.vip-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:#c99aff;
-  font-weight:bold;
-  letter-spacing:2px;
-}
-
-.vip-tag {
-  padding:6px 10px;
-  border:1px solid #9145d6;
-  border-radius:20px;
-  font-size:10px;
-}
-
-.vip-subtitle {color:#b6a9c5;}
-
-.vip-tabs {
-  display:flex;
-  gap:8px;
-  margin:25px 0;
-}
-
-.vip-tab {
-  flex:1;
-  padding:12px 5px;
-  color:white;
-  background:#251832;
-  border:1px solid #55316f;
-  border-radius:9px;
-  cursor:pointer;
-}
-
-.vip-tab.active {
-  background:#792dc0;
-  border-color:#c18aff;
-}
-
-.vip-banner {
-  padding:28px 18px;
-  text-align:center;
-  border-radius:13px;
-  background:linear-gradient(135deg,#40205b,#170e25);
-  border:1px solid #7541a5;
-}
-
-.vip-banner span {
-  color:#d5b0ff;
-  letter-spacing:4px;
-  font-size:12px;
-}
-
-.vip-banner h3 {
-  font-size:27px;
-  letter-spacing:4px;
-}
-
-.vip-item {
-  display:flex;
-  gap:15px;
-  padding:17px;
-  margin:12px 0;
-  background:#241832;
-  border-radius:11px;
-}
-
-.vip-item > span {
-  color:#c18aff;
-  font-size:22px;
-}
-
-.vip-item p {
-  color:#b6a9c5;
-  margin-bottom:0;
-}
-
-.vip-gallery {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:18px;
-}
-
-.vip-photo-card {
-  min-width:0;
-  padding:8px;
-  background:#241832;
-  border:1px solid #7541a5;
-  border-radius:10px;
-  text-align:center;
-}
-
-.vip-photo-card img {
-  display:block;
-  width:100%;
-  height:95px;
-  object-fit:cover;
-  border-radius:7px;
-  margin-bottom:8px;
-}
-
-.vip-photo-card strong {
-  font-size:11px;
-  color:#d5b0ff;
-}
-
-.vip-contact {
-  margin-top:25px;
-  padding:18px;
-  background:#241832;
-  border:1px solid #7541a5;
-  border-radius:12px;
-  text-align:center;
-}
-
-.vip-contact p {color:#b6a9c5;}
-
-.vip-telegram,
-.vip-offer {
-  display:block;
-  box-sizing:border-box;
-  width:100%;
-  padding:14px 10px;
-  margin-top:12px;
-  border-radius:9px;
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
-  font-size:13px;
-  text-align:center;
-  background:linear-gradient(135deg,#963ee9,#5716a5);
-  border:1px solid #bd8aff;
-}
-
-.vip-offer {
-  background:linear-gradient(135deg,#583080,#301449);
-}
-
-.vip-exit {margin-top:25px;}
-
-@media(max-width:400px) {
-  .vip-content {padding:16px;}
-  .vip-photo-card img {height:80px;}
-}
-</style>
-
-<script>
+/* VIP */
 (() => {
   const ACCESS_CODE = "VIP2026";
-
   const modal = document.getElementById("vipModal");
   const input = document.getElementById("vipCode");
   const message = document.getElementById("vipMessage");
   const content = document.getElementById("vipContent");
-
-  document.getElementById("vipButton").onclick = () => {
-    modal.classList.add("active");
-    input.focus();
-  };
-
-  document.getElementById("vipClose").onclick = () => {
-    modal.classList.remove("active");
-    message.textContent = "";
-  };
-
+  document.getElementById("vipButton").onclick = () => { modal.classList.add("active"); input.focus(); };
+  document.getElementById("vipClose").onclick = () => { modal.classList.remove("active"); message.textContent = ""; };
   document.getElementById("vipSubmit").onclick = () => {
     if(input.value === ACCESS_CODE) {
-      modal.classList.remove("active");
-      content.hidden = false;
-      input.value = "";
-      message.textContent = "";
+      modal.classList.remove("active"); content.hidden = false; input.value = ""; message.textContent = "";
       content.scrollIntoView({behavior:"smooth"});
-    } else {
-      message.textContent = "Code incorrect. Réessayez.";
-      input.value = "";
-    }
+    } else { message.textContent = "Code incorrect. Réessayez."; input.value = ""; }
   };
-
-  input.addEventListener("keydown", event => {
-    if(event.key === "Enter") {
-      document.getElementById("vipSubmit").click();
-    }
-  });
-
+  input.addEventListener("keydown", e => { if(e.key === "Enter") document.getElementById("vipSubmit").click(); });
   document.querySelectorAll(".vip-tab").forEach(button => {
     button.addEventListener("click", () => {
-      document.querySelectorAll(".vip-tab").forEach(tab =>
-        tab.classList.remove("active")
-      );
-
+      document.querySelectorAll(".vip-tab").forEach(tab => tab.classList.remove("active"));
       button.classList.add("active");
-
-      document.querySelectorAll(".vip-panel").forEach(panel => {
-        panel.hidden = true;
-      });
-
-      document.getElementById(
-        "vip-" + button.dataset.tab
-      ).hidden = false;
+      document.querySelectorAll(".vip-panel").forEach(panel => panel.hidden = true);
+      document.getElementById("vip-" + button.dataset.tab).hidden = false;
     });
   });
-
-  document.getElementById("vipLogout").onclick = () => {
-    content.hidden = true;
-    window.scrollTo({top:0,behavior:"smooth"});
-  };
+  document.getElementById("vipLogout").onclick = () => { content.hidden = true; window.scrollTo({top:0,behavior:"smooth"}); };
 })();
+
+if(window.Telegram?.WebApp){
+  Telegram.WebApp.ready();
+  Telegram.WebApp.expand();
+  try{ Telegram.WebApp.setHeaderColor('#05050d'); Telegram.WebApp.setBackgroundColor('#05050d'); }catch(e){}
+}
+updateQR();
+render();
 </script>
-
-<!-- ========== FIN SIMONE PARIS VIP ========== -->
-
-
-
-<div style="text-align:center;padding:20px;color:#888;font-size:13px;position:relative;z-index:2">SIMONE PARIS © 2026<a href="https://t.me/simone750" style="color:#e879f9">🔌 @simone750</a><br>BOUTIQUE OFFICIEL</div>
 </body>
 </html>
