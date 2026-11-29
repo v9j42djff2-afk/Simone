@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:90px;overflow-x:hidden;position:relative}
+body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:40px;overflow-x:hidden;position:relative}
 .bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px 320px at 8% 5%,rgba(168,85,247,.55),transparent 60%),radial-gradient(520px 360px at 92% 28%,rgba(236,72,153,.45),transparent 60%),radial-gradient(650px 420px at 50% 95%,rgba(124,58,237,.5),transparent 60%);animation:glowMove 8s ease-in-out infinite}
 @keyframes glowMove{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .light-beam{position:fixed;top:0;left:-30%;width:32%;height:100%;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),rgba(236,72,153,.35),transparent);filter:blur(8px);animation:beam 3.2s linear infinite}
@@ -22,7 +22,6 @@ body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:90px;overfl
 @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 .fade{animation:fadeUp .7s ease both}.fade2{animation:fadeUp .7s .12s ease both}.fade3{animation:fadeUp .7s .25s ease both}.fade4{animation:fadeUp .7s .38s ease both}
 
-/* ===== TOPBAR ===== */
 .topbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(8,6,20,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(168,85,247,.35)}
 .logo-wrap{display:flex;align-items:center;gap:10px}
 .logo-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#a855f7,#ec4899);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 18px rgba(236,72,153,.5)}
@@ -32,13 +31,11 @@ body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:90px;overfl
 .status-pill{background:rgba(34,197,94,.15);border:1px solid #22c55e;color:#4ade80;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:6px}
 .status-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 8px #22c55e}
 
-/* ===== TABS ===== */
 .header-tabs{position:relative;z-index:2;display:flex;gap:8px;padding:12px 14px}
 .header-tabs button{flex:1;padding:11px 8px;border-radius:18px;border:0;font-weight:800;letter-spacing:.5px;cursor:pointer;font-size:12px}
 .tab-active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;box-shadow:0 0 20px rgba(236,72,153,.55)}
 .tab-off{background:rgba(26,26,46,.9);color:#aaa;border:1px solid rgba(76,29,149,.5)}
 
-/* ===== HERO ===== */
 .hero{position:relative;z-index:2;margin:0 14px 14px;border-radius:22px;overflow:hidden;height:210px;background:linear-gradient(160deg,#2e1065,#7c3aed,#05050d);border:1px solid rgba(236,72,153,.45);box-shadow:0 0 36px rgba(168,85,247,.4)}
 .hero img{width:100%;height:100%;object-fit:cover;opacity:.85}
 .hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:linear-gradient(transparent 20%,rgba(5,5,13,.92))}
@@ -47,13 +44,11 @@ body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:90px;overfl
 .hero-text p{color:#d8b4fe;margin:0 0 10px;font-size:12px}
 .canal-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;padding:9px 16px;border-radius:18px;font-weight:800;text-decoration:none;font-size:12px;box-shadow:0 0 16px rgba(236,72,153,.5);width:fit-content}
 
-/* ===== INFO ROW ===== */
 .info{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px;margin-bottom:6px}
 .info div{background:rgba(21,16,38,.95);border:1px solid rgba(124,58,237,.45);border-radius:14px;padding:10px 6px;text-align:center;font-size:11px;line-height:1.35}
 .info div b{display:block;margin-top:3px;color:#e9d5ff;font-size:11px}
 .info .ico{font-size:16px;margin-bottom:2px}
 
-/* ===== SEARCH + TOOLBAR ===== */
 .search{position:relative;z-index:2;margin:12px 14px 8px}
 .search input{width:100%;padding:13px 16px 13px 42px;border-radius:16px;border:1px solid rgba(168,85,247,.5);background:#12101f;color:#fff;font-size:14px;outline:none}
 .search::before{content:"🔍";position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.7}
@@ -61,7 +56,7 @@ body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:90px;overfl
 .toolbar button{flex:1;padding:10px 6px;border-radius:14px;border:1px solid rgba(76,29,149,.6);background:#1a1a2e;color:#c4b5fd;font-weight:800;cursor:pointer;font-size:11px}
 .toolbar button.active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border-color:transparent}
 
-/* ===== GRID 2 COLONNES ===== */
+/* GRILLE 2 COLONNES */
 .products-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 20px;position:relative;z-index:2}
 .card{background:linear-gradient(165deg,#1e1235 0%,#120a24 70%,#0a0a18);border-radius:18px;overflow:hidden;border:1px solid rgba(124,58,237,.4);box-shadow:0 8px 24px rgba(0,0,0,.4);position:relative}
 .card-media{position:relative;width:100%;aspect-ratio:1/1;background:#0a0a14;overflow:hidden}
@@ -90,21 +85,12 @@ button.commander{background:linear-gradient(90deg,#c084fc,#ec4899);color:#fff;bo
 button:active{transform:scale(.97)}
 button:disabled{opacity:.55}
 
-/* ===== SECTIONS ===== */
 .section{position:relative;z-index:2;margin:14px;background:linear-gradient(160deg,#1e1033,#120a24);border:1px solid rgba(76,29,149,.6);border-radius:20px;padding:16px;box-shadow:0 0 22px rgba(124,58,237,.25)}
 .review{background:#0a0a1a;border:1px solid #333;padding:12px;border-radius:14px;margin:8px 0}
 .badge-avis{background:#22c55e;color:#fff;padding:3px 9px;border-radius:16px;font-size:11px;font-weight:800}
 input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #444;background:#1a1a2e;color:#fff;outline:none}
 
-/* ===== BOTTOM NAV ===== */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:90;background:rgba(8,6,20,.95);backdrop-filter:blur(16px);border-top:1px solid rgba(168,85,247,.35);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.bottom-nav button{flex:1;background:transparent;border:0;color:#888;font-size:10px;font-weight:700;cursor:pointer;padding:6px 0}
-.bottom-nav button.active{color:#e879f9}
-.bottom-nav button span{display:block;font-size:20px;margin-bottom:2px}
-.cart-badge{position:absolute;top:2px;right:calc(20% - 8px);background:#ec4899;color:#fff;font-size:10px;font-weight:900;min-width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center}
-
-/* ===== CART ===== */
-.cart-float{position:fixed;bottom:78px;left:14px;right:14px;z-index:95;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border:0;padding:14px;border-radius:18px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 0 26px rgba(236,72,153,.7);display:none}
+.cart-float{position:fixed;bottom:20px;left:14px;right:14px;z-index:95;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border:0;padding:14px;border-radius:18px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 0 26px rgba(236,72,153,.7);display:none}
 .cart-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:none;align-items:end}
 .cart-box{background:#120a24;width:100%;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px;padding-bottom:30px}
 .cart-item{display:flex;gap:10px;background:#1e1033;border:1px solid #4c1d95;border-radius:14px;padding:10px;margin:10px 0;align-items:center}
@@ -134,7 +120,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
 #successBox .inner{background:#120a24;border:1px solid #22c55e;border-radius:22px;padding:22px;text-align:center;max-width:340px;width:100%}
 .hidden{display:none}
 
-/* BONUS */
 .daily-bonus{margin:14px;padding:18px;border-radius:20px;background:linear-gradient(145deg,#2e1065,#120a24);border:1px solid #c084fc;box-shadow:0 0 22px rgba(168,85,247,.25);text-align:center;color:#fff;position:relative;z-index:2}
 .daily-bonus h2{color:#e879f9;margin:0 0 8px;font-size:18px}
 .daily-bonus p{color:#d8b4fe;font-size:12px}
@@ -146,7 +131,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
 .bonus-button{width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:900;font-size:13px;cursor:pointer}
 .bonus-button:disabled{opacity:.55;cursor:default}
 
-/* PUB */
 .pub-section{padding:16px;color:#fff;background:rgba(12,16,27,.9);border-radius:18px;margin:14px;position:relative;z-index:2}
 .pub-section h2{text-align:center;font-size:18px;margin-bottom:16px}
 .pub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -155,7 +139,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
 .pub-card h3{font-size:14px;margin:8px 0}
 .pub-card button{width:100%;padding:10px 4px;border:none;border-radius:24px;background:linear-gradient(90deg,#168cff,#064bdc);color:#fff;font-weight:bold;font-size:12px;cursor:pointer}
 
-/* VIP */
 .vip-button{background:linear-gradient(135deg,#963ee9,#5716a5);color:#fff;border:1px solid #bd8aff;border-radius:20px;padding:10px 18px;font-weight:bold;cursor:pointer;box-shadow:0 0 14px #913cff66;letter-spacing:1px;margin:10px auto;display:block}
 .vip-overlay{display:none;position:fixed;inset:0;background:#080510ed;z-index:99999;align-items:center;justify-content:center;padding:18px}
 .vip-overlay.active{display:flex}
@@ -209,7 +192,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
   <p>PARIS • 75 • LIVRAISON</p>
 </div>
 
-<!-- TOPBAR -->
 <div class="topbar fade">
   <div class="logo-wrap">
     <div class="logo-icon">♛</div>
@@ -224,7 +206,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
   </div>
 </div>
 
-<!-- TABS -->
 <div class="header-tabs fade2">
   <button class="tab-active" onclick="showTab('home',this)">ACCUEIL</button>
   <button class="tab-off" onclick="showTab('shopSec',this)">BOUTIQUE</button>
@@ -232,7 +213,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
 </div>
 
 <div id="shop">
-  <!-- HERO -->
   <div class="hero fade2">
     <img src="sim .JPG" onerror="this.src='https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80'">
     <div class="hero-text">
@@ -242,7 +222,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
     </div>
   </div>
 
-  <!-- INFO -->
   <div class="info fade3">
     <div><div class="ico">🕐</div>11:00-23:00<br><b>Ouvert</b></div>
     <div><div class="ico">💶</div>Cash<br><b>Espèces</b></div>
@@ -250,7 +229,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
     <div><div class="ico">🚀</div>Livraison<br><b>Rapide Paris</b></div>
   </div>
 
-  <!-- HOME / PRODUITS -->
   <div id="home" class="tabSec">
     <div class="search fade3"><input id="search" placeholder="Rechercher un produit..." oninput="render()"></div>
     <div class="toolbar">
@@ -289,7 +267,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
     </div>
   </div>
 
-  <!-- BONUS -->
   <div class="daily-bonus" id="simoneDailyBonus">
     <h2>🎁 BONUS SIMONE PARIS</h2>
     <p>Reviens chaque jour récupérer ton bonus !<br>7 jours de fidélité = une récompense.</p>
@@ -300,7 +277,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
     <p id="bonusReward" aria-live="polite"></p>
   </div>
 
-  <!-- AVIS (home) -->
   <div class="section">
     <h2>⭐ Avis Clients <span class="badge-avis" id="avgBadge">4.9 / 5</span></h2>
     <div id="reviews"></div>
@@ -317,7 +293,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
     <button class="commander" onclick="addReview()">PUBLIER MON AVIS</button>
   </div>
 
-  <!-- INFO -->
   <div class="section">
     <h2>ℹ️ INFO</h2>
     <p style="color:#c4b5fd;font-size:13px;line-height:1.65">
@@ -329,7 +304,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
     </p>
   </div>
 
-  <!-- PUB -->
   <section class="pub-section">
     <h2>📣 Publicité & Annonces</h2>
     <div class="pub-grid">
@@ -351,22 +325,11 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
     </div>
   </section>
 
-  <!-- VIP BUTTON -->
   <button id="vipButton" class="vip-button">♛ VIP ACCESS</button>
-</div>
-
-<!-- BOTTOM NAV -->
-<div class="bottom-nav">
-  <button class="active" onclick="navGo('home',this)"><span>🏠</span>Accueil</button>
-  <button onclick="navGo('shopSec',this)"><span>🛍️</span>Boutique</button>
-  <button onclick="navGo('avisSec',this)"><span>⭐</span>Avis</button>
-  <button onclick="openCart()" style="position:relative"><span>🛒</span>Panier<span id="cartBadge" class="cart-badge">0</span></button>
-  <button onclick="document.getElementById('vipButton').click()"><span>⚙️</span>Plus</button>
 </div>
 
 <button id="cartFloat" class="cart-float" onclick="openCart()">🛒 VOIR MON PANIER</button>
 
-<!-- CART MODAL -->
 <div id="cartModal" class="cart-modal">
   <div class="cart-box">
     <h2>🛒 Mon Panier</h2>
@@ -413,7 +376,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
   </div>
 </div>
 
-<!-- VIP MODAL + CONTENT -->
 <div id="vipModal" class="vip-overlay">
   <div class="vip-login">
     <button id="vipClose" class="vip-close">×</button>
@@ -543,13 +505,6 @@ function showTab(id,btn){
   window.scrollTo({top:0,behavior:'smooth'});
   vibrate();
 }
-function navGo(id,btn){
-  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  let tabs=document.querySelectorAll('.header-tabs button');
-  let map={home:0,shopSec:1,avisSec:2};
-  showTab(id, tabs[map[id]]||null);
-}
 function selectVariant(pid,idx){ selectedVariant[pid]=idx; vibrate(); render(); }
 function getSel(p){ let idx=selectedVariant[p.id]||0; if(idx>=p.variants.length) idx=0; return {idx,v:p.variants[idx]}; }
 
@@ -590,13 +545,10 @@ function cartCount(){ return cart.reduce((a,c)=>a+c.qty,0); }
 
 function updateCartFloat(){
   let b=document.getElementById('cartFloat');
-  let badge=document.getElementById('cartBadge');
   let count=cartCount();
-  if(count===0){ b.style.display='none'; badge.style.display='none'; return; }
+  if(count===0){ b.style.display='none'; return; }
   b.style.display='block';
   b.textContent=`🛒 VOIR MON PANIER (${count}) - ${cartTotal()}€ →`;
-  badge.style.display='flex';
-  badge.textContent=count;
 }
 
 function openCart(){
@@ -697,7 +649,7 @@ function render(){
     box.innerHTML += `
       <div class="card">
         <div class="card-media">
-          <video src="${videoSrc(p.video)}" muted playsinline preload="metadata" loop></video>
+          <video src="${videoSrc(p.video)}" muted autoplay playsinline loop preload="auto"></video>
           <div class="stock-badge ${stockClass}">${stockTxt}</div>
           <button class="fav-btn ${isFav?'on':''}" onclick="toggleFav(${p.id})">${isFav?'❤️':'🤍'}</button>
         </div>
@@ -722,6 +674,14 @@ function render(){
         </div>
       </div>`;
   });
+
+  // Force play des vidéos (nécessaire sur iOS / Telegram)
+  setTimeout(() => {
+    document.querySelectorAll('.card-media video').forEach(v => {
+      v.muted = true;
+      v.play().catch(()=>{});
+    });
+  }, 300);
 
   let avg=reviews.length?(reviews.reduce((a,r)=>a+Number(r.stars),0)/reviews.length).toFixed(1):'4.9';
   document.getElementById('avgBadge').textContent=avg+' / 5 - '+reviews.length+' avis';
