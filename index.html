@@ -6,6 +6,23 @@
 <title>SIMONE PARIS • Mini App</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
+.wallet-whatsapp {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px;
+  border-radius: 16px;
+  background: #25D366;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 14px;
+  box-shadow: 0 0 18px rgba(37,211,102,.4);
+}
+.wallet-whatsapp:hover {
+  background: #1ebe5d;
+}
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:120px;overflow-x:hidden;position:relative}
 .bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px 320px at 8% 5%,rgba(168,85,247,.55),transparent 60%),radial-gradient(520px 360px at 92% 28%,rgba(236,72,153,.45),transparent 60%),radial-gradient(650px 420px at 50% 95%,rgba(124,58,237,.5),transparent 60%);animation:glowMove 8s ease-in-out infinite}
@@ -220,6 +237,14 @@ Ne pas envoyer en SOL / ETH, sinon perdu.
 <input id="clientCity" placeholder="Adresse exacte : code postale">
 <textarea id="clientNote" placeholder="Message pour LISA (optionnel)"></textarea>
 <button class="commander" id="checkoutBtn" onclick="checkout()">ENVOYER MA COMMANDE SUR @Simone750 →</button>
+<a
+  class="wallet-whatsapp"
+  href="https://wa.me/33605776769?text=Bonjour%2C%20je%20souhaite%20obtenir%20des%20informations."
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  🟢 CONTACTER SUR WHATSAPP →
+</a>
 <button onclick="closeCart()" style="background:#333;color:#fff;border:0;padding:12px;border-radius:12px;width:100%;margin-top:10px">Continuer mes achats</button>
 <button onclick="clearCart()" style="background:transparent;color:#ff6b6b;border:1px solid #ff6b6b;padding:10px;border-radius:12px;width:100%;margin-top:10px">Vider le panier</button>
 </div></div>
