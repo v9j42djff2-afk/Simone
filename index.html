@@ -44,14 +44,36 @@ body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:120px;overf
 .toolbar button{flex:1;padding:10px;border-radius:16px;border:1px solid #4c1d95;background:#1a1a2e;color:#c4b5fd;font-weight:800;cursor:pointer;font-size:12px}
 .toolbar button.active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff}
 
-.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 20px;position:relative;z-index:2}
-.card{background:linear-gradient(160deg,#2e1065,#120a24 60%,#0a0a1a);border-radius:16px;overflow:hidden;border:1px solid rgba(124,58,237,.45);box-shadow:0 6px 18px rgba(124,58,237,.35);position:relative}
-.card-inner{padding:10px}
+/* ===== GRILLE 2x2 PETITES CARTES ===== */
+.products-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding:0 12px 20px;
+  position:relative;
+  z-index:2;
+}
+.card{
+  background:linear-gradient(160deg,#2e1065,#120a24 60%,#0a0a1a);
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(124,58,237,.45);
+  box-shadow:0 6px 18px rgba(124,58,237,.35);
+  position:relative;
+}
+.card-inner{padding:10px;}
 .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .card-top .icon{width:28px;height:28px;background:rgba(255,255,255,.08);border:1px solid #a855f7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
 .fav-btn{background:rgba(0,0,0,.5);border:1px solid #ec4899;color:#fff;width:28px;height:28px;border-radius:50%;font-size:14px;cursor:pointer}
 .fav-btn.on{background:#ec4899}
-.card video,.card img{width:100%;height:120px;object-fit:cover;border-radius:10px;background:#000;display:block}
+.card video,.card img{
+  width:100%;
+  height:120px;
+  object-fit:cover;
+  border-radius:10px;
+  background:#000;
+  display:block;
+}
 .stock{font-size:10px;font-weight:800;margin:6px 0 2px}
 .stock.ok{color:#22c55e}
 .stock.low{color:#facc15}
@@ -67,7 +89,16 @@ body{background:#05050d;color:#fff;margin:0;padding:0;padding-bottom:120px;overf
 .variant-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .chip{padding:4px 7px;border-radius:12px;border:1px solid #4c1d95;background:#1a1a2e;color:#c4b5fd;font-size:10px;font-weight:800;cursor:pointer}
 .chip.active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border-color:#fff}
-button.add-cart,button.commander{width:100%;border:0;border-radius:10px;font-weight:900;cursor:pointer;font-size:11px;padding:8px 4px;margin-top:6px}
+button.add-cart,button.commander{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  font-weight:900;
+  cursor:pointer;
+  font-size:11px;
+  padding:8px 4px;
+  margin-top:6px;
+}
 button.add-cart{background:#fff;color:#000}
 button.commander{background:linear-gradient(90deg,#c084fc,#ec4899);color:#fff}
 
@@ -111,494 +142,89 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
 .tournee-row{display:flex;gap:8px;margin-top:8px}
 .tournee-btn{flex:1;padding:14px 6px;border-radius:16px;border:1px solid #4c1d95;background:#1a1a2e;color:#fff;font-weight:900;cursor:pointer;font-size:14px}
 .tournee-btn.active{background:linear-gradient(90deg,#a855f7,#ec4899);border-color:#fff;box-shadow:0 0 16px rgba(236,72,153,.7)}
-
-/* Language selector */
-.lang-bar{display:flex;gap:8px;justify-content:center;margin:18px 0 10px}
-.lang-btn{flex:1;padding:12px 6px;border-radius:14px;border:1px solid #4c1d95;background:#1a1a2e;color:#c4b5fd;font-weight:900;font-size:13px;cursor:pointer}
-.lang-btn.active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border-color:#fff}
-.lang-switch{position:fixed;top:12px;right:12px;z-index:50;display:flex;gap:4px;background:rgba(10,10,24,.85);padding:4px;border-radius:20px;border:1px solid rgba(168,85,247,.4)}
-.lang-switch button{background:transparent;border:0;color:#aaa;font-size:12px;font-weight:800;padding:6px 8px;border-radius:14px;cursor:pointer}
-.lang-switch button.active{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff}
 </style>
 </head>
 <body>
-<div class="bg-glow"></div><div class="light-beam"></div>
-<div id="toast">✅ Ajouté !</div>
-
-<div id="successBox"><div class="inner"><div style="font-size:50px">✅</div><h2 style="margin:10px 0" data-i18n="order_copied">Commande copier !</h2><p id="successText" style="color:#c4b5fd;line-height:1.6"></p><p style="font-size:12px;color:#888" data-i18n="order_copied_hint">Le message est copié, tu as juste à appuyer sur ENVOYER chez @Simone750</p><button class="commander" onclick="closeSuccess()" data-i18n="ok_continue">OK, CONTINUER →</button></div></div>
-
+<div class="bg-glow"></div><div class="light-beam"></div><div id="toast">✅ Ajouté !</div>
+<div id="successBox"><div class="inner"><div style="font-size:50px">✅</div><h2 style="margin:10px 0">Commande copier !</h2><p id="successText" style="color:#c4b5fd;line-height:1.6"></p><p style="font-size:12px;color:#888">Le message est copié, tu as juste à appuyer sur ENVOYER chez @Simone750</p><button class="commander" onclick="closeSuccess()">OK, CONTINUER →</button></div></div>
 <div id="splash"><div class="splash-logo"></div><h1>SIMONE</h1><p>PARIS • 75 • LIVRAISON</p></div>
-
-<!-- Sélecteur de langue permanent -->
-<div class="lang-switch" id="langSwitch">
-  <button data-lang="fr" class="active">FR</button>
-  <button data-lang="en">EN</button>
-  <button data-lang="es">ES</button>
-</div>
-
-<div class="header-tabs fade2">
-  <button class="tab-active" onclick="showTab('home',this)" data-i18n="tab_home">ACCUEIL</button>
-  <button class="tab-off" onclick="showTab('shopSec',this)" data-i18n="tab_shop">BOUTIQUE</button>
-  <button class="tab-off" onclick="showTab('avisSec',this)" data-i18n="tab_reviews">AVIS</button>
-</div>
-
+<div class="header-tabs fade2"><button class="tab-active" onclick="showTab('home',this)">ACCUEIL</button><button class="tab-off" onclick="showTab('shopSec',this)">BOUTIQUE</button><button class="tab-off" onclick="showTab('avisSec',this)">AVIS</button></div>
 <div id="shop">
   <div class="hero fade2">
     <img src="sim .JPG" onerror="this.src='https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80'">
-    <div class="hero-text">
-      <span class="pill">✨ SIMONE • PARIS ✨</span>
-      <h1><span></span></h1>
-      <p>&nbsp;</p>
-      <a class="canal-btn" href="https://t.me/simoneparis75" target="_blank" data-i18n="official_channel">📢 CANAL OFFICIEL →</a>
-    </div>
+    <div class="hero-text"><span class="pill">✨ SIMONE • PARIS ✨</span><h1><span></span></h1><p> &nbsp;&nbsp; &nbsp;&nbsp;  &nbsp;&nbsp; </p><a class="canal-btn" href="https://t.me/simoneparis75" target="_blank">📢 CANAL OFFICIEL →</a></div>
   </div>
-
-  <div class="info fade3">
-    <div>🕐 11:00 - 23:00<br><b data-i18n="open">Ouvert</b></div>
-    <div>💶 Cash<br><b data-i18n="cash">Espèces</b></div>
-    <div>🪙 USDT TON<br><b>Crypto</b></div>
-    <div>🚀 <span data-i18n="delivery">Livraison</span><br><b data-i18n="fast_paris">Rapide Paris</b></div>
-  </div>
-
+  <div class="info fade3"><div>🕐 11:00 - 23:00<br><b>Ouvert</b></div><div>💶 Cash<br><b>Espèces</b></div><div>🪙 USDT TON<br><b>Crypto</b></div><div>🚀 Livraison<br><b>Rapide Paris</b></div></div>
   <div id="home" class="tabSec">
-    <div class="search fade3"><input id="search" data-i18n-placeholder="search_placeholder" placeholder="🔍 Rechercher un produit..." oninput="render()"></div>
-    <div class="toolbar">
-      <button id="btnAll" class="active" onclick="setFilter('all',this)" data-i18n="all">TOUS</button>
-      <button id="btnFav" onclick="setFilter('fav',this)" data-i18n="favorites">❤️ FAVORIS</button>
-      <button onclick="toggleSort()">🔃 <span data-i18n="sort">TRIER</span> : <span id="sortLabel">POPULAIRE</span></button>
-    </div>
+    <div class="search fade3"><input id="search" placeholder="🔍 Rechercher un produit..." oninput="render()"></div>
+    <div class="toolbar"><button id="btnAll" class="active" onclick="setFilter('all',this)">TOUS</button><button id="btnFav" onclick="setFilter('fav',this)">❤️ FAVORIS</button><button onclick="toggleSort()">🔃 TRIER : <span id="sortLabel">POPULAIRE</span></button></div>
     
+    <!-- GRILLE 2x2 -->
     <div id="products" class="products-grid fade4"></div>
-    <p id="empty" style="text-align:center;color:#aaa;padding:30px" data-i18n="no_products">Aucun produit.</p>
+    <p id="empty" style="text-align:center;color:#aaa;padding:30px">Aucun produit.</p>
   </div>
-
-  <div id="shopSec" class="tabSec hidden">
-    <div class="section">
-      <h2 data-i18n="shop_title">🛍️ Boutique Telegram</h2>
-      <p style="color:#c4b5fd;font-size:14px" data-i18n="shop_desc">Choisis ton produit, choisis ton poids, ajoute au panier.</p>
-      <button class="commander" onclick="showTab('home',document.querySelectorAll('.header-tabs button')[0])" data-i18n="see_products">VOIR LES PRODUITS →</button>
-    </div>
-  </div>
-
-  <div id="avisSec" class="tabSec hidden">
-    <div class="section">
-      <h2>⭐ <span data-i18n="customer_reviews">Avis Clients</span> <span class="badge-avis" id="avgBadge2">4.9 / 5</span></h2>
-      <div id="reviews2"></div>
-      <h3 style="margin-top:20px" data-i18n="leave_review">✍️ Laisser un avis</h3>
-      <input id="rName2" data-i18n-placeholder="your_name" placeholder="Ton prénom">
-      <select id="rStars2">
-        <option value="5">⭐⭐⭐⭐⭐ - 5</option>
-        <option value="4">⭐⭐⭐⭐ - 4</option>
-        <option value="3">⭐⭐⭐ - 3</option>
-        <option value="2">⭐⭐ - 2</option>
-        <option value="1">⭐ - 1</option>
-      </select>
-      <textarea id="rText2" data-i18n-placeholder="your_review" placeholder="Ton avis..."></textarea>
-      <button class="commander" onclick="addReview2()" data-i18n="publish_review">PUBLIER MON AVIS</button>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>⭐ <span data-i18n="customer_reviews">Avis Clients</span> <span class="badge-avis" id="avgBadge">4.9 / 5</span></h2>
-    <div id="reviews"></div>
-    <h3 style="margin-top:20px" data-i18n="leave_review">✍️ Laisser un avis</h3>
-    <input id="rName" data-i18n-placeholder="your_name" placeholder="Ton prénom">
-    <select id="rStars">
-      <option value="5">⭐⭐⭐⭐⭐ - 5</option>
-      <option value="4">⭐⭐⭐⭐ - 4</option>
-      <option value="3">⭐⭐⭐ - 3</option>
-      <option value="2">⭐⭐ - 2</option>
-      <option value="1">⭐ - 1</option>
-    </select>
-    <textarea id="rText" data-i18n-placeholder="your_review" placeholder="Ton avis..."></textarea>
-    <button class="commander" onclick="addReview()" data-i18n="publish_review">PUBLIER MON AVIS</button>
-  </div>
-
-  <div class="section">
-    <h2>ℹ️ INFO</h2>
-    <p style="color:#c4b5fd;font-size:14px;line-height:1.7" data-i18n="info_text">
-      💶 ESPECES - 50minimum à la livraison<br>
-      📍Livrons à domicile choisissez une tournée et votre commande sera livree a l'heure.<br>
-      🪙 USDT TON - 200minimum paiement avant envoi<br>
-      📦 Nous expédions discrètement par colis avec des transporteurs de confiance en point relais.<br>
-      ☎️ SEUL CONTACT @simone750
-    </p>
-  </div>
+  <div id="shopSec" class="tabSec hidden"><div class="section"><h2>🛍️ Boutique Telegram</h2><p style="color:#c4b5fd;font-size:14px">Choisis ton produit, choisis ton poids, ajoute au panier.</p><button class="commander" onclick="showTab('home',document.querySelectorAll('.header-tabs button')[0])">VOIR LES PRODUITS →</button></div></div>
+  <div id="avisSec" class="tabSec hidden"><div class="section"><h2>⭐ Avis Clients <span class="badge-avis" id="avgBadge2">4.9 / 5</span></h2><div id="reviews2"></div><h3 style="margin-top:20px">✍️ Laisser un avis</h3><input id="rName2" placeholder="Ton prénom"><select id="rStars2"><option value="5">⭐⭐⭐⭐⭐ - 5 étoiles</option><option value="4">⭐⭐⭐⭐ - 4 étoiles</option><option value="3">⭐⭐⭐ - 3 étoiles</option><option value="2">⭐⭐ - 2 étoiles</option><option value="1">⭐ - 1 étoile</option></select><textarea id="rText2" placeholder="Ton avis..."></textarea><button class="commander" onclick="addReview2()">PUBLIER MON AVIS</button></div></div>
+  <div class="section"><h2>⭐ Avis Clients <span class="badge-avis" id="avgBadge">4.9 / 5</span></h2><div id="reviews"></div><h3 style="margin-top:20px">✍️ Laisser un avis</h3><input id="rName" placeholder="Ton prénom"><select id="rStars"><option value="5">⭐⭐⭐⭐⭐ - 5 étoiles</option><option value="4">⭐⭐⭐⭐ - 4 étoiles</option><option value="3">⭐⭐⭐ - 3 étoiles</option><option value="2">⭐⭐ - 2 étoiles</option><option value="1">⭐ - 1 étoile</option></select><textarea id="rText" placeholder="Ton avis..."></textarea><button class="commander" onclick="addReview()">PUBLIER MON AVIS</button></div>
+  <div class="section"><h2>ℹ️ INFO</h2><p style="color:#c4b5fd;font-size:14px;line-height:1.7">💶 ESPECES - 50minimum à la livraison<br>📍Livrons à domicile choisissez une tournée et votre commande sera livree a l'heure.<br>🪙 USDT TON - 200minimum paiement avant envoi<br>📦 Nous expédions discrètement par colis avec des transporteurs de confiance en point relais.<br>☎️ SEUL CONTACT @simone750</p></div>
 </div>
-
 <button id="cartFloat" class="cart-float" onclick="openCart()">🛒 VOIR MON PANIER</button>
 
 <div id="cartModal" class="cart-modal"><div class="cart-box">
-  <h2 data-i18n="my_cart">🛒 Mon Panier</h2>
-  <div id="cartItems"></div>
-  <div id="cartTotal" style="font-size:20px;font-weight:900;margin:15px 0"></div>
+<h2>🛒 Mon Panier</h2>
+<div id="cartItems"></div>
+<div id="cartTotal" style="font-size:20px;font-weight:900;margin:15px 0"></div>
 
-  <div class="pay-title" data-i18n="choose_payment">CHOISIS TON PAIEMENT :</div>
-  <div class="pay-row">
-    <button id="payCashBtn" class="pay-btn active" onclick="setPayment('cash')" data-i18n="cash_pay">💵 ESPÈCES</button>
-    <button id="payUsdtBtn" class="pay-btn" onclick="setPayment('usdt')">🪙 USDT TON</button>
-  </div>
-
-  <div id="payCashBox" class="pay-box">
-    💵 <b data-i18n="cash_delivery">Espèces à la livraison</b><br><br>
-    <b id="cashAmount">0€</b>
-  </div>
-
-  <div id="payUsdtBox" class="pay-box" style="display:none">
-    <div class="order-head"><span data-i18n="order">Commande</span> : <b id="orderId">LISA-00000</b></div>
-    <p style="text-align:center;margin:12px 0 0">🪙 <b>USDT - Réseau TON</b><br><span data-i18n="amount_to_send">Montant à envoyer</span> : <b id="usdtAmount" style="font-size:18px">0€ en USDT</b></p>
-    <div class="qr-wrap"><img id="qrImg" src="" alt="QR USDT TON"><p data-i18n="scan_qr">Scanne pour payer en USDT TON</p></div>
-    <button class="wallet-tg" onclick="openTelegramWallet()" data-i18n="open_wallet">💙 OUVRIR WALLET TELEGRAM →</button>
-    <p style="text-align:center;font-size:11px;color:#a78bfa;margin:6px 0 0" data-i18n="address_copied">Adresse déjà copiée, tu as juste à coller dans Wallet</p>
-    <b data-i18n="usdt_address">Adresse USDT TON :</b>
-    <div class="addr-box">UQCtFJuu1lWedOSx9lnBpFR3P_dddEPRRllhS7kpWkgSg4vT</div>
-    <button class="copy-btn" onclick="copyAddress()" data-i18n="copy_address">📋 COPIER L'ADRESSE</button>
-    <button class="copy-btn" style="background:#a855f7;color:#fff" onclick="copyAmount()" data-i18n="copy_amount">💰 COPIER LE MONTANT : <span id="copyAmountTxt">0€</span></button>
-    <div class="warn" data-i18n="payment_warning">
-      ⚠️ <b>PAIEMENT AVANT ENVOI</b><br>
-      Envoie le montant exact en USDT <b>réseau TON uniquement</b>, puis envoie ta capture à @Simone750.<br>
-      Ne pas envoyer en SOL / ETH, sinon perdu.
-    </div>
-  </div>
-
-  <div class="pay-title" data-i18n="choose_tour">🚚 CHOISIS TA TOURNÉE :</div>
-  <div class="tournee-row">
-    <button id="tour13" class="tournee-btn" onclick="setTournee('13H')">🕐 13H</button>
-    <button id="tour18" class="tournee-btn active" onclick="setTournee('18H')">🕕 18H</button>
-    <button id="tour23" class="tournee-btn" onclick="setTournee('23H')">🕚 23H</button>
-  </div>
-  <p style="font-size:12px;color:#a78bfa;margin:6px 0 0;text-align:center"><span data-i18n="selected_tour">Tournée choisie</span> : <b id="tourneeLabel" style="color:#e879f9">18H</b></p>
-
-  <input id="clientName" data-i18n-placeholder="phone_placeholder" placeholder="Ton num : telephone">
-  <input id="clientCity" data-i18n-placeholder="address_placeholder" placeholder="Adresse exacte : code postale">
-  <textarea id="clientNote" data-i18n-placeholder="note_placeholder" placeholder="Message pour LISA (optionnel)"></textarea>
-  <button class="commander" id="checkoutBtn" onclick="checkout()" data-i18n="send_order">ENVOYER MA COMMANDE SUR @Simone750 →</button>
-  <button onclick="closeCart()" style="background:#333;color:#fff;border:0;padding:12px;border-radius:12px;width:100%;margin-top:10px" data-i18n="continue_shopping">Continuer mes achats</button>
-  <button onclick="clearCart()" style="background:transparent;color:#ff6b6b;border:1px solid #ff6b6b;padding:10px;border-radius:12px;width:100%;margin-top:10px" data-i18n="empty_cart">Vider le panier</button>
-</div></div>
-
-<!-- ========== WELCOME POPUP AVEC LANGUES ========== -->
-<div id="welcome-popup" style="
-position:fixed;inset:0;z-index:10000;background:rgba(5,5,13,.96);
-display:flex;align-items:center;justify-content:center;padding:20px;">
-  <div style="
-  background:linear-gradient(145deg,#2e1065,#160d25);
-  border:1px solid #ec4899;border-radius:24px;padding:28px 20px;
-  text-align:center;max-width:360px;width:100%;
-  box-shadow:0 0 35px #a855f766;">
-    <div style="font-size:48px">🔥</div>
-    <h2 style="color:#f0abfc" data-i18n="welcome_title">BIENVENUE CHEZ<br>SIMONE PARIS !</h2>
-    <p style="color:#e9d5ff;line-height:1.7;margin:12px 0" data-i18n="welcome_text">
-      Choisis ta langue pour continuer
-    </p>
-
-    <!-- Sélecteur de langue -->
-    <div class="lang-bar">
-      <button class="lang-btn" onclick="chooseLanguage('fr')">🇫🇷 Français</button>
-      <button class="lang-btn" onclick="chooseLanguage('en')">🇬🇧 English</button>
-      <button class="lang-btn" onclick="chooseLanguage('es')">🇪🇸 Español</button>
-    </div>
-
-    <button id="enterBtn" onclick="enterShop()" style="
-    width:100%;padding:15px;border:0;border-radius:20px;
-    background:linear-gradient(90deg,#a855f7,#ec4899);
-    color:white;font-weight:bold;font-size:15px;margin-top:8px;display:none;" data-i18n="enter_shop">
-      ENTRER DANS LA BOUTIQUE 🛍️
-    </button>
-    <p style="font-size:11px;color:#c4b5fd;margin-top:15px" data-i18n="delivery_paris">LIVRAISON PARIS 75</p>
-  </div>
+<div class="pay-title">CHOISIS TON PAIEMENT :</div>
+<div class="pay-row">
+  <button id="payCashBtn" class="pay-btn active" onclick="setPayment('cash')">💵 ESPÈCES</button>
+  <button id="payUsdtBtn" class="pay-btn" onclick="setPayment('usdt')">🪙 USDT TON</button>
 </div>
 
+<div id="payCashBox" class="pay-box">
+💵 <b>Espèces à la livraison</b><br>
+<br>
+<b id="cashAmount">0€</b>
+</div>
+
+<div id="payUsdtBox" class="pay-box" style="display:none">
+<div class="order-head"><span>Commande : <b id="orderId">LISA-00000</b></span></div>
+<p style="text-align:center;margin:12px 0 0">🪙 <b>USDT - Réseau TON</b><br>Montant à envoyer : <b id="usdtAmount" style="font-size:18px">0€ en USDT</b></p>
+
+<div class="qr-wrap"><img id="qrImg" src="" alt="QR USDT TON"><p>Scanne pour payer en USDT TON</p></div>
+
+<button class="wallet-tg" onclick="openTelegramWallet()">💙 OUVRIR WALLET TELEGRAM →</button>
+<p style="text-align:center;font-size:11px;color:#a78bfa;margin:6px 0 0">Adresse déjà copiée, tu as juste à coller dans Wallet</p>
+
+<b>Adresse USDT TON :</b>
+<div class="addr-box">UQCtFJuu1lWedOSx9lnBpFR3P_dddEPRRllhS7kpWkgSg4vT</div>
+<button class="copy-btn" onclick="copyAddress()">📋 COPIER L'ADRESSE</button>
+<button class="copy-btn" style="background:#a855f7;color:#fff" onclick="copyAmount()">💰 COPIER LE MONTANT : <span id="copyAmountTxt">0€</span></button>
+
+<div class="warn">
+⚠️ <b>PAIEMENT AVANT ENVOI</b><br>
+Envoie le montant exact en USDT <b>réseau TON uniquement</b>, puis envoie ta capture à @Simone750.<br>
+Ne pas envoyer en SOL / ETH, sinon perdu.
+</div>
+</div>
+
+<div class="pay-title">🚚 CHOISIS TA TOURNÉE :</div>
+<div class="tournee-row">
+  <button id="tour13" class="tournee-btn" onclick="setTournee('13H')">🕐 13H</button>
+  <button id="tour18" class="tournee-btn active" onclick="setTournee('18H')">🕕 18H</button>
+  <button id="tour23" class="tournee-btn" onclick="setTournee('23H')">🕚 23H</button>
+</div>
+<p style="font-size:12px;color:#a78bfa;margin:6px 0 0;text-align:center">Tournée choisie : <b id="tourneeLabel" style="color:#e879f9">18H</b></p>
+
+<input id="clientName" placeholder="Ton num : telephone">
+<input id="clientCity" placeholder="Adresse exacte : code postale">
+<textarea id="clientNote" placeholder="Message pour LISA (optionnel)"></textarea>
+<button class="commander" id="checkoutBtn" onclick="checkout()">ENVOYER MA COMMANDE SUR @Simone750 →</button>
+<button onclick="closeCart()" style="background:#333;color:#fff;border:0;padding:12px;border-radius:12px;width:100%;margin-top:10px">Continuer mes achats</button>
+<button onclick="clearCart()" style="background:transparent;color:#ff6b6b;border:1px solid #ff6b6b;padding:10px;border-radius:12px;width:100%;margin-top:10px">Vider le panier</button>
+</div></div>
+
 <script>
-/* ===================== TRADUCTIONS ===================== */
-const T = {
-  fr: {
-    welcome_title: "BIENVENUE CHEZ<br>SIMONE PARIS !",
-    welcome_text: "Choisis ta langue pour continuer",
-    enter_shop: "ENTRER DANS LA BOUTIQUE 🛍️",
-    delivery_paris: "LIVRAISON PARIS 75",
-    tab_home: "ACCUEIL",
-    tab_shop: "BOUTIQUE",
-    tab_reviews: "AVIS",
-    official_channel: "📢 CANAL OFFICIEL →",
-    open: "Ouvert",
-    cash: "Espèces",
-    delivery: "Livraison",
-    fast_paris: "Rapide Paris",
-    search_placeholder: "🔍 Rechercher un produit...",
-    all: "TOUS",
-    favorites: "❤️ FAVORIS",
-    sort: "TRIER",
-    popular: "POPULAIRE",
-    price_low: "PRIX ↓",
-    price_high: "PRIX ↑",
-    no_products: "Aucun produit.",
-    no_favorites: "Aucun favori. Clique sur ❤️",
-    shop_title: "🛍️ Boutique Telegram",
-    shop_desc: "Choisis ton produit, choisis ton poids, ajoute au panier.",
-    see_products: "VOIR LES PRODUITS →",
-    customer_reviews: "Avis Clients",
-    leave_review: "✍️ Laisser un avis",
-    your_name: "Ton prénom",
-    your_review: "Ton avis...",
-    publish_review: "PUBLIER MON AVIS",
-    info_text: "💶 ESPECES - 50€ minimum à la livraison<br>📍Livrons à domicile, choisissez une tournée et votre commande sera livrée à l'heure.<br>🪙 USDT TON - 200€ minimum, paiement avant envoi<br>📦 Nous expédions discrètement par colis avec des transporteurs de confiance en point relais.<br>☎️ SEUL CONTACT @simone750",
-    my_cart: "🛒 Mon Panier",
-    choose_payment: "CHOISIS TON PAIEMENT :",
-    cash_pay: "💵 ESPÈCES",
-    cash_delivery: "Espèces à la livraison",
-    order: "Commande",
-    amount_to_send: "Montant à envoyer",
-    scan_qr: "Scanne pour payer en USDT TON",
-    open_wallet: "💙 OUVRIR WALLET TELEGRAM →",
-    address_copied: "Adresse déjà copiée, tu as juste à coller dans Wallet",
-    usdt_address: "Adresse USDT TON :",
-    copy_address: "📋 COPIER L'ADRESSE",
-    copy_amount: "💰 COPIER LE MONTANT :",
-    payment_warning: "⚠️ <b>PAIEMENT AVANT ENVOI</b><br>Envoie le montant exact en USDT <b>réseau TON uniquement</b>, puis envoie ta capture à @Simone750.<br>Ne pas envoyer en SOL / ETH, sinon perdu.",
-    choose_tour: "🚚 CHOISIS TA TOURNÉE :",
-    selected_tour: "Tournée choisie",
-    phone_placeholder: "Ton num : téléphone",
-    address_placeholder: "Adresse exacte : code postal",
-    note_placeholder: "Message pour LISA (optionnel)",
-    send_order: "ENVOYER MA COMMANDE SUR @Simone750 →",
-    continue_shopping: "Continuer mes achats",
-    empty_cart: "Vider le panier",
-    order_copied: "Commande copiée !",
-    order_copied_hint: "Le message est copié, tu as juste à appuyer sur ENVOYER chez @Simone750",
-    ok_continue: "OK, CONTINUER →",
-    added: "✅ Ajouté !",
-    added_fav: "❤️ Ajouté aux favoris",
-    cart_empty: "Ton panier est vide",
-    see_cart: "🛒 VOIR MON PANIER",
-    in_stock: "✅ En stock",
-    low_stock: "⚠️ Plus que",
-    weight: "POIDS :",
-    from: "À partir de",
-    add_cart: "🛒 AJOUTER",
-    in_cart: "✅ PANIER",
-    order_btn: "COMMANDER →",
-    total: "TOTAL",
-    sending: "⏳ ENVOI...",
-    paid_usdt: "🪙 J'AI PAYÉ EN USDT - ENVOYER MA COMMANDE →"
-  },
-  en: {
-    welcome_title: "WELCOME TO<br>SIMONE PARIS !",
-    welcome_text: "Choose your language to continue",
-    enter_shop: "ENTER THE SHOP 🛍️",
-    delivery_paris: "PARIS 75 DELIVERY",
-    tab_home: "HOME",
-    tab_shop: "SHOP",
-    tab_reviews: "REVIEWS",
-    official_channel: "📢 OFFICIAL CHANNEL →",
-    open: "Open",
-    cash: "Cash",
-    delivery: "Delivery",
-    fast_paris: "Fast Paris",
-    search_placeholder: "🔍 Search a product...",
-    all: "ALL",
-    favorites: "❤️ FAVORITES",
-    sort: "SORT",
-    popular: "POPULAR",
-    price_low: "PRICE ↓",
-    price_high: "PRICE ↑",
-    no_products: "No products.",
-    no_favorites: "No favorites. Tap ❤️",
-    shop_title: "🛍️ Telegram Shop",
-    shop_desc: "Choose your product, choose the weight, add to cart.",
-    see_products: "SEE PRODUCTS →",
-    customer_reviews: "Customer Reviews",
-    leave_review: "✍️ Leave a review",
-    your_name: "Your name",
-    your_review: "Your review...",
-    publish_review: "PUBLISH MY REVIEW",
-    info_text: "💶 CASH - €50 minimum on delivery<br>📍Home delivery, choose a tour and your order will be delivered on time.<br>🪙 USDT TON - €200 minimum, payment before shipping<br>📦 We ship discreetly with trusted carriers to pickup points.<br>☎️ ONLY CONTACT @simone750",
-    my_cart: "🛒 My Cart",
-    choose_payment: "CHOOSE YOUR PAYMENT:",
-    cash_pay: "💵 CASH",
-    cash_delivery: "Cash on delivery",
-    order: "Order",
-    amount_to_send: "Amount to send",
-    scan_qr: "Scan to pay with USDT TON",
-    open_wallet: "💙 OPEN TELEGRAM WALLET →",
-    address_copied: "Address already copied, just paste in Wallet",
-    usdt_address: "USDT TON Address:",
-    copy_address: "📋 COPY ADDRESS",
-    copy_amount: "💰 COPY AMOUNT:",
-    payment_warning: "⚠️ <b>PAYMENT BEFORE SHIPPING</b><br>Send the exact amount in USDT <b>TON network only</b>, then send screenshot to @Simone750.<br>Do not send on SOL / ETH or it will be lost.",
-    choose_tour: "🚚 CHOOSE YOUR TOUR:",
-    selected_tour: "Selected tour",
-    phone_placeholder: "Your phone number",
-    address_placeholder: "Exact address : postal code",
-    note_placeholder: "Message for LISA (optional)",
-    send_order: "SEND MY ORDER TO @Simone750 →",
-    continue_shopping: "Continue shopping",
-    empty_cart: "Empty cart",
-    order_copied: "Order copied!",
-    order_copied_hint: "Message is copied, just press SEND at @Simone750",
-    ok_continue: "OK, CONTINUE →",
-    added: "✅ Added!",
-    added_fav: "❤️ Added to favorites",
-    cart_empty: "Your cart is empty",
-    see_cart: "🛒 VIEW MY CART",
-    in_stock: "✅ In stock",
-    low_stock: "⚠️ Only",
-    weight: "WEIGHT:",
-    from: "From",
-    add_cart: "🛒 ADD",
-    in_cart: "✅ CART",
-    order_btn: "ORDER →",
-    total: "TOTAL",
-    sending: "⏳ SENDING...",
-    paid_usdt: "🪙 I PAID WITH USDT - SEND MY ORDER →"
-  },
-  es: {
-    welcome_title: "¡BIENVENIDO A<br>SIMONE PARIS!",
-    welcome_text: "Elige tu idioma para continuar",
-    enter_shop: "ENTRAR EN LA TIENDA 🛍️",
-    delivery_paris: "ENTREGA PARÍS 75",
-    tab_home: "INICIO",
-    tab_shop: "TIENDA",
-    tab_reviews: "OPINIONES",
-    official_channel: "📢 CANAL OFICIAL →",
-    open: "Abierto",
-    cash: "Efectivo",
-    delivery: "Entrega",
-    fast_paris: "Rápida París",
-    search_placeholder: "🔍 Buscar un producto...",
-    all: "TODOS",
-    favorites: "❤️ FAVORITOS",
-    sort: "ORDENAR",
-    popular: "POPULAR",
-    price_low: "PRECIO ↓",
-    price_high: "PRECIO ↑",
-    no_products: "Ningún producto.",
-    no_favorites: "Ningún favorito. Toca ❤️",
-    shop_title: "🛍️ Tienda Telegram",
-    shop_desc: "Elige tu producto, elige el peso, añade al carrito.",
-    see_products: "VER PRODUCTOS →",
-    customer_reviews: "Opiniones de clientes",
-    leave_review: "✍️ Dejar una opinión",
-    your_name: "Tu nombre",
-    your_review: "Tu opinión...",
-    publish_review: "PUBLICAR MI OPINIÓN",
-    info_text: "💶 EFECTIVO - 50€ mínimo en la entrega<br>📍Entrega a domicilio, elige una ruta y tu pedido llegará a la hora.<br>🪙 USDT TON - 200€ mínimo, pago antes del envío<br>📦 Enviamos de forma discreta con transportistas de confianza a puntos de recogida.<br>☎️ ÚNICO CONTACTO @simone750",
-    my_cart: "🛒 Mi Carrito",
-    choose_payment: "ELIGE TU PAGO:",
-    cash_pay: "💵 EFECTIVO",
-    cash_delivery: "Efectivo en la entrega",
-    order: "Pedido",
-    amount_to_send: "Cantidad a enviar",
-    scan_qr: "Escanea para pagar con USDT TON",
-    open_wallet: "💙 ABRIR WALLET TELEGRAM →",
-    address_copied: "Dirección ya copiada, solo pégala en Wallet",
-    usdt_address: "Dirección USDT TON:",
-    copy_address: "📋 COPIAR DIRECCIÓN",
-    copy_amount: "💰 COPIAR CANTIDAD:",
-    payment_warning: "⚠️ <b>PAGO ANTES DEL ENVÍO</b><br>Envía la cantidad exacta en USDT <b>solo red TON</b>, luego envía captura a @Simone750.<br>No envíes en SOL / ETH o se perderá.",
-    choose_tour: "🚚 ELIGE TU RUTA:",
-    selected_tour: "Ruta elegida",
-    phone_placeholder: "Tu número de teléfono",
-    address_placeholder: "Dirección exacta : código postal",
-    note_placeholder: "Mensaje para LISA (opcional)",
-    send_order: "ENVIAR MI PEDIDO A @Simone750 →",
-    continue_shopping: "Seguir comprando",
-    empty_cart: "Vaciar carrito",
-    order_copied: "¡Pedido copiado!",
-    order_copied_hint: "El mensaje está copiado, solo pulsa ENVIAR en @Simone750",
-    ok_continue: "OK, CONTINUAR →",
-    added: "✅ ¡Añadido!",
-    added_fav: "❤️ Añadido a favoritos",
-    cart_empty: "Tu carrito está vacío",
-    see_cart: "🛒 VER MI CARRITO",
-    in_stock: "✅ En stock",
-    low_stock: "⚠️ Solo quedan",
-    weight: "PESO:",
-    from: "Desde",
-    add_cart: "🛒 AÑADIR",
-    in_cart: "✅ CARRITO",
-    order_btn: "PEDIR →",
-    total: "TOTAL",
-    sending: "⏳ ENVIANDO...",
-    paid_usdt: "🪙 YA PAGUÉ CON USDT - ENVIAR MI PEDIDO →"
-  }
-};
-
-let currentLang = localStorage.getItem('simone_lang') || null;
-
-function t(key) {
-  return (T[currentLang] && T[currentLang][key]) || T.fr[key] || key;
-}
-
-function applyLanguage() {
-  if (!currentLang) return;
-
-  // Textes avec data-i18n
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (T[currentLang][key]) {
-      el.innerHTML = T[currentLang][key];
-    }
-  });
-
-  // Placeholders
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    if (T[currentLang][key]) {
-      el.placeholder = T[currentLang][key];
-    }
-  });
-
-  // Sort label
-  const sortLabel = document.getElementById('sortLabel');
-  if (sortLabel) {
-    sortLabel.textContent = sortMode === 'pop' ? t('popular') : sortMode === 'low' ? t('price_low') : t('price_high');
-  }
-
-  // Lang switch active
-  document.querySelectorAll('#langSwitch button').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === currentLang);
-  });
-
-  // Checkout button
-  updateCheckoutBtn();
-
-  // Re-render products (pour stock, boutons, etc.)
-  render();
-  updateCartFloat();
-}
-
-function chooseLanguage(lang) {
-  currentLang = lang;
-  localStorage.setItem('simone_lang', lang);
-  applyLanguage();
-
-  // Affiche le bouton entrer
-  document.getElementById('enterBtn').style.display = 'block';
-
-  // Active le bouton de langue
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
-}
-
-function enterShop() {
-  if (!currentLang) {
-    alert('Choisis une langue / Choose a language / Elige un idioma');
-    return;
-  }
-  document.getElementById('welcome-popup').remove();
-}
-
-// Sélecteur permanent
-document.getElementById('langSwitch').addEventListener('click', e => {
-  if (e.target.dataset.lang) {
-    currentLang = e.target.dataset.lang;
-    localStorage.setItem('simone_lang', currentLang);
-    applyLanguage();
-  }
-});
-
-/* ===================== RESTE DU CODE ===================== */
 const TELEGRAM_ORDER = "Simone750";
 const USDT_ADDRESS = "UQCtFJuu1lWedOSx9lnBpFR3P_dddEPRRllhS7kpWkgSg4vT";
 let paymentMethod = 'cash';
@@ -625,7 +251,6 @@ let favs = []; try{ favs = JSON.parse(localStorage.getItem('lisa_favs') || '[]')
 let selectedVariant = {};
 let currentFilter = 'all';
 let sortMode = 'pop';
-
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function videoSrc(name){ return encodeURI(name); }
 function vibrate(){ try{ if(window.Telegram?.WebApp?.HapticFeedback) Telegram.WebApp.HapticFeedback.impactOccurred('light'); }catch(e){} }
@@ -645,32 +270,13 @@ function setTournee(h){
 }
 function save(){ try{ localStorage.setItem('lisa_cart', JSON.stringify(cart)); localStorage.setItem('lisa_favs', JSON.stringify(favs)); }catch(e){} render(); }
 function setFilter(f,btn){ currentFilter=f; document.getElementById('btnAll').classList.toggle('active',f==='all'); document.getElementById('btnFav').classList.toggle('active',f==='fav'); render(); }
-function toggleSort(){ 
-  sortMode = sortMode==='pop' ? 'low' : sortMode==='low' ? 'high' : 'pop'; 
-  document.getElementById('sortLabel').textContent = sortMode==='pop' ? t('popular') : sortMode==='low' ? t('price_low') : t('price_high'); 
-  render(); 
-}
-function toggleFav(id){ if(favs.includes(id)) favs=favs.filter(x=>x!==id); else { favs.push(id); showToast(t('added_fav')); } save(); }
+function toggleSort(){ sortMode = sortMode==='pop' ? 'low' : sortMode==='low' ? 'high' : 'pop'; document.getElementById('sortLabel').textContent = sortMode==='pop'?'POPULAIRE':sortMode==='low'?'PRIX ↓':'PRIX ↑'; render(); }
+function toggleFav(id){ if(favs.includes(id)) favs=favs.filter(x=>x!==id); else { favs.push(id); showToast('❤️ Ajouté aux favoris'); } save(); }
 function showTab(id,btn){ document.querySelectorAll('.tabSec').forEach(s=>s.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.querySelectorAll('.header-tabs button').forEach(b=>{b.className='tab-off'}); if(btn) btn.className='tab-active'; window.scrollTo({top:0,behavior:'smooth'}); vibrate(); }
+function navGo(id,btn){ document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); let tabs=document.querySelectorAll('.header-tabs button'); let map={home:0,shopSec:1,avisSec:2}; showTab(id, tabs[map[id]]||null); }
 function selectVariant(pid,idx){ selectedVariant[pid]=idx; vibrate(); render(); }
 function getSel(p){ let idx=selectedVariant[p.id]||0; if(idx>=p.variants.length) idx=0; return {idx,v:p.variants[idx]}; }
-
-function updateCheckoutBtn(){
-  const btn = document.getElementById('checkoutBtn');
-  if(!btn) return;
-  btn.textContent = paymentMethod==='usdt' ? t('paid_usdt') : t('send_order');
-}
-
-function setPayment(m){ 
-  paymentMethod=m; 
-  document.getElementById('payCashBtn').classList.toggle('active',m==='cash'); 
-  document.getElementById('payUsdtBtn').classList.toggle('active',m==='usdt'); 
-  document.getElementById('payCashBox').style.display = m==='cash'?'block':'none'; 
-  document.getElementById('payUsdtBox').style.display = m==='usdt'?'block':'none'; 
-  updateCheckoutBtn();
-  if(m==='usdt') updateQR(); 
-  vibrate(); 
-}
+function setPayment(m){ paymentMethod=m; document.getElementById('payCashBtn').classList.toggle('active',m==='cash'); document.getElementById('payUsdtBtn').classList.toggle('active',m==='usdt'); document.getElementById('payCashBox').style.display = m==='cash'?'block':'none'; document.getElementById('payUsdtBox').style.display = m==='usdt'?'block':'none'; document.getElementById('checkoutBtn').textContent = m==='usdt' ? '🪙 J\'AI PAYÉ EN USDT - ENVOYER MA COMMANDE →' : 'ENVOYER MA COMMANDE SUR @Simone750 →'; if(m==='usdt') updateQR(); vibrate(); }
 function updateQR(){
   const oid = document.getElementById('orderId'); if(oid) oid.textContent = orderId;
   const qr = document.getElementById('qrImg'); if(!qr) return;
@@ -678,43 +284,17 @@ function updateQR(){
 }
 function openTelegramWallet(){
   try{ if(navigator.clipboard) navigator.clipboard.writeText(USDT_ADDRESS).catch(()=>{}); }catch(e){}
-  showToast('📋 ' + (currentLang==='en' ? 'Address copied!' : currentLang==='es' ? '¡Dirección copiada!' : 'Adresse copiée !'));
+  showToast('📋 Adresse copiée ! Ouverture Wallet...');
   let ok = openTG("https://t.me/wallet");
   if(!ok){ try{ window.location.href = "tg://resolve?domain=wallet"; }catch(e){} }
 }
-function copyAddress(){ try{ if(navigator.clipboard) navigator.clipboard.writeText(USDT_ADDRESS).then(()=>showToast('📋 ' + (currentLang==='en'?'Address copied!':currentLang==='es'?'¡Dirección copiada!':'Adresse copiée !'))).catch(()=>{}); }catch(e){} }
-function copyAmount(){ try{ if(navigator.clipboard) navigator.clipboard.writeText(String(cartTotal())).then(()=>showToast('💰 ' + cartTotal() + ' USDT')).catch(()=>{}); }catch(e){} }
-
-function addToCart(id){ 
-  let p=products.find(x=>x.id===id); 
-  let {v}=getSel(p); 
-  let key=p.id+"_"+v.label; 
-  let f=cart.find(x=>x.key===key); 
-  if(f) f.qty++; else cart.push({key:key,id:p.id,name:p.name,variant:v.label,price:Number(v.price),photo:p.photo,video:p.video,qty:1}); 
-  vibrate(); save(); 
-  showToast(t('added') + ' ' + p.name + ' - ' + v.label); 
-}
+function copyAddress(){ try{ if(navigator.clipboard) navigator.clipboard.writeText(USDT_ADDRESS).then(()=>showToast('📋 Adresse copiée !')).catch(()=>{}); }catch(e){} }
+function copyAmount(){ try{ if(navigator.clipboard) navigator.clipboard.writeText(String(cartTotal())).then(()=>showToast('💰 Montant copié : '+cartTotal()+' USDT')).catch(()=>{}); }catch(e){} }
+function addToCart(id){ let p=products.find(x=>x.id===id); let {v}=getSel(p); let key=p.id+"_"+v.label; let f=cart.find(x=>x.key===key); if(f) f.qty++; else cart.push({key:key,id:p.id,name:p.name,variant:v.label,price:Number(v.price),photo:p.photo,video:p.video,qty:1}); vibrate(); save(); showToast('✅ '+p.name+' - '+v.label+' ajouté !'); }
 function cartTotal(){ return cart.reduce((a,c)=>a+c.price*c.qty,0); }
 function cartCount(){ return cart.reduce((a,c)=>a+c.qty,0); }
-function updateCartFloat(){ 
-  let b=document.getElementById('cartFloat'); 
-  if(cart.length===0){ b.style.display='none'; return; } 
-  b.style.display='block'; 
-  b.textContent = `${t('see_cart')} (${cartCount()}) - ${cartTotal()}€ →`; 
-}
-function openCart(){ 
-  let box=document.getElementById('cartItems'); 
-  if(cart.length===0){ box.innerHTML=`<p>${t('cart_empty')}</p>`; } 
-  else { 
-    box.innerHTML=cart.map((c,i)=>`<div class="cart-item">${c.video?`<video src="${videoSrc(c.video)}" muted playsinline preload="none"></video>`:`<img src="${esc(c.photo)}">`}<div style="flex:1"><b>${esc(c.name)}</b><br><span style="color:#e879f9;font-weight:800">⚖️ ${esc(c.variant)}</span><br>${c.price}€ x ${c.qty} = <b>${c.price*c.qty}€</b></div><button class="qty-btn" onclick="changeQty(${i},-1)">-</button><b>${c.qty}</b><button class="qty-btn" onclick="changeQty(${i},1)">+</button><button class="qty-btn" style="background:#ff4444" onclick="removeFromCart(${i})">✕</button></div>`).join(''); 
-  } 
-  document.getElementById('cartTotal').textContent = t('total') + ' : ' + cartTotal() + '€ - ' + (paymentMethod==='usdt'?'USDT TON':'Cash'); 
-  document.getElementById('cashAmount').textContent=cartTotal()+'€'; 
-  document.getElementById('usdtAmount').textContent=cartTotal()+'€ en USDT'; 
-  document.getElementById('copyAmountTxt').textContent=cartTotal()+'€'; 
-  if(paymentMethod==='usdt') updateQR(); 
-  document.getElementById('cartModal').style.display='flex'; 
-}
+function updateCartFloat(){ let b=document.getElementById('cartFloat'); if(cart.length===0){ b.style.display='none'; return; } b.style.display='block'; b.textContent=`🛒 VOIR MON PANIER (${cartCount()}) - ${cartTotal()}€ →`; }
+function openCart(){ let box=document.getElementById('cartItems'); if(cart.length===0){ box.innerHTML='<p>Ton panier est vide.</p>'; } else { box.innerHTML=cart.map((c,i)=>`<div class="cart-item">${c.video?`<video src="${videoSrc(c.video)}" muted playsinline preload="none"></video>`:`<img src="${esc(c.photo)}">`}<div style="flex:1"><b>${esc(c.name)}</b><br><span style="color:#e879f9;font-weight:800">⚖️ ${esc(c.variant)}</span><br>${c.price}€ x ${c.qty} = <b>${c.price*c.qty}€</b></div><button class="qty-btn" onclick="changeQty(${i},-1)">-</button><b>${c.qty}</b><button class="qty-btn" onclick="changeQty(${i},1)">+</button><button class="qty-btn" style="background:#ff4444" onclick="removeFromCart(${i})">✕</button></div>`).join(''); } document.getElementById('cartTotal').textContent='TOTAL : '+cartTotal()+'€ - '+(paymentMethod==='usdt'?'USDT TON':'Cash'); document.getElementById('cashAmount').textContent=cartTotal()+'€'; document.getElementById('usdtAmount').textContent=cartTotal()+'€ en USDT'; document.getElementById('copyAmountTxt').textContent=cartTotal()+'€'; if(paymentMethod==='usdt') updateQR(); document.getElementById('cartModal').style.display='flex'; }
 function closeCart(){ document.getElementById('cartModal').style.display='none'; }
 function closeSuccess(){
   document.getElementById('successBox').style.display='none';
@@ -728,20 +308,13 @@ function closeSuccess(){
 function changeQty(i,d){ cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); save(); openCart(); }
 function removeFromCart(i){ cart.splice(i,1); save(); openCart(); }
 function clearCart(){ cart=[]; save(); openCart(); }
-function buildCartMessage(){ 
-  let n=document.getElementById('clientName').value||''; 
-  let c=document.getElementById('clientCity').value||''; 
-  let note=document.getElementById('clientNote').value||''; 
-  let lines=cart.map(x=>`• ${x.name} - ${x.variant} x${x.qty} - ${x.price*x.qty}€`).join('\n'); 
-  let pay = paymentMethod==='usdt' ? `🪙 PAIEMENT : USDT TON via WALLET TELEGRAM @wallet\nCOMMANDE : ${orderId}\n📍 ADRESSE : ${USDT_ADDRESS}\n💰 MONTANT : ${cartTotal()} USDT\n⚠️ PAIEMENT AVANT ENVOI - Capture à envoyer` : `💵 PAIEMENT : ESPÈCES à la livraison`; 
-  return `🛒 NOUVELLE COMMANDE\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n🚚 TOURNÉE : ${selectedTournee}\n📦 PRODUITS :\n${lines}\n💰 TOTAL : ${cartTotal()}€\n${pay}`+(note?`\n📝 ${note}`:''); 
-}
+function buildCartMessage(){ let n=document.getElementById('clientName').value||''; let c=document.getElementById('clientCity').value||''; let note=document.getElementById('clientNote').value||''; let lines=cart.map(x=>`• ${x.name} - ${x.variant} x${x.qty} - ${x.price*x.qty}€`).join('\n'); let pay = paymentMethod==='usdt' ? `🪙 PAIEMENT : USDT TON via WALLET TELEGRAM @wallet\nCOMMANDE : ${orderId}\n📍 ADRESSE : ${USDT_ADDRESS}\n💰 MONTANT : ${cartTotal()} USDT\n⚠️ PAIEMENT AVANT ENVOI - Capture à envoyer` : `💵 PAIEMENT : ESPÈCES à la livraison`; return `🛒 NOUVELLE COMMANDE\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n🚚 TOURNÉE : ${selectedTournee}\n📦 PRODUITS :\n${lines}\n💰 TOTAL : ${cartTotal()}€\n${pay}`+(note?`\n📝 ${note}`:''); }
 function checkout(){
   if(isSending) return;
-  if(cart.length===0){ showToast(t('cart_empty')); return; }
+  if(cart.length===0){ showToast('Ton panier est vide'); return; }
   isSending = true;
   let btn = document.getElementById('checkoutBtn');
-  btn.disabled = true; btn.textContent = t('sending');
+  btn.disabled = true; btn.textContent = '⏳ ENVOI...';
   pauseAllVideos();
   let msg = buildCartMessage();
   let oldId = orderId;
@@ -754,11 +327,10 @@ function checkout(){
   document.getElementById('successText').innerHTML = 'Commande <b>'+oldId+'</b><br>Total : <b>'+total+'€</b><br>'+payTxt;
   document.getElementById('successBox').style.display='flex';
   btn.disabled = false;
-  updateCheckoutBtn();
+  btn.textContent = paymentMethod==='usdt' ? '🪙 J\'AI PAYÉ EN USDT - ENVOYER MA COMMANDE →' : 'ENVOYER MA COMMANDE SUR @Simone750 →';
   isSending = false;
   vibrate();
 }
-
 function render(){ 
   const q=(document.getElementById('search')?.value||'').toLowerCase(); 
   let list=products.filter(p=>p.name.toLowerCase().includes(q)); 
@@ -769,8 +341,8 @@ function render(){
   const box=document.getElementById('products'); 
   box.innerHTML=''; 
   document.getElementById('empty').style.display=list.length?'none':'block'; 
-  if(currentFilter==='fav'&&!list.length) document.getElementById('empty').textContent = t('no_favorites'); 
-  else document.getElementById('empty').textContent = t('no_products'); 
+  if(currentFilter==='fav'&&!list.length) document.getElementById('empty').textContent='Aucun favori. Clique sur ❤️'; 
+  else document.getElementById('empty').textContent='Aucun produit.'; 
   
   list.forEach(p=>{ 
     let {idx,v}=getSel(p); 
@@ -785,19 +357,19 @@ function render(){
             <button class="fav-btn ${isFav?'on':''}" onclick="toggleFav(${p.id})">${isFav?'❤️':'🤍'}</button>
           </div>
           <video src="${videoSrc(p.video)}" controls preload="none" playsinline muted></video>
-          <div class="stock ${p.stock<=3?'low':'ok'}">${p.stock<=3 ? t('low_stock') + ' ' + p.stock + ' !' : t('in_stock')}</div>
+          <div class="stock ${p.stock<=3?'low':'ok'}">${p.stock<=3?'⚠️ Plus que '+p.stock+' !':'✅ En stock'}</div>
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.desc||'')}</p>
           <div class="variant-box">
-            <label>${t('weight')}</label>
+            <label>POIDS :</label>
             <div class="variant-chips">
               ${p.variants.map((vv,i)=>`<button class="chip ${i===idx?'active':''}" onclick="selectVariant(${p.id},${i})">${esc(vv.label)} ${vv.price}€</button>`).join('')}
             </div>
           </div>
           <div class="stars">⭐⭐⭐⭐⭐ 5.0</div>
-          <div class="price">${t('from')} <b>${v.price}€</b></div>
-          <button class="add-cart" onclick="addToCart(${p.id})">${inCart ? t('in_cart') + ' ('+inCart+')' : t('add_cart')}</button>
-          <button class="commander" onclick="addToCart(${p.id});openCart()">${t('order_btn')}</button>
+          <div class="price">À partir de <b>${v.price}€</b></div>
+          <button class="add-cart" onclick="addToCart(${p.id})">${inCart?'✅ PANIER ('+inCart+')':'🛒 AJOUTER'}</button>
+          <button class="commander" onclick="addToCart(${p.id});openCart()">COMMANDER →</button>
         </div>
       </div>`;
   }); 
@@ -810,26 +382,732 @@ function render(){
   document.getElementById('reviews2').innerHTML=html; 
   updateCartFloat(); 
 }
-
 function addReview(){ const n=document.getElementById('rName').value,t=document.getElementById('rText').value,s=document.getElementById('rStars').value; if(!n||!t){ showToast('Mets prénom + avis'); return; } reviews.unshift({name:n,stars:Number(s),text:t,date:"À l'instant"}); save(); showToast('Merci ! Avis publié ❤️'); document.getElementById('rName').value=''; document.getElementById('rText').value=''; }
 function addReview2(){ const n=document.getElementById('rName2').value,t=document.getElementById('rText2').value,s=document.getElementById('rStars2').value; if(!n||!t){ showToast('Mets prénom + avis'); return; } reviews.unshift({name:n,stars:Number(s),text:t,date:"À l'instant"}); save(); showToast('Merci ! Avis publié ❤️'); document.getElementById('rName2').value=''; document.getElementById('rText2').value=''; }
-
 function updateCountdown(){ let now=new Date(); let end=new Date(); end.setHours(23,0,0,0); if(now>end) end.setDate(end.getDate()+1); let diff=end-now; let h=Math.floor(diff/3600000), m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000); let el=document.getElementById('countdown'); if(el) el.textContent=`⏰ ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
 setInterval(updateCountdown,1000); updateCountdown(); updateQR();
-
 if(window.Telegram?.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); try{ Telegram.WebApp.setHeaderColor('#05050d'); Telegram.WebApp.setBackgroundColor('#05050d'); }catch(e){} }
-
-// Si une langue est déjà sauvegardée, on l’applique et on cache le popup
-if (currentLang) {
-  applyLanguage();
-  document.getElementById('welcome-popup')?.remove();
-} else {
-  // Sinon on attend le choix
-  render();
-}
+render();
 </script>
 
-<!-- Le reste de ton code (bonus, VIP, pub...) reste identique, tu peux le coller après -->
+<!-- BONUS QUOTIDIEN SIMONE PARIS -->
+<style>
+.daily-bonus {
+  margin: 15px;
+  padding: 22px;
+  border-radius: 24px;
+  background: linear-gradient(145deg,#2e1065,#120a24);
+  border: 1px solid #c084fc;
+  box-shadow: 0 0 25px rgba(168,85,247,.3);
+  text-align: center;
+  color: white;
+}
+.daily-bonus h2 { color: #e879f9; margin: 0 0 10px; }
+.daily-bonus p { color: #d8b4fe; font-size: 13px; }
+.bonus-days {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 6px;
+  margin: 18px 0;
+}
+.bonus-day {
+  padding: 12px 2px;
+  background: #1a1a2e;
+  border: 1px solid #4c1d95;
+  border-radius: 12px;
+  font-size: 11px;
+  color: #c4b5fd;
+}
+.bonus-day.done {
+  background: linear-gradient(135deg,#a855f7,#ec4899);
+  color: white;
+}
+.bonus-progress {
+  height: 10px;
+  background: #090914;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+.bonus-progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#a855f7,#ec4899);
+  transition: width .4s;
+}
+.bonus-button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(90deg,#a855f7,#ec4899);
+  color: white;
+  font-weight: 900;
+  font-size: 14px;
+  cursor: pointer;
+}
+.bonus-button:disabled { opacity: .6; cursor: default; }
+</style>
+
+<div class="daily-bonus" id="simoneDailyBonus">
+  <h2>🎁 BONUS SIMONE PARIS</h2>
+  <p>Reviens chaque jour récupérer ton bonus !<br>
+  7 jours de fidélité = une récompense promotionnelle.</p>
+
+  <div class="bonus-days" id="bonusDays"></div>
+  <div class="bonus-progress">
+    <div class="bonus-progress-fill" id="bonusProgress"></div>
+  </div>
+
+  <p id="bonusStatus">Chargement...</p>
+  <button class="bonus-button" id="bonusButton" type="button">
+    🎁 RÉCUPÉRER MON BONUS
+  </button>
+  <p id="bonusReward" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  const KEY = "simone_daily_bonus_v1";
+  const daysEl = document.getElementById("bonusDays");
+  const progressEl = document.getElementById("bonusProgress");
+  const statusEl = document.getElementById("bonusStatus");
+  const buttonEl = document.getElementById("bonusButton");
+  const rewardEl = document.getElementById("bonusReward");
+
+  function today() {
+    const d = new Date();
+    return d.getFullYear() + "-" +
+      String(d.getMonth()+1).padStart(2,"0") + "-" +
+      String(d.getDate()).padStart(2,"0");
+  }
+
+  function yesterday() {
+    const d = new Date();
+    d.setDate(d.getDate()-1);
+    return d.getFullYear() + "-" +
+      String(d.getMonth()+1).padStart(2,"0") + "-" +
+      String(d.getDate()).padStart(2,"0");
+  }
+
+  function load() {
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY));
+      if (data && Number.isInteger(data.streak) &&
+          data.streak >= 0 && data.streak <= 7) return data;
+    } catch (e) {}
+    return { streak: 0, lastDate: "", reward: false };
+  }
+
+  function save(data) {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }
+
+  function render() {
+    const data = load();
+    daysEl.innerHTML = "";
+
+    for (let i = 1; i <= 7; i++) {
+      const day = document.createElement("div");
+      day.className = "bonus-day" + (i <= data.streak ? " done" : "");
+      day.textContent = i <= data.streak ? "✓ J" + i : "J" + i;
+      daysEl.appendChild(day);
+    }
+
+    progressEl.style.width = (data.streak / 7 * 100) + "%";
+
+    if (data.reward) {
+      statusEl.textContent = "🏆 Tes 7 jours sont terminés !";
+      rewardEl.textContent = "🎉 Ta récompense promotionnelle est débloquée.";
+      buttonEl.textContent = "RÉCOMPENSE DÉBLOQUÉE";
+      buttonEl.disabled = true;
+    } else if (data.lastDate === today()) {
+      statusEl.textContent = "✅ Bonus déjà récupéré aujourd'hui !";
+      rewardEl.textContent = "Reviens demain pour continuer.";
+      buttonEl.textContent = "À DEMAIN ❤️";
+      buttonEl.disabled = true;
+    } else {
+      statusEl.textContent = "🔥 Jour " + (data.streak + 1) + " sur 7";
+      rewardEl.textContent = "";
+      buttonEl.textContent = "🎁 RÉCUPÉRER MON BONUS";
+      buttonEl.disabled = false;
+    }
+  }
+
+  buttonEl.addEventListener("click", function () {
+    const data = load();
+    const date = today();
+
+    if (data.lastDate === date || data.reward) return;
+
+    if (data.lastDate !== yesterday()) data.streak = 0;
+
+    data.streak = Math.min(7, data.streak + 1);
+    data.lastDate = date;
+
+    if (data.streak === 7) data.reward = true;
+
+    save(data);
+    render();
+  });
+
+  render();
+})();
+</script>
+
+<section class="pub-section">
+  <h2>📣 Publicité & Annonces</h2>
+
+  <div class="pub-grid">
+
+    <div class="pub-card">
+      <img src="vip.JPG" alt="Canaux">
+      <h3>Vip</h3>
+      <button onclick="location.href='https://t.me/+KTI1bVpK1dMwMDRk'">
+        Rejoindre le canal
+      </button>
+    </div>
+
+    <div class="pub-card">
+      <img src="soso.JPG" alt="Profil vérifié">
+      <h3>Simone</h3>
+      <button onclick="location.href='https://t.me/simone750'">
+        Voir le profil
+      </button>
+    </div>
+
+    <div class="pub-card">
+      <img src="lisa.jpg" alt="Livreur">
+      <h3>Lisa</h3>
+      <button onclick="location.href='https://t.me/lisaparis'">
+        Voir
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.pub-section {
+  padding: 20px;
+  color: white;
+  background: #0c101b;
+  border-radius: 20px;
+}
+
+.pub-section h2 {
+  text-align: center;
+  font-size: 23px;
+  margin-bottom: 25px;
+}
+
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.pub-card {
+  background: #171d2d;
+  border: 1px solid #244caa;
+  border-radius: 20px;
+  padding: 15px 10px;
+  text-align: center;
+}
+
+.pub-card img {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #168cff;
+}
+
+.pub-card h3 {
+  font-size: 17px;
+  margin: 12px 0;
+}
+
+.pub-card button {
+  width: 100%;
+  padding: 12px 5px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #168cff, #064bdc);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+</style>
+
+<!-- ========== SIMONE PARIS VIP ========== -->
+
+<button id="vipButton" class="vip-button">♛ VIP ACCESS</button>
+
+<div id="vipModal" class="vip-overlay">
+  <div class="vip-login">
+    <button id="vipClose" class="vip-close">×</button>
+    <div class="vip-crown">♛</div>
+    <h2>SIMONE PARIS</h2>
+    <p>ACCÈS PRIVÉ VIP</p>
+    <input id="vipCode" type="password"
+      placeholder="Entrez votre code VIP" autocomplete="off">
+    <button id="vipSubmit" class="vip-submit">DÉVERROUILLER</button>
+    <p id="vipMessage" class="vip-message"></p>
+  </div>
+</div>
+
+<section id="vipContent" class="vip-content" hidden>
+
+  <div class="vip-header">
+    <span>♛ VIP</span>
+    <span class="vip-tag">MEMBRE VIP</span>
+  </div>
+
+  <h2>Bienvenue dans le club privé</h2>
+  <p class="vip-subtitle">Votre espace exclusif vous attend</p>
+
+  <nav class="vip-tabs">
+    <button class="vip-tab active" data-tab="home">Accueil</button>
+    <button class="vip-tab" data-tab="offers">Offres</button>
+    <button class="vip-tab" data-tab="menu">Menu VIP</button>
+  </nav>
+
+  <div id="vip-home" class="vip-panel">
+    <div class="vip-banner">
+      <span>SIMONE PARIS</span>
+      <h3>PRIVATE CLUB</h3>
+      <p>Un espace réservé à nos membres</p>
+    </div>
+    <h3>Votre espace VIP</h3>
+    <p>Retrouvez ici vos offres et votre sélection exclusive</p>
+  </div>
+
+  <div id="vip-offers" class="vip-panel" hidden>
+    <h3>Offres exclusives</h3>
+
+    <div class="vip-item">
+      <span>✦</span>
+      <div>
+        <strong>CODE PROMO -20%</strong>
+        <p>dipo jusquau 3 decembre</p>
+      </div>
+    </div>
+
+    <a class="vip-telegram" href="https://t.me/simone750"
+       target="_blank" rel="noopener">
+       ✦ CONTACT PRIVÉ
+    </a>
+  </div>
+
+  <div id="vip-menu" class="vip-panel" hidden>
+    <h3>♛ MENU VIP</h3>
+    <p class="vip-subtitle">Découvrez notre sélection exclusive.</p>
+
+    <div class="vip-gallery">
+
+      <div class="vip-photo-card">
+        <img src="papaya.JPG" alt="Collection 01">
+        <strong>FILTRE 50G 200€</strong>
+      </div>
+
+      <div class="vip-photo-card">
+        <img src="calm.JPG" alt="Collection 02">
+        <strong>CALIMOUSSE 50G 180€</strong>
+      </div>
+
+      <div class="vip-photo-card">
+        <img src="caliab .mov" alt="Collection 03">
+        <strong>CALI US 50G 350€</strong>
+      </div>
+
+      <div class="vip-photo-card">
+        <img src="amn.MP4" alt="Collection 04">
+        <strong>AMNESIA 50G 260</strong>
+      </div>
+
+      <div class="vip-photo-card">
+        <img src="mous.MOV" alt="Collection 05">
+        <strong>MOUSSEUX 50G 150€</strong>
+      </div>
+
+    </div>
+
+    <div class="vip-contact">
+      <h3></h3>
+      <p>Une question ? Contactez-nous directement.</p>
+
+      <a class="vip-telegram" href="https://t.me/simone750"
+         target="_blank" rel="noopener">
+         💬 CONTACTER SIMONE SUR TELEGRAM
+      </a>
+
+      <a class="vip-offer" href="https://t.me/simone750"
+         target="_blank" rel="noopener">
+         ✦ FAIRE UNE DEMANDE
+      </a>
+    </div>
+  </div>
+
+  <button id="vipLogout" class="vip-submit vip-exit">
+    QUITTER L'ESPACE VIP
+  </button>
+
+</section>
+
+<style>
+.vip-button {
+  background:linear-gradient(135deg,#963ee9,#5716a5);
+  color:white;
+  border:1px solid #bd8aff;
+  border-radius:22px;
+  padding:11px 20px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 15px #913cff66;
+  letter-spacing:1px;
+}
+
+.vip-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#080510ed;
+  z-index:99999;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.vip-overlay.active {display:flex;}
+
+.vip-login {
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  max-width:360px;
+  padding:35px 25px;
+  text-align:center;
+  color:white;
+  background:#171020;
+  border:1px solid #9a55e8;
+  border-radius:18px;
+}
+
+.vip-close {
+  position:absolute;
+  right:15px;
+  top:10px;
+  background:none;
+  border:0;
+  color:white;
+  font-size:28px;
+  cursor:pointer;
+}
+
+.vip-crown {
+  font-size:42px;
+  color:#bd8aff;
+}
+
+.vip-login input {
+  box-sizing:border-box;
+  width:100%;
+  padding:14px;
+  margin:15px 0;
+  border:1px solid #7541a5;
+  border-radius:9px;
+  background:#0e0a14;
+  color:white;
+  text-align:center;
+}
+
+.vip-submit {
+  width:100%;
+  padding:14px;
+  color:white;
+  background:linear-gradient(135deg,#963ee9,#5716a5);
+  border:none;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.vip-message {
+  min-height:18px;
+  color:#ff7777;
+  font-size:13px;
+}
+
+.vip-content {
+  box-sizing:border-box;
+  width:min(94%,650px);
+  margin:30px auto;
+  padding:22px;
+  color:white;
+  background:#130d1c;
+  border:1px solid #9145d6;
+  border-radius:18px;
+}
+
+.vip-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#c99aff;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.vip-tag {
+  padding:6px 10px;
+  border:1px solid #9145d6;
+  border-radius:20px;
+  font-size:10px;
+}
+
+.vip-subtitle {color:#b6a9c5;}
+
+.vip-tabs {
+  display:flex;
+  gap:8px;
+  margin:25px 0;
+}
+
+.vip-tab {
+  flex:1;
+  padding:12px 5px;
+  color:white;
+  background:#251832;
+  border:1px solid #55316f;
+  border-radius:9px;
+  cursor:pointer;
+}
+
+.vip-tab.active {
+  background:#792dc0;
+  border-color:#c18aff;
+}
+
+.vip-banner {
+  padding:28px 18px;
+  text-align:center;
+  border-radius:13px;
+  background:linear-gradient(135deg,#40205b,#170e25);
+  border:1px solid #7541a5;
+}
+
+.vip-banner span {
+  color:#d5b0ff;
+  letter-spacing:4px;
+  font-size:12px;
+}
+
+.vip-banner h3 {
+  font-size:27px;
+  letter-spacing:4px;
+}
+
+.vip-item {
+  display:flex;
+  gap:15px;
+  padding:17px;
+  margin:12px 0;
+  background:#241832;
+  border-radius:11px;
+}
+
+.vip-item > span {
+  color:#c18aff;
+  font-size:22px;
+}
+
+.vip-item p {
+  color:#b6a9c5;
+  margin-bottom:0;
+}
+
+.vip-gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+
+.vip-photo-card {
+  min-width:0;
+  padding:8px;
+  background:#241832;
+  border:1px solid #7541a5;
+  border-radius:10px;
+  text-align:center;
+}
+
+.vip-photo-card img {
+  display:block;
+  width:100%;
+  height:95px;
+  object-fit:cover;
+  border-radius:7px;
+  margin-bottom:8px;
+}
+
+.vip-photo-card strong {
+  font-size:11px;
+  color:#d5b0ff;
+}
+
+.vip-contact {
+  margin-top:25px;
+  padding:18px;
+  background:#241832;
+  border:1px solid #7541a5;
+  border-radius:12px;
+  text-align:center;
+}
+
+.vip-contact p {color:#b6a9c5;}
+
+.vip-telegram,
+.vip-offer {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  padding:14px 10px;
+  margin-top:12px;
+  border-radius:9px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:13px;
+  text-align:center;
+  background:linear-gradient(135deg,#963ee9,#5716a5);
+  border:1px solid #bd8aff;
+}
+
+.vip-offer {
+  background:linear-gradient(135deg,#583080,#301449);
+}
+
+.vip-exit {margin-top:25px;}
+
+@media(max-width:400px) {
+  .vip-content {padding:16px;}
+  .vip-photo-card img {height:80px;}
+}
+</style>
+
+<script>
+(() => {
+  const ACCESS_CODE = "VIP2026";
+
+  const modal = document.getElementById("vipModal");
+  const input = document.getElementById("vipCode");
+  const message = document.getElementById("vipMessage");
+  const content = document.getElementById("vipContent");
+
+  document.getElementById("vipButton").onclick = () => {
+    modal.classList.add("active");
+    input.focus();
+  };
+
+  document.getElementById("vipClose").onclick = () => {
+    modal.classList.remove("active");
+    message.textContent = "";
+  };
+
+  document.getElementById("vipSubmit").onclick = () => {
+    if(input.value === ACCESS_CODE) {
+      modal.classList.remove("active");
+      content.hidden = false;
+      input.value = "";
+      message.textContent = "";
+      content.scrollIntoView({behavior:"smooth"});
+    } else {
+      message.textContent = "Code incorrect. Réessayez.";
+      input.value = "";
+    }
+  };
+
+  input.addEventListener("keydown", event => {
+    if(event.key === "Enter") {
+      document.getElementById("vipSubmit").click();
+    }
+  });
+
+  document.querySelectorAll(".vip-tab").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".vip-tab").forEach(tab =>
+        tab.classList.remove("active")
+      );
+
+      button.classList.add("active");
+
+      document.querySelectorAll(".vip-panel").forEach(panel => {
+        panel.hidden = true;
+      });
+
+      document.getElementById(
+        "vip-" + button.dataset.tab
+      ).hidden = false;
+    });
+  });
+
+  document.getElementById("vipLogout").onclick = () => {
+    content.hidden = true;
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+})();
+</script>
+
+<!-- ========== FIN SIMONE PARIS VIP ========== -->
+
+<div style="text-align:center;padding:20px;color:#888;font-size:13px;position:relative;z-index:2">SIMONE PARIS © 2026<a href="https://t.me/simone750" style="color:#e879f9">🔌 @simone750</a><br>BOUTIQUE OFFICIEL</div>
+
+<div id="welcome-popup" style="
+position:fixed;
+inset:0;
+z-index:10000;
+background:rgba(5,5,13,.96);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+">
+  <div style="
+  background:linear-gradient(145deg,#2e1065,#160d25);
+  border:1px solid #ec4899;
+  border-radius:24px;
+  padding:28px 20px;
+  text-align:center;
+  max-width:360px;
+  width:100%;
+  box-shadow:0 0 35px #a855f766;
+  ">
+    <div style="font-size:48px">🔥</div>
+    <h2 style="color:#f0abfc">BIENVENUE CHEZ<br>SIMONE PARIS !</h2>
+    <p style="color:#e9d5ff;line-height:1.7">
+      Bienvenue dans notre univers<br><br>
+    </p>
+    <button onclick="document.getElementById('welcome-popup').remove()"
+    style="
+    width:100%;
+    padding:15px;
+    border:0;
+    border-radius:20px;
+    background:linear-gradient(90deg,#a855f7,#ec4899);
+    color:white;
+    font-weight:bold;
+    font-size:15px;
+    ">
+      ENTRER DANS LA BOUTIQUE 🛍️
+    </button>
+    <p style="font-size:11px;color:#c4b5fd;margin-top:15px">
+      LIVRAISON PARIS 75
+    </p>
+  </div>
+</div>
 
 </body>
 </html>
