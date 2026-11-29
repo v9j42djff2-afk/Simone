@@ -205,7 +205,7 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
 </div>
 
 <div id="payUsdtBox" class="pay-box" style="display:none">
-<div class="order-head"><span>Commande : <b id="orderId">LISA-00000</b></span></div>
+<div class="order-head"><span>Commande : <b id="orderId">00000</b></span></div>
 <p style="text-align:center;margin:12px 0 0">🪙 <b>USDT - Réseau TON</b><br>Montant à envoyer : <b id="usdtAmount" style="font-size:18px">0€ en USDT</b></p>
 
 <div class="qr-wrap"><img id="qrImg" src="" alt="QR USDT TON"><p>Scanne pour payer en USDT TON</p></div>
@@ -344,7 +344,7 @@ function checkout(){
   let msg = buildCartMessage();
   let oldId = orderId;
   let total = cartTotal();
-  let payTxt = paymentMethod==='usdt' ? '🪙 USDT TON : envoie ta capture à @Simone750<br>🚚 Tournée : '+selectedTournee : '💵 Espèces à la livraison<br>🚚 Tournée : '+selectedTournee+'<br>Va sur @Simone750';
+  let payTxt = paymentMethod==='usdt' ? '🪙 USDT TON : envoie ta capture à @Simone750<br>🚚 Tournée : '+selectedTournee : '💵 Espèces à la livraison<br>🚚 Tournée : '+selectedTournee+'<br>';
   pendingMsg = msg;
   cart=[]; save(); closeCart();
   orderId = 'LISA-' + Math.floor(10000 + Math.random()*89999);
@@ -352,7 +352,7 @@ function checkout(){
   document.getElementById('successText').innerHTML = 'Commande <b>'+oldId+'</b><br>Total : <b>'+total+'€</b><br>'+payTxt;
   document.getElementById('successBox').style.display='flex';
   btn.disabled = false;
-  btn.textContent = paymentMethod==='usdt' ? '🪙 J\'AI PAYÉ EN USDT - ENVOYER MA COMMANDE →' : 'ENVOYER MA COMMANDE SUR @Simone750 →';
+  btn.textContent = paymentMethod==='usdt' ? '🪙 J\'AI PAYÉ EN USDT - ENVOYER MA COMMANDE →' : 'ENVOYER MA COMMANDE SUR TELEGRAM →';
   isSending = false;
   vibrate();
 }
