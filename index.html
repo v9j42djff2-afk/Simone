@@ -236,7 +236,13 @@ Ne pas envoyer en SOL / ETH, sinon perdu.
 <input id="clientName" placeholder="Ton num : telephone">
 <input id="clientCity" placeholder="Adresse exacte : code postale">
 <textarea id="clientNote" placeholder="Message pour Simone (optionnel)"></textarea>
+
+<!-- BOUTON TELEGRAM -->
 <button class="commander" id="checkoutBtn" onclick="checkout()">🔵 ENVOYER MA COMMANDE SUR TELEGRAM →</button>
+
+<!-- BOUTON WHATSAPP - MEME STYLE -->
+<button class="commander" id="checkoutWhatsAppBtn" onclick="checkoutWhatsApp()" style="background:#25D366;">🟢 ENVOYER MA COMMANDE SUR WHATSAPP →</button>
+
 <a
   class="wallet-whatsapp"
   href="https://wa.me/33605776769?text=Bonjour%2C%20je%20veux%20commander"
@@ -245,6 +251,7 @@ Ne pas envoyer en SOL / ETH, sinon perdu.
 >
   🟢 CONTACTER SUR WHATSAPP →
 </a>
+
 <button onclick="closeCart()" style="background:#333;color:#fff;border:0;padding:12px;border-radius:12px;width:100%;margin-top:10px">Continuer mes achats</button>
 <button onclick="clearCart()" style="background:transparent;color:#ff6b6b;border:1px solid #ff6b6b;padding:10px;border-radius:12px;width:100%;margin-top:10px">Vider le panier</button>
 </div></div>
@@ -355,6 +362,32 @@ function checkout(){
   btn.textContent = paymentMethod==='usdt' ? '🪙 J\'AI PAYÉ EN USDT - ENVOYER MA COMMANDE →' : 'ENVOYER MA COMMANDE SUR TELEGRAM →';
   isSending = false;
   vibrate();
+}
+function checkoutWhatsApp() {
+  const name = document.getElementById('clientName').value;
+  const city = document.getElementById('clientCity').value;
+  const note = document.getElementById('clientNote').value;
+
+  if (!name || !city) {
+    alert("Mets ton num et ton adresse stp");
+    return;
+  }
+
+  // Tu dois avoir ton panier comme dans ta fonction checkout()
+  // Exemple : cart = [{name: "Produit", qty: 1, price: 10}]
+  let message = `Bonjour Simone, je veux commander :\n\n`;
+  
+  // Si tu as déjà une variable cart, elle va s'ajouter ici
+  if (typeof cart !== 'undefined') {
+    cart.forEach(item => {
+      message += `- ${item.name} x${item.qty} - ${item.price}€\n`;
+    });
+  }
+
+  message += `\nNum : ${name}\nAdresse / Code postal : ${city}\nMessage : ${note || 'Aucun'}`;
+
+  const url = `https://wa.me/33605776769?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
 }
 function render(){ 
   const q=(document.getElementById('search')?.value||'').toLowerCase(); 
