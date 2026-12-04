@@ -171,7 +171,7 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
     <img src="sparis.png" onerror="this.src='https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80'">
     <div class="hero-text"><span class="pill">✨ SIMONE • PARIS ✨</span><h1><span></span></h1><p> &nbsp;&nbsp; &nbsp;&nbsp;  &nbsp;&nbsp; </p><a class="canal-btn" href="https://t.me/simoneofficiel75" target="_blank">📢 CANAL OFFICIEL →</a></div>
   </div>
-  <div class="info fade3"><div>🕐 11:00 - 23:00<br><b>Ouvert</b></div><div>💶 Cash<br><b>Espèces</b></div><div>💯%<br><b>qualité</b></div><div>🚀 Livraison<br><b>Rapide Paris</b></div></div>
+  <div class="info fade3"><div>🕐 11:00 - 23:00<br><b>Ouvert</b></div><div>💶 Cash<br><b>Espèces</b></div><div>🪙 USDT TON<br><b>Crypto</b></div><div>🚀 Livraison<br><b>Rapide Paris</b></div></div>
   <div id="home" class="tabSec">
     <div class="search fade3"><input id="search" placeholder="🔍 Rechercher un produit..." oninput="render()"></div>
     <div class="toolbar"><button id="btnAll" class="active" onclick="setFilter('all',this)">TOUS</button><button id="btnFav" onclick="setFilter('fav',this)">❤️ FAVORIS</button><button onclick="toggleSort()">🔃 TRIER : <span id="sortLabel">POPULAIRE</span></button></div>
@@ -195,12 +195,34 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
 <div class="pay-title">CHOISIS TON PAIEMENT :</div>
 <div class="pay-row">
   <button id="payCashBtn" class="pay-btn active" onclick="setPayment('cash')">💵 ESPÈCES</button>
+  <button id="payUsdtBtn" class="pay-btn" onclick="setPayment('usdt')">🪙 USDT TON</button>
 </div>
 
 <div id="payCashBox" class="pay-box">
 💵 <b>Espèces à la livraison</b><br>
 <br>
 <b id="cashAmount">0€</b>
+</div>
+
+<div id="payUsdtBox" class="pay-box" style="display:none">
+<div class="order-head"><span>Commande : <b id="orderId">00000</b></span></div>
+<p style="text-align:center;margin:12px 0 0">🪙 <b>USDT - Réseau TON</b><br>Montant à envoyer : <b id="usdtAmount" style="font-size:18px">0€ en USDT</b></p>
+
+<div class="qr-wrap"><img id="qrImg" src="" alt="QR USDT TON"><p>Scanne pour payer en USDT TON</p></div>
+
+<button class="wallet-tg" onclick="openTelegramWallet()">💙 OUVRIR WALLET TELEGRAM →</button>
+<p style="text-align:center;font-size:11px;color:#a78bfa;margin:6px 0 0">Adresse déjà copiée, tu as juste à coller dans Wallet</p>
+
+<b>Adresse USDT TON :</b>
+<div class="addr-box">UQCtFJuu1lWedOSx9lnBpFR3P_dddEPRRllhS7kpWkgSg4vT</div>
+<button class="copy-btn" onclick="copyAddress()">📋 COPIER L'ADRESSE</button>
+<button class="copy-btn" style="background:#a855f7;color:#fff" onclick="copyAmount()">💰 COPIER LE MONTANT : <span id="copyAmountTxt">0€</span></button>
+
+<div class="warn">
+⚠️ <b>PAIEMENT AVANT ENVOI</b><br>
+Envoie le montant exact en USDT <b>réseau TON uniquement</b>, puis envoie ta capture à @Simone750.<br>
+Ne pas envoyer en SOL / ETH, sinon perdu.
+</div>
 </div>
 
 <div class="pay-title">🚚 CHOISIS TA TOURNÉE :</div>
