@@ -944,51 +944,188 @@ render();
 
 <!-- ========== FIN SIMONE PARIS VIP ========== -->
 
-<div style="text-align:center;padding:20px;color:#888;font-size:13px;position:relative;z-index:2">SIMONE PARIS © 2026<a href="https://t.me/simoneparis75" style="color:#e879f9">🔌 @simoneparis75</a><br>BOUTIQUE OFFICIEL</div>
 
-<div id="welcome-popup" style="
-position:fixed;
-inset:0;
-z-index:10000;
-background:rgba(5,5,13,.96);
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
-">
-  <div style="
-  background:linear-gradient(145deg,#2e1065,#160d25);
-  border:1px solid #ec4899;
-  border-radius:24px;
+<style>
+/* AMBIANCE NOEL SIMONE PARIS */
+body {
+  background: linear-gradient(180deg,#08051c,#101c45,#160b35) !important;
+}
+
+/* NEIGE ANIMEE */
+#simone-snow {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:99999;
+  overflow:hidden;
+}
+
+.simone-flake {
+  position:absolute;
+  top:-30px;
+  color:white;
+  opacity:.85;
+  text-shadow:0 0 8px #8eeaff;
+  animation:simoneFall linear infinite;
+}
+
+@keyframes simoneFall {
+  0% { transform:translateY(-30px) translateX(0) rotate(0); }
+  100% { transform:translateY(110vh) translateX(70px) rotate(360deg); }
+}
+
+/* PIED DE PAGE */
+.simone-footer {
+  text-align:center;
+  padding:22px;
+  color:#d8d5ff;
+  font-size:13px;
+  position:relative;
+  z-index:2;
+  text-shadow:0 0 10px #a855f7;
+}
+
+.simone-footer a {
+  color:#f472b6;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* POPUP NOEL */
+#welcome-popup {
+  position:fixed;
+  inset:0;
+  z-index:100000;
+  background:rgba(3,5,20,.94);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.welcome-card {
+  background:
+    radial-gradient(circle at top,#392080,#17102e 65%,#080d29);
+  border:2px solid #d946ef;
+  border-radius:26px;
   padding:28px 20px;
   text-align:center;
   max-width:360px;
   width:100%;
-  box-shadow:0 0 35px #a855f766;
-  ">
-    <div style="font-size:48px">🔥</div>
-    <h2 style="color:#f0abfc">BIENVENUE CHEZ<br>SIMONE PARIS !</h2>
-    <p style="color:#e9d5ff;line-height:1.7">
-      Bienvenue dans notre univers<br><br>
+  box-shadow:0 0 35px #a855f788, inset 0 0 25px #ec489922;
+  animation:simoneGlow 3s infinite alternate;
+}
+
+@keyframes simoneGlow {
+  from { box-shadow:0 0 20px #a855f766; }
+  to { box-shadow:0 0 45px #ec4899aa; }
+}
+
+.welcome-card h2 {
+  color:#f5d0fe;
+  font-size:25px;
+  text-shadow:0 0 12px #ec4899;
+  line-height:1.4;
+}
+
+.welcome-card p {
+  color:#e9d5ff;
+  line-height:1.8;
+}
+
+.welcome-button {
+  width:100%;
+  padding:16px;
+  border:0;
+  border-radius:20px;
+  background:linear-gradient(90deg,#9333ea,#ec4899);
+  color:white;
+  font-weight:900;
+  font-size:15px;
+  box-shadow:0 0 20px #d946ef77;
+  cursor:pointer;
+}
+
+.welcome-small {
+  font-size:12px;
+  color:#c4b5fd;
+  margin-top:17px;
+}
+</style>
+
+<!-- NEIGE -->
+<div id="simone-snow"></div>
+
+<!-- PIED DE PAGE -->
+<div class="simone-footer">
+  🎄 SIMONE PARIS © 2026 🎄<br>
+  <a href="https://t.me/simoneparis75">
+    ✨ 🔌 @simoneparis75
+  </a>
+  <br>
+  BOUTIQUE OFFICIELLE
+  <br>❄️ JOYEUSES FÊTES ❄️
+</div>
+
+<!-- POPUP NOEL -->
+<div id="welcome-popup">
+  <div class="welcome-card">
+
+    <div style="font-size:52px">
+      🎄
+    </div>
+
+    <div style="color:#fbbf24;font-size:13px;
+    letter-spacing:3px;font-weight:bold">
+      ✨ ÉDITION SPÉCIALE ✨
+    </div>
+
+    <h2>
+      BIENVENUE CHEZ<br>
+      SIMONE PARIS !
+    </h2>
+
+    <div style="font-size:36px">
+      
+    </div>
+
+    <p>
+      La magie de Noël est arrivée
+      chez Simone Paris !<br><br>
+      Découvrez notre boutique
+      dans une ambiance féerique.
     </p>
-    <button onclick="document.getElementById('welcome-popup').remove()"
-    style="
-    width:100%;
-    padding:15px;
-    border:0;
-    border-radius:20px;
-    background:linear-gradient(90deg,#a855f7,#ec4899);
-    color:white;
-    font-weight:bold;
-    font-size:15px;
-    ">
+
+    <button class="welcome-button"
+      onclick="document.getElementById('welcome-popup').remove()">
       ENTRER DANS LA BOUTIQUE 🛍️
     </button>
-    <p style="font-size:11px;color:#c4b5fd;margin-top:15px">
-      LIVRAISON PARIS 75
-    </p>
+
+    <div class="welcome-small">
+      🔥 LIVRAISON PARIS 75 🔥
+      <br>
+      🎄 JOYEUSES FÊTES 🎄
+    </div>
+
   </div>
 </div>
 
+<script>
+(function(){
+  const snow = document.getElementById('simone-snow');
+  if (!snow) return;
+
+  for(let i=0;i<45;i++){
+    const flake=document.createElement('span');
+    flake.className='simone-flake';
+    flake.textContent=['❄','❅','❆','✧'][Math.floor(Math.random()*4)];
+    flake.style.left=Math.random()*100+'%';
+    flake.style.fontSize=(10+Math.random()*17)+'px';
+    flake.style.animationDuration=(6+Math.random()*12)+'s';
+    flake.style.animationDelay=(-Math.random()*15)+'s';
+    snow.appendChild(flake);
+  }
+})();
+</script>
 </body>
 </html>
