@@ -117,12 +117,20 @@ header {
 }
 .chip.active { background:var(--purple); border-color:var(--pink); color:white; }
 .price { color:var(--gold); font-weight:bold; font-size:14px; margin:8px 0; }
-.add-cart, .commander {
-  width:100%; padding:10px; border:0; border-radius:12px;
-  font-weight:bold; font-size:12px; margin-top:6px;
+
+/* Bouton VOIR */
+.voir-btn {
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:12px;
+  font-weight:bold;
+  font-size:13px;
+  margin-top:8px;
+  background:linear-gradient(90deg,#8739c9,#d65cba);
+  color:white;
+  letter-spacing:0.5px;
 }
-.add-cart { background:#2a1f3d; color:white; }
-.commander { background:linear-gradient(90deg,#8739c9,#d65cba); color:white; }
 
 /* VIP button */
 .vip-btn-wrap { text-align:center; margin:25px 14px; }
@@ -481,7 +489,7 @@ input, textarea {
     <div class="section-heading">
       <small>COLLECTION</small>
       <h2>Notre sélection</h2>
-      <p>Retrouvez ici les produits disponibles. Clique sur un produit pour voir les détails.</p>
+      <p>Retrouvez ici les produits disponibles. Clique sur un produit pour voir les détails et la vidéo.</p>
     </div>
     <div class="products-grid" id="products">
       <!-- Rempli par JS -->
@@ -535,15 +543,15 @@ input, textarea {
       <p style="color:#b6a9c5;font-size:13px;margin-bottom:12px;">Découvrez notre sélection exclusive.</p>
       <div class="vip-gallery">
         <div class="vip-photo-card">
-          <img src="pineapple.jpg" alt="Pineapple">
+          <img src="p1.jpg" alt="Pineapple">
           <strong>PINEAPPLE 8G 100€</strong>
         </div>
         <div class="vip-photo-card">
-          <img src="amnesia.jpg" alt="Amnesia">
+          <img src="a1.jpg" alt="Amnesia">
           <strong>AMNESIA 50G 260€</strong>
         </div>
         <div class="vip-photo-card">
-          <img src="mousseux.jpg" alt="Mousseux">
+          <img src="m1.jpg" alt="Mousseux">
           <strong>MOUSSEUX 50G 150€</strong>
         </div>
       </div>
@@ -677,8 +685,8 @@ const PRODUCTS = [
     id:1,
     name:"MOUSSEUX",
     desc:"🧽 Mousse maroco top qualité",
-    img:"m1.jpg",       // PHOTO sur la carte
-    video:"avant.mov",        // VIDÉO quand on clique
+    img:"m1.jpg",
+    video:"avant.mov",
     stock:10,
     variants:[
       {label:"10g",price:50},
@@ -789,7 +797,6 @@ function render(){
 
   products.forEach(p => {
     const {idx, v} = getSel(p);
-    const inCart = cart.filter(c => c.id === p.id).reduce((a,c) => a + c.qty, 0);
     
     let stockClass = 'ok';
     let stockTxt = '✅ En stock';
@@ -801,7 +808,7 @@ function render(){
       stockTxt = '⚠️ Plus que ' + p.stock;
     }
 
-    // PHOTO sur la carte
+    // PHOTO + bouton VOIR uniquement
     box.innerHTML += `
       <div class="card" onclick="openProduct(${p.id})">
         <img src="${mediaSrc(p.img)}" alt="${esc(p.name)}" onerror="this.style.background='#1a1225'">
@@ -815,8 +822,7 @@ function render(){
             ).join('')}
           </div>
           <div class="price">À partir de ${v.price}€</div>
-          <button class="add-cart" onclick="event.stopPropagation(); addToCart(${p.id})">${inCart ? '✅ PANIER ('+inCart+')' : '🛒 AJOUTER'}</button>
-          <button class="commander" onclick="event.stopPropagation(); addToCart(${p.id}); openCart()">COMMANDER →</button>
+          <button class="voir-btn" onclick="event.stopPropagation(); openProduct(${p.id})">👁 VOIR LA VIDÉO →</button>
         </div>
       </div>`;
   });
