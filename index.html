@@ -592,6 +592,56 @@ footer span { color: var(--gold); font-weight: 600; }
   box-shadow: 0 6px 22px rgba(168, 85, 247, 0.35);
 }
 
+/* ========== PRODUITS SIMILAIRES ========== */
+.similar-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(168, 85, 247, 0.15);
+}
+.similar-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  margin-bottom: 14px;
+  text-shadow: 0 0 12px rgba(232, 201, 135, 0.25);
+}
+.similar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.similar-card {
+  background: linear-gradient(165deg, #1c1729, #14101f);
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.similar-card:active {
+  transform: scale(0.97);
+}
+.similar-card img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  background: #1a1225;
+}
+.similar-card-body {
+  padding: 10px;
+}
+.similar-card h4 {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.similar-card .similar-price {
+  font-size: 12.5px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
 /* CART MODAL */
 .cart-box {
   width: 100%;
@@ -945,6 +995,10 @@ input:focus, textarea:focus {
     border-color: rgba(168, 85, 247, 0.45);
     box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 25px rgba(168, 85, 247, 0.15);
   }
+  .similar-card:hover {
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
 }
 </style>
 </head>
@@ -1085,6 +1139,12 @@ input:focus, textarea:focus {
       <div class="product-actions">
         <button class="btn-add" id="btnAddDetail" onclick="addFromDetail()">🛒 AJOUTER AU PANIER</button>
         <button class="btn-buy" onclick="addFromDetail(); openCart(); closeProduct();">COMMANDER →</button>
+      </div>
+
+      <!-- PRODUITS SIMILAIRES -->
+      <div class="similar-section" id="similarSection">
+        <div class="similar-title">✦ PRODUITS SIMILAIRES</div>
+        <div class="similar-grid" id="similarProducts"></div>
       </div>
     </div>
   </div>
@@ -1309,6 +1369,26 @@ function openProduct(id){
 
   const inCart = cart.filter(c => c.id === p.id).reduce((a,c) => a + c.qty, 0);
   document.getElementById('btnAddDetail').textContent = inCart ? `✅ DÉJÀ DANS LE PANIER (${inCart})` : '🛒 AJOUTER AU PANIER';
+
+  // === PRODUITS SIMILAIRES ===
+  const similar = products.filter(x => x.id !== p.id).slice(0, 2);
+  const similarBox = document.getElementById('similarProducts');
+  if(similar.length === 0){
+    document.getElementById('similarSection').style.display = 'none';
+  } else {
+    document.getElementById('similarSection').style.display = 'block';
+    similarBox.innerHTML = similar.map(s => {
+      const minPrice = Math.min(...s.variants.map(v => v.price));
+      return `
+        <div class="similar-card" onclick="openProduct(${s.id})">
+          <img src="${mediaSrc(s.img)}" alt="${esc(s.name)}" onerror="this.style.background='#1a1225'">
+          <div class="similar-card-body">
+            <h4>${esc(s.name)}</h4>
+            <div class="similar-price">À partir de ${minPrice}€</div>
+          </div>
+        </div>`;
+    }).join('');
+  }
 
   document.getElementById('productModal').classList.add('open');
   document.body.style.overflow = 'hidden';
