@@ -44,7 +44,7 @@ header {
 
 /* Hero */
 .hero {
-  min-height:380px; margin:16px 12px; padding:30px 20px;
+  min-height:420px; margin:16px 12px; padding:0;
   border-radius:24px; border:1px solid #76518f;
   display:flex; flex-direction:column; justify-content:flex-end;
   position:relative; overflow:hidden;
@@ -53,9 +53,22 @@ header {
              linear-gradient(140deg,#35154f,#100d1c 75%);
   box-shadow:0 10px 40px #0008;
 }
+.hero-photo {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+  border-bottom:1px solid #76518f;
+}
+.hero-content {
+  padding:24px 20px 28px;
+  position:relative;
+  z-index:2;
+}
 .hero::before {
-  content:"2027"; position:absolute; right:-10px; top:20px;
+  content:"2027"; position:absolute; right:-10px; top:230px;
   font-size:100px; font-weight:900; color:#ffffff08; letter-spacing:-6px;
+  z-index:1;
 }
 .hero-label { color:var(--gold); letter-spacing:3px; font-size:11px; font-weight:bold; }
 .hero h1 { font-size:clamp(34px,8vw,52px); line-height:1.05; margin:12px 0; letter-spacing:1px; }
@@ -324,6 +337,7 @@ input, textarea {
   .hero,.section,#vipContent { max-width:800px; margin-left:auto; margin-right:auto; }
   .info-grid { grid-template-columns:repeat(4,1fr); }
   .products-grid { grid-template-columns:repeat(3,1fr); }
+  .hero-photo { height:280px; }
 }
 </style>
 </head>
@@ -342,12 +356,17 @@ input, textarea {
 </header>
 
 <main>
-  <!-- Hero -->
+  <!-- Hero avec photo personnalisée -->
   <section class="hero" id="accueil">
-    <div class="hero-label">✦ ÉDITION EXCLUSIVE ✦</div>
-    <h1>NEW YEAR<br><span>2027</span></h1>
-    <p>Une nouvelle année, une nouvelle ambiance.<br>Bienvenue dans l'univers SIMONE PARIS.</p>
-    <a class="primary-btn" href="#boutique">DÉCOUVRIR L'UNIVERS →</a>
+    <!-- PHOTO PERSONNALISÉE : change "photo-simone.jpg" par le nom de ton fichier -->
+    <img class="hero-photo" src="simone2027.PNG" alt="Simone Paris">
+    
+    <div class="hero-content">
+      <div class="hero-label">✦ ÉDITION EXCLUSIVE ✦</div>
+      <h1>NEW YEAR<br><span>2027</span></h1>
+      <p>Une nouvelle année, une nouvelle ambiance.<br>Bienvenue dans l'univers SIMONE PARIS.</p>
+      <a class="primary-btn" href="#boutique">DÉCOUVRIR L'UNIVERS →</a>
+    </div>
   </section>
 
   <!-- Univers -->
@@ -552,11 +571,11 @@ const WHATSAPP_NUMBER = "33605776769";
 const ACCESS_CODE = "VIP2026";
 
 const PRODUCTS = [
-  {id:1, name:"MOUSSEUX", desc:"🧽 Mousse maroco top qualité", video:"avant.mov", stock:0, variants:[{label:"10g",price:50},{label:"25g",price:100},{label:"50g",price:170},{label:"100g",price:300}]},
-  {id:2, name:"PINEAPPLE", desc:"🍏 CALIWEED - Nouvelle arrivage", video:"ppp.mov", stock:4, variants:[{label:"4g",price:60}]},
-  {id:3, name:"RUNTZ", desc:"🍀 CALI - Nouvelle arrivage très limité", video:"cl .MP4", stock:0, variants:[{label:"4g",price:60}]},
-  {id:4, name:"AMNESIA HAZE", desc:"🍀 Amnesia haze - Nouvelle arrivage", video:"-6966475422894871226.mp4", stock:0, variants:[{label:"12g",price:100}]},
-  {id:5, name:"AMNESIA", desc:"🍀 Amnesia indoor - Qualité premium", video:"amn.MP4", stock:0, variants:[{label:"5g",price:50},{label:"12g",price:100}]}
+  {id:1, name:"MOUSSEUX", desc:"CBD🧽 Mousse maroco top qualité", video:"avant.mov", stock:0, variants:[{label:"10g",price:50},{label:"25g",price:100},{label:"50g",price:170},{label:"100g",price:300}]},
+  {id:2, name:"CBDPINEAPPLE", desc:"🍏 CALIWEED - Nouvelle arrivage", video:"ppp.mov", stock:4, variants:[{label:"4g",price:60}]},
+  {id:3, name:"CBDRUNTZ", desc:"🍀 CALI - Nouvelle arrivage très limité", video:"cl .MP4", stock:0, variants:[{label:"4g",price:60}]},
+  {id:4, name:"CBDAMNESIA HAZE", desc:"🍀 Amnesia haze - Nouvelle arrivage", video:"-6966475422894871226.mp4", stock:0, variants:[{label:"12g",price:100}]},
+  {id:5, name:"CBDAMNESIA", desc:"🍀 Amnesia indoor - Qualité premium", video:"amn.MP4", stock:0, variants:[{label:"5g",price:50},{label:"12g",price:100}]}
 ];
 
 let products = JSON.parse(JSON.stringify(PRODUCTS));
@@ -695,7 +714,7 @@ function buildCartMessage(){
   const c = document.getElementById('clientCity').value.trim() || 'Non renseigné';
   const note = document.getElementById('clientNote').value.trim();
   const lines = cart.map(x => `• ${x.name} - ${x.variant} x${x.qty} = ${x.price*x.qty}€`).join('\n');
-  return `🛒 NOUVELLE COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n🚚 Tournée : ${selectedTournee}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces à la livraison` + (note ? `\n📝 Note : ${note}` : '');
+  return `🛒 COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n🚚 Tournée : ${selectedTournee}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces à la livraison` + (note ? `\n📝 Note : ${note}` : '');
 }
 
 function checkout(){
