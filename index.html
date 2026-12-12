@@ -708,6 +708,76 @@ footer span { color: var(--gold); font-weight: 600; }
   color: white;
   box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
 }
+
+/* MODE DE RÉCEPTION */
+.mode-title {
+  font-size: 13px;
+  margin: 18px 0 12px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-align: center;
+}
+.mode-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.mode-btn {
+  flex: 1;
+  padding: 16px 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  background: #1a1628;
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  transition: all 0.18s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.mode-btn span {
+  font-size: 22px;
+  line-height: 1;
+}
+.mode-btn.active {
+  background: linear-gradient(135deg, #a855f7, #c026d3);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+.mode-btn.colis-active {
+  background: #e11d48;
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 0 22px rgba(225, 29, 72, 0.45);
+}
+.colis-note {
+  display: none;
+  background: rgba(225, 29, 72, 0.12);
+  border: 1px solid rgba(225, 29, 72, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: #fecdd3;
+  line-height: 1.45;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.colis-note.show { display: block; }
+.discreet-badge {
+  display: none;
+  text-align: center;
+  font-size: 12px;
+  color: #86efac;
+  margin: 8px 0 4px;
+  font-weight: 600;
+}
+.discreet-badge.show { display: block; }
+
 input, textarea {
   width: 100%;
   padding: 14px;
@@ -1170,20 +1240,44 @@ input:focus, textarea:focus {
   <div class="cart-box">
     <h2>🛒 Mon panier</h2>
     <div id="cartItems"></div>
-    <div style="margin:16px 0;font-size:18px;font-weight:800;" id="cartTotal">TOTAL : 0€</div>
+    <div style="margin:16px 0 6px;font-size:18px;font-weight:800;" id="cartTotal">TOTAL : 0€</div>
+    <div id="shippingLine" style="font-size:13px;color:#a78bfa;margin-bottom:12px;display:none;"></div>
 
-    <div class="pay-title">🚚 CHOISIS TA TOURNÉE :</div>
-    <div class="tournee-row">
-      <button id="tour13" class="tournee-btn" onclick="setTournee('13H')">🕐 13H</button>
-      <button id="tour18" class="tournee-btn active" onclick="setTournee('18H')">🕕 18H</button>
-      <button id="tour23" class="tournee-btn" onclick="setTournee('23H')">🕚 23H</button>
+    <!-- MODE DE RÉCEPTION -->
+    <div class="mode-title">MODE DE RÉCEPTION</div>
+    <div class="mode-row">
+      <button class="mode-btn active" id="modeLivraison" onclick="setMode('livraison')">
+        <span>🚚</span>
+        LIVRAISON
+      </button>
+      <button class="mode-btn" id="modeColis" onclick="setMode('colis')">
+        <span>📦</span>
+        ENVOI COLIS
+      </button>
     </div>
-    <p style="font-size:13px;color:#a78bfa;margin:8px 0 12px;text-align:center;">
-      Tournée choisie : <b id="tourneeLabel" style="color:#e879f9">18H</b>
-    </p>
+
+    <div class="colis-note" id="colisNote">
+      Le suivi d'envoi colis sera confirmé avec vous dans la conversation après validation.
+    </div>
+    <div class="discreet-badge" id="discreetBadge">🔒 Emballage discret & sécurisé</div>
+
+    <!-- TOURNÉE (uniquement pour livraison) -->
+    <div id="tourneeBlock">
+      <div class="pay-title">🚚 CHOISIS TA TOURNÉE :</div>
+      <div class="tournee-row">
+        <button id="tour13" class="tournee-btn" onclick="setTournee('13H')">🕐 13H</button>
+        <button id="tour18" class="tournee-btn active" onclick="setTournee('18H')">🕕 18H</button>
+        <button id="tour23" class="tournee-btn" onclick="setTournee('23H')">🕚 23H</button>
+      </div>
+      <p style="font-size:13px;color:#a78bfa;margin:8px 0 12px;text-align:center;">
+        Tournée choisie : <b id="tourneeLabel" style="color:#e879f9">18H</b>
+      </p>
+    </div>
 
     <input id="clientName" placeholder="Ton numéro de téléphone">
     <input id="clientCity" placeholder="Adresse exacte + code postal">
+    <input id="promoCode" placeholder="Code promo (optionnel)" style="text-transform:uppercase;" oninput="applyPromo()">
+    <div id="promoFeedback" style="font-size:12.5px;margin:4px 0 8px;min-height:18px;"></div>
     <textarea id="clientNote" placeholder="Message pour Simone (optionnel)" rows="2"></textarea>
 
     <button class="commander" id="checkoutBtn" onclick="checkout()">🔵 ENVOYER MA COMMANDE SUR TELEGRAM →</button>
@@ -1263,10 +1357,18 @@ let cart = [];
 try { cart = JSON.parse(localStorage.getItem('simone_cart') || '[]'); } catch(e){ cart = []; }
 let selectedVariant = {};
 let selectedTournee = '18H';
+let selectedMode = 'livraison'; // 'livraison' ou 'colis'
 let orderId = 'SP-' + Math.floor(10000 + Math.random()*89999);
 let pendingMsg = '';
 let isSending = false;
 let currentProductId = null;
+let appliedPromo = null; // {code, percent}
+
+const PROMO_CODES = {
+  'SIMONE10': 10,
+  'VIP20': 20,
+  'NOEL15': 15
+};
 
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function mediaSrc(name){ return encodeURI(name || ''); }
@@ -1280,6 +1382,7 @@ function save(){
   try { localStorage.setItem('simone_cart', JSON.stringify(cart)); } catch(e){}
   render();
   updateCartFloat();
+  updateCartTotals();
 }
 
 function getSel(p){
@@ -1303,8 +1406,100 @@ function addToCart(id){
   save();
   showToast('✅ ' + p.name + ' - ' + v.label + ' ajouté');
 }
-function cartTotal(){ return cart.reduce((a,c) => a + c.price * c.qty, 0); }
+function cartSubtotal(){ return cart.reduce((a,c) => a + c.price * c.qty, 0); }
 function cartCount(){ return cart.reduce((a,c) => a + c.qty, 0); }
+
+function getShippingFee(){
+  if(selectedMode !== 'colis') return 0;
+  const sub = cartSubtotal();
+  if(sub >= 100) return 0;
+  return 7;
+}
+
+function getDiscount(){
+  if(!appliedPromo) return 0;
+  return Math.round(cartSubtotal() * (appliedPromo.percent / 100));
+}
+
+function cartTotal(){
+  return Math.max(0, cartSubtotal() - getDiscount() + getShippingFee());
+}
+
+function updateCartTotals(){
+  const totalEl = document.getElementById('cartTotal');
+  const shipEl = document.getElementById('shippingLine');
+  if(!totalEl) return;
+
+  const sub = cartSubtotal();
+  const disc = getDiscount();
+  const ship = getShippingFee();
+  const total = cartTotal();
+
+  let html = `TOTAL : ${total}€`;
+  if(disc > 0) html = `TOTAL : <span style="text-decoration:line-through;opacity:0.6;font-size:15px;">${sub}€</span> ${total}€`;
+  totalEl.innerHTML = html;
+
+  if(selectedMode === 'colis'){
+    shipEl.style.display = 'block';
+    if(ship === 0){
+      shipEl.innerHTML = `📦 Frais de port : <b style="color:#4ade80">OFFERTS</b> (dès 100€)`;
+    } else {
+      shipEl.innerHTML = `📦 Frais de port : <b>+${ship}€</b>`;
+    }
+  } else {
+    shipEl.style.display = 'none';
+  }
+}
+
+function applyPromo(){
+  const input = document.getElementById('promoCode');
+  const feedback = document.getElementById('promoFeedback');
+  const code = (input.value || '').trim().toUpperCase();
+  
+  if(!code){
+    appliedPromo = null;
+    feedback.textContent = '';
+    updateCartTotals();
+    return;
+  }
+  
+  if(PROMO_CODES[code]){
+    appliedPromo = { code, percent: PROMO_CODES[code] };
+    feedback.innerHTML = `<span style="color:#4ade80">✓ Code ${code} appliqué (−${PROMO_CODES[code]}%)</span>`;
+  } else {
+    appliedPromo = null;
+    feedback.innerHTML = `<span style="color:#f87171">Code invalide</span>`;
+  }
+  updateCartTotals();
+}
+
+function setMode(mode){
+  selectedMode = mode;
+  const livBtn = document.getElementById('modeLivraison');
+  const colBtn = document.getElementById('modeColis');
+  const tourneeBlock = document.getElementById('tourneeBlock');
+  const colisNote = document.getElementById('colisNote');
+  const discreet = document.getElementById('discreetBadge');
+  const cityInput = document.getElementById('clientCity');
+
+  if(mode === 'livraison'){
+    livBtn.classList.add('active');
+    livBtn.classList.remove('colis-active');
+    colBtn.classList.remove('active', 'colis-active');
+    tourneeBlock.style.display = 'block';
+    colisNote.classList.remove('show');
+    discreet.classList.remove('show');
+    cityInput.placeholder = 'Adresse exacte + code postal';
+  } else {
+    livBtn.classList.remove('active');
+    colBtn.classList.add('active', 'colis-active');
+    tourneeBlock.style.display = 'none';
+    colisNote.classList.add('show');
+    discreet.classList.add('show');
+    cityInput.placeholder = 'Adresse complète de livraison (nom + rue + CP + ville)';
+  }
+  updateCartTotals();
+}
 
 function render(){
   const box = document.getElementById('products');
@@ -1436,7 +1631,7 @@ function openCart(){
         <button class="qty-btn" style="background:#ff4444;margin-left:4px;" onclick="removeFromCart(${i})">✕</button>
       </div>`).join('');
   }
-  document.getElementById('cartTotal').textContent = 'TOTAL : ' + cartTotal() + '€';
+  updateCartTotals();
   document.getElementById('cartModal').classList.add('open');
 }
 function closeCart(){ document.getElementById('cartModal').classList.remove('open'); }
@@ -1447,7 +1642,7 @@ function changeQty(i,d){
   openCart();
 }
 function removeFromCart(i){ cart.splice(i,1); save(); openCart(); }
-function clearCart(){ cart = []; save(); openCart(); }
+function clearCart(){ cart = []; appliedPromo = null; document.getElementById('promoCode').value = ''; document.getElementById('promoFeedback').textContent = ''; save(); openCart(); }
 
 function setTournee(h){
   selectedTournee = h;
@@ -1462,7 +1657,23 @@ function buildCartMessage(){
   const c = document.getElementById('clientCity').value.trim() || 'Non renseigné';
   const note = document.getElementById('clientNote').value.trim();
   const lines = cart.map(x => `• ${x.name} - ${x.variant} x${x.qty} = ${x.price*x.qty}€`).join('\n');
-  return `🛒 COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n🚚 Tournée : ${selectedTournee}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces à la livraison` + (note ? `\n📝 Note : ${note}` : '');
+  
+  let modeLine = '';
+  if(selectedMode === 'livraison'){
+    modeLine = `🚚 Mode : LIVRAISON\n🕐 Tournée : ${selectedTournee}`;
+  } else {
+    modeLine = `📦 Mode : ENVOI COLIS\n🔒 Emballage discret\nℹ️ Le suivi sera confirmé dans la conversation après validation`;
+  }
+
+  let promoLine = '';
+  if(appliedPromo){
+    promoLine = `\n🏷️ Code promo : ${appliedPromo.code} (−${appliedPromo.percent}%)`;
+  }
+
+  const ship = getShippingFee();
+  const shipLine = selectedMode === 'colis' ? (ship > 0 ? `\n📦 Frais de port : ${ship}€` : `\n📦 Frais de port : OFFERTS`) : '';
+
+  return `🛒 COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
 }
 
 function checkout(){
@@ -1482,12 +1693,16 @@ function checkout(){
   pendingMsg = msg;
 
   cart = [];
+  appliedPromo = null;
+  document.getElementById('promoCode').value = '';
+  document.getElementById('promoFeedback').textContent = '';
   save();
   closeCart();
   orderId = 'SP-' + Math.floor(10000 + Math.random()*89999);
 
+  const modeTxt = selectedMode === 'livraison' ? `Tournée ${selectedTournee}` : 'Envoi Colis';
   document.getElementById('successText').innerHTML = 
-    `Commande <b>${oldId}</b><br>Total : <b>${total}€</b><br>🚚 Tournée : ${selectedTournee}<br><br>Clique sur le bouton pour ouvrir Telegram et envoyer ta commande.`;
+    `Commande <b>${oldId}</b><br>Total : <b>${total}€</b><br>${modeTxt}<br><br>Clique sur le bouton pour ouvrir Telegram et envoyer ta commande.`;
   document.getElementById('successBox').style.display = 'flex';
 
   btn.disabled = false;
