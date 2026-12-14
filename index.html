@@ -227,6 +227,38 @@ header {
   box-shadow: 0 6px 18px rgba(232, 201, 135, 0.25);
 }
 
+/* ===== PROMO BANNER ===== */
+.promo-banner {
+  margin: 0 14px 22px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(168,85,247,0.25), rgba(232,201,135,0.15));
+  border: 1px solid rgba(168,85,247,0.4);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 0 25px rgba(168,85,247,0.15);
+}
+.promo-banner .promo-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.promo-banner .promo-text {
+  flex: 1;
+  min-width: 0;
+}
+.promo-banner .promo-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+.promo-banner .promo-sub {
+  font-size: 12px;
+  color: #c9b8e0;
+  margin-top: 2px;
+}
+
 .section { margin: 36px 14px; }
 .section-heading { margin-bottom: 20px; }
 .section-heading small {
@@ -262,6 +294,7 @@ header {
   transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
   animation: cardIn 0.5s ease both;
   box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  position: relative;
 }
 .card:nth-child(1) { animation-delay: 0.05s; }
 .card:nth-child(2) { animation-delay: 0.1s; }
@@ -278,6 +311,34 @@ header {
   object-fit: cover;
   background: #1a1225;
 }
+
+/* ===== BADGES ===== */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+.badge-new {
+  background: linear-gradient(135deg, #a855f7, #d946ef);
+  color: white;
+}
+.badge-promo {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+}
+.badge-low {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+
 .card-body { padding: 15px; }
 .card h3 {
   font-size: 15.5px;
@@ -394,6 +455,7 @@ header {
 }
 .contact p {
   color: var(--muted);
+
   font-size: 13.5px;
   margin-bottom: 20px;
 }
@@ -1263,6 +1325,16 @@ input:focus, textarea:focus {
       <h2 data-i18n="selection_title">Notre sélection</h2>
       <p data-i18n="selection_desc">Clique sur un produit pour voir les détails et la vidéo.</p>
     </div>
+
+    <!-- BANNIÈRE PROMO -->
+    <div class="promo-banner">
+      <div class="promo-icon">🔥</div>
+      <div class="promo-text">
+        <div class="promo-title">NOUVELLE ARRIVAGE — MUSTANG</div>
+        <div class="promo-sub">Disponible maintenant • Stock limité</div>
+      </div>
+    </div>
+
     <div class="products-grid" id="products"></div>
     <div id="empty" class="empty-note" style="display:none;" data-i18n="empty_products">Aucun produit disponible pour le moment.</div>
   </section>
@@ -1500,6 +1572,7 @@ const PRODUCTS = [
     img:"m1.jpg",
     video:"avant.mov",
     stock:10,
+    badge: null,          // pas de badge
     variants:[
       {label:"10g",price:50},
       {label:"25g",price:100},
@@ -1508,11 +1581,12 @@ const PRODUCTS = [
   },
   { 
     id:2,
-    name:"MUSTANG",
+    name:"CBDMUSTANG",
     desc:"Disponible Mercredi Grand Max ! Seulement 1kg dispo 📦Précommande possible en attendant Produit déjà arrivé, juste le temps de préparer ça 🍫Premuim mousseux sélection exclusif à la présentation soignée - Nouvelle arrivage",
     img:"mustang.jpg",
     video:"mumu.MP4",
     stock:4,
+    badge: "new",         // NOUVEAU
     variants:[
       {label:"10g",price:60},
       {label:"25g",price:100},
@@ -1526,6 +1600,7 @@ const PRODUCTS = [
     img:"p1.jpg",
     video:"ppp.mov",
     stock:3,
+    badge: "low",         // STOCK LIMITÉ
     variants:[{label:"4g",price:60}]
   },
   {
@@ -1535,6 +1610,7 @@ const PRODUCTS = [
     img:"p2.jpg",
     video:"cl .MP4",
     stock:0,
+    badge: null,
     variants:[{label:"4g",price:60}]
   },
   {
@@ -1544,6 +1620,7 @@ const PRODUCTS = [
     img:"a1.jpg",
     video:"amn.MP4",
     stock:0,
+    badge: null,
     variants:[
       {label:"5g",price:50},
       {label:"12g",price:100}
@@ -1996,7 +2073,7 @@ function updateCartTotals(){
       shipEl.innerHTML = t('shipping_fee').replace('{fee}', ship);
     }
   } else if(selectedMode === 'livraison' && selectedExpress){
-    shipEl.style.display = 'block';
+    banneEl.style.display = 'block';
     shipEl.innerHTML = t('express_fee');
   } else {
     shipEl.style.display = 'none';
@@ -2085,8 +2162,19 @@ function render(){
     if(p.stock <= 0){ stockClass = 'out'; stockTxt = t('out_stock'); }
     else if(p.stock <= 3){ stockClass = 'low'; stockTxt = t('low_stock') + ' ' + p.stock; }
 
+    // Badge
+    let badgeHtml = '';
+    if(p.badge === 'new') {
+      badgeHtml = `<div class="badge badge-new">NOUVEAU</div>`;
+    } else if(p.badge === 'promo') {
+      badgeHtml = `<div class="badge badge-promo">PROMO</div>`;
+    } else if(p.badge === 'low' || (p.stock > 0 && p.stock <= 3)) {
+      badgeHtml = `<div class="badge badge-low">STOCK LIMITÉ</div>`;
+    }
+
     box.innerHTML += `
       <div class="card" onclick="openProduct(${p.id})">
+        ${badgeHtml}
         <img src="${mediaSrc(p.img)}" alt="${esc(p.name)}" onerror="this.style.background='#1a1225'">
         <div class="card-body">
           <div class="stock ${stockClass}">${stockTxt}</div>
