@@ -778,6 +778,84 @@ footer span { color: var(--gold); font-weight: 600; }
 }
 .discreet-badge.show { display: block; }
 
+/* ========== LIVRAISON EXPRESS ========== */
+.express-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 6px;
+  padding: 14px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 201, 135, 0.45);
+  background: #0e0c16;
+  cursor: pointer;
+  transition: all 0.18s;
+  user-select: none;
+}
+.express-option:active {
+  transform: scale(0.985);
+}
+.express-option.active {
+  border-color: rgba(232, 201, 135, 0.75);
+  background: linear-gradient(90deg, rgba(232, 201, 135, 0.12), rgba(168, 85, 247, 0.08));
+  box-shadow: 0 0 22px rgba(232, 201, 135, 0.18);
+}
+.express-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1a1628;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(232, 201, 135, 0.25);
+}
+.express-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: #e8c987;
+}
+.express-text {
+  flex: 1;
+  min-width: 0;
+}
+.express-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.2px;
+}
+.express-desc {
+  font-size: 12.5px;
+  color: #9f91b5;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.express-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.25);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.express-option.active .express-radio {
+  border-color: #e8c987;
+  background: rgba(232, 201, 135, 0.15);
+}
+.express-option.active .express-radio::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e8c987;
+  box-shadow: 0 0 8px rgba(232, 201, 135, 0.6);
+}
+
 input, textarea {
   width: 100%;
   padding: 14px;
@@ -1274,6 +1352,20 @@ input:focus, textarea:focus {
       </p>
     </div>
 
+    <!-- LIVRAISON EXPRESS -->
+    <div id="expressBlock">
+      <div class="express-option" id="expressOption" onclick="toggleExpress()">
+        <div class="express-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="express-text">
+          <div class="express-title">Livraison express</div>
+          <div class="express-desc">Priorité maximale, livré au plus vite (+10€)</div>
+        </div>
+        <div class="express-radio"></div>
+      </div>
+    </div>
+
     <input id="clientName" placeholder="Ton numéro de téléphone">
     <input id="clientCity" placeholder="Adresse exacte + code postal">
     <input id="promoCode" placeholder="Code promo (optionnel)" style="text-transform:uppercase;" oninput="applyPromo()">
@@ -1369,12 +1461,13 @@ let cart = [];
 try { cart = JSON.parse(localStorage.getItem('simone_cart') || '[]'); } catch(e){ cart = []; }
 let selectedVariant = {};
 let selectedTournee = '18H';
-let selectedMode = 'livraison'; // 'livraison' ou 'colis'
+let selectedMode = 'livraison';
+let selectedExpress = false;
 let orderId = 'SP-' + Math.floor(10000 + Math.random()*89999);
 let pendingMsg = '';
 let isSending = false;
 let currentProductId = null;
-let appliedPromo = null; // {code, percent}
+let appliedPromo = null;
 
 const PROMO_CODES = {
   'SIMONE10': 10,
@@ -1422,10 +1515,13 @@ function cartSubtotal(){ return cart.reduce((a,c) => a + c.price * c.qty, 0); }
 function cartCount(){ return cart.reduce((a,c) => a + c.qty, 0); }
 
 function getShippingFee(){
-  if(selectedMode !== 'colis') return 0;
-  const sub = cartSubtotal();
-  if(sub >= 100) return 0;
-  return 7;
+  if(selectedMode === 'colis'){
+    const sub = cartSubtotal();
+    if(sub >= 100) return 0;
+    return 7;
+  }
+  if(selectedExpress) return 10;
+  return 0;
 }
 
 function getDiscount(){
@@ -1458,6 +1554,9 @@ function updateCartTotals(){
     } else {
       shipEl.innerHTML = `📦 Frais de port : <b>+${ship}€</b>`;
     }
+  } else if(selectedMode === 'livraison' && selectedExpress){
+    shipEl.style.display = 'block';
+    shipEl.innerHTML = `⚡ Livraison express : <b>+10€</b>`;
   } else {
     shipEl.style.display = 'none';
   }
@@ -1490,6 +1589,7 @@ function setMode(mode){
   const livBtn = document.getElementById('modeLivraison');
   const colBtn = document.getElementById('modeColis');
   const tourneeBlock = document.getElementById('tourneeBlock');
+  const expressBlock = document.getElementById('expressBlock');
   const colisNote = document.getElementById('colisNote');
   const discreet = document.getElementById('discreetBadge');
   const cityInput = document.getElementById('clientCity');
@@ -1499,17 +1599,31 @@ function setMode(mode){
     livBtn.classList.remove('colis-active');
     colBtn.classList.remove('active', 'colis-active');
     tourneeBlock.style.display = 'block';
+    if(expressBlock) expressBlock.style.display = 'block';
     colisNote.classList.remove('show');
     discreet.classList.remove('show');
     cityInput.placeholder = 'Adresse exacte + code postal';
   } else {
+    selectedExpress = false;
+    const expressEl = document.getElementById('expressOption');
+    if(expressEl) expressEl.classList.remove('active');
+
     livBtn.classList.remove('active');
     colBtn.classList.add('active', 'colis-active');
     tourneeBlock.style.display = 'none';
+    if(expressBlock) expressBlock.style.display = 'none';
     colisNote.classList.add('show');
     discreet.classList.add('show');
     cityInput.placeholder = 'Adresse complète de livraison (nom + rue + CP + ville)';
   }
+  updateCartTotals();
+}
+
+function toggleExpress(){
+  if(selectedMode !== 'livraison') return;
+  selectedExpress = !selectedExpress;
+  const el = document.getElementById('expressOption');
+  if(el) el.classList.toggle('active', selectedExpress);
   updateCartTotals();
 }
 
@@ -1577,7 +1691,6 @@ function openProduct(id){
   const inCart = cart.filter(c => c.id === p.id).reduce((a,c) => a + c.qty, 0);
   document.getElementById('btnAddDetail').textContent = inCart ? `✅ DÉJÀ DANS LE PANIER (${inCart})` : '🛒 AJOUTER AU PANIER';
 
-  // === PRODUITS SIMILAIRES ===
   const similar = products.filter(x => x.id !== p.id).slice(0, 2);
   const similarBox = document.getElementById('similarProducts');
   if(similar.length === 0){
@@ -1673,6 +1786,9 @@ function buildCartMessage(){
   let modeLine = '';
   if(selectedMode === 'livraison'){
     modeLine = `🚚 Mode : LIVRAISON\n🕐 Tournée : ${selectedTournee}`;
+    if(selectedExpress){
+      modeLine += `\n⚡ Livraison express : OUI (+10€) — Priorité maximale`;
+    }
   } else {
     modeLine = `📦 Mode : ENVOI COLIS\n🔒 Emballage discret\nℹ️ Le suivi sera confirmé dans la conversation après validation`;
   }
@@ -1683,7 +1799,9 @@ function buildCartMessage(){
   }
 
   const ship = getShippingFee();
-  const shipLine = selectedMode === 'colis' ? (ship > 0 ? `\n📦 Frais de port : ${ship}€` : `\n📦 Frais de port : OFFERTS`) : '';
+  const shipLine = selectedMode === 'colis' 
+    ? (ship > 0 ? `\n📦 Frais de port : ${ship}€` : `\n📦 Frais de port : OFFERTS`) 
+    : (selectedExpress ? `\n⚡ Livraison express : +10€` : '');
 
   return `🛒 COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
 }
@@ -1712,7 +1830,9 @@ function checkout(){
   closeCart();
   orderId = 'SP-' + Math.floor(10000 + Math.random()*89999);
 
-  const modeTxt = selectedMode === 'livraison' ? `Tournée ${selectedTournee}` : 'Envoi Colis';
+  const modeTxt = selectedMode === 'livraison' 
+    ? `Tournée ${selectedTournee}${selectedExpress ? ' + Express' : ''}` 
+    : 'Envoi Colis';
   document.getElementById('successText').innerHTML = 
     `Commande <b>${oldId}</b><br>Total : <b>${total}€</b><br>${modeTxt}<br><br>Clique sur le bouton pour ouvrir Telegram et envoyer ta commande.`;
   document.getElementById('successBox').style.display = 'flex';
