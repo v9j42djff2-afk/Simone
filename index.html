@@ -73,6 +73,59 @@ header {
   box-shadow: 0 0 18px rgba(232, 201, 135, 0.12);
 }
 
+/* LANGUAGE SWITCHER */
+.lang-switch {
+  position: relative;
+  z-index: 80;
+}
+.lang-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  background: rgba(26, 18, 37, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+  transition: all 0.15s;
+}
+.lang-btn:active { transform: scale(0.95); }
+.lang-dropdown {
+  display: none;
+  position: absolute;
+  top: 50px;
+  left: 0;
+  background: #1a1628;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 150px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  z-index: 90;
+}
+.lang-dropdown.open { display: block; }
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ddd;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s;
+}
+.lang-option:hover, .lang-option.active {
+  background: rgba(168, 85, 247, 0.25);
+  color: white;
+}
+.lang-option.active { color: #e879f9; }
+
 .hero {
   margin: 18px 14px 32px;
   border-radius: 28px;
@@ -677,9 +730,11 @@ footer span { color: var(--gold); font-weight: 600; }
   display: flex;
   gap: 8px;
   margin: 13px 0;
+  flex-wrap: wrap;
 }
 .tournee-btn {
   flex: 1;
+  min-width: 70px;
   padding: 12px 6px;
   border-radius: 14px;
   border: 1px solid rgba(168, 85, 247, 0.28);
@@ -694,6 +749,17 @@ footer span { color: var(--gold); font-weight: 600; }
   border-color: transparent;
   color: white;
   box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+}
+.tournee-btn.meme-site {
+  background: #1a1628;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: #86efac;
+}
+.tournee-btn.meme-site.active {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.4);
 }
 
 .mode-title {
@@ -840,48 +906,6 @@ footer span { color: var(--gold); font-weight: 600; }
   border-radius: 50%;
   background: #e8c987;
   box-shadow: 0 0 8px rgba(232, 201, 135, 0.6);
-}
-
-/* CADEAU OFFERT */
-.gift-box {
-  display: none;
-  margin: 14px 0 8px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(74, 222, 128, 0.12), rgba(168, 85, 247, 0.08));
-  border: 1px solid rgba(74, 222, 128, 0.35);
-  text-align: center;
-}
-.gift-box.show {
-  display: block;
-}
-.gift-box .gift-icon {
-  font-size: 22px;
-  margin-bottom: 4px;
-}
-.gift-box .gift-title {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: #4ade80;
-  letter-spacing: 0.3px;
-}
-.gift-box .gift-desc {
-  font-size: 12.5px;
-  color: #a7f3d0;
-  margin-top: 3px;
-}
-.gift-progress {
-  display: none;
-  margin: 12px 0 4px;
-  font-size: 12.5px;
-  color: #9f91b5;
-  text-align: center;
-}
-.gift-progress.show {
-  display: block;
-}
-.gift-progress b {
-  color: #e879f9;
 }
 
 input, textarea {
@@ -1177,69 +1201,82 @@ input:focus, textarea:focus {
 <div id="simone-snow"></div>
 <div id="toast"></div>
 
+<header>
+  <div class="lang-switch">
+    <button class="lang-btn" id="langBtn" onclick="toggleLangDropdown()">🇫🇷</button>
+    <div class="lang-dropdown" id="langDropdown">
+      <button class="lang-option active" data-lang="fr" onclick="setLanguage('fr')">🇫🇷 Français</button>
+      <button class="lang-option" data-lang="en" onclick="setLanguage('en')">🇬🇧 English</button>
+      <button class="lang-option" data-lang="de" onclick="setLanguage('de')">🇩🇪 Deutsch</button>
+    </div>
+  </div>
+  <div class="brand">SIMONE <span>PARIS</span></div>
+  <div class="year">2027</div>
+</header>
+
 <main>
   <section class="hero" id="accueil">
     <img class="hero-photo" src="app2027.png" alt="Simone Paris">
     <div class="hero-content">
-      <div class="hero-label">✦ ÉDITION EXCLUSIVE ✦</div>
-      <h1>NEW YEAR<br><span>2027</span></h1>
-      <p>Une nouvelle année, une nouvelle ambiance.<br>Bienvenue dans l'univers SIMONE PARIS.</p>
-      <a class="primary-btn" href="#boutique">DÉCOUVRIR L'UNIVERS →</a>
+      <div class="hero-label" data-i18n="hero_label">✦ ÉDITION EXCLUSIVE ✦</div>
+      <h1 data-i18n="hero_title">NEW YEAR<br><span>2027</span></h1>
+      <p data-i18n="hero_desc">Une nouvelle année, une nouvelle ambiance.<br>Bienvenue dans l'univers SIMONE PARIS.</p>
+      <a class="primary-btn" href="#boutique" data-i18n="hero_btn">DÉCOUVRIR L'UNIVERS →</a>
     </div>
   </section>
 
   <section class="section" id="boutique">
     <div class="section-heading">
-      <small>COLLECTION</small>
-      <h2>Notre sélection</h2>
-      <p>Clique sur un produit pour voir les détails et la vidéo.</p>
+      <small data-i18n="collection">COLLECTION</small>
+      <h2 data-i18n="selection_title">Notre sélection</h2>
+      <p data-i18n="selection_desc">Clique sur un produit pour voir les détails et la vidéo.</p>
     </div>
     <div class="products-grid" id="products"></div>
-    <div id="empty" class="empty-note" style="display:none;">Aucun produit disponible pour le moment.</div>
+    <div id="empty" class="empty-note" style="display:none;" data-i18n="empty_products">Aucun produit disponible pour le moment.</div>
   </section>
 
   <div class="vip-btn-wrap">
-    <button class="vip-button" onclick="openVIP()">♛ ACCÈS VIP</button>
+    <button class="vip-button" onclick="openVIP()" data-i18n="vip_access">♛ ACCÈS VIP</button>
   </div>
 
   <section id="vipContent">
     <div class="vip-header">
       <span>♛ VIP</span>
-      <span class="vip-tag">MEMBRE VIP</span>
+      <span class="vip-tag" data-i18n="vip_member">MEMBRE VIP</span>
     </div>
-    <h2 style="margin-bottom:6px;font-size:22px;">Bienvenue dans le club privé</h2>
-    <p style="color:#b6a9c5;font-size:14px;margin-bottom:16px;">Votre espace exclusif vous attend</p>
+    <h2 style="margin-bottom:6px;font-size:22px;" data-i18n="vip_welcome">Bienvenue dans le club privé</h2>
+    <p style="color:#b6a9c5;font-size:14px;margin-bottom:16px;" data-i18n="vip_space">Votre espace exclusif vous attend</p>
 
     <nav class="vip-tabs">
-      <button class="vip-tab active" onclick="showVipTab('home',this)">Accueil</button>
-      <button class="vip-tab" onclick="showVipTab('offers',this)">Offres</button>
-      <button class="vip-tab" onclick="showVipTab('menu',this)">Menu VIP</button>
+      <button class="vip-tab active" onclick="showVipTab('home',this)" data-i18n="tab_home">Accueil</button>
+      <button class="vip-tab" onclick="showVipTab('offers',this)" data-i18n="tab_offers">Offres</button>
+      <button class="vip-tab" onclick="showVipTab('menu',this)" data-i18n="tab_menu">Menu VIP</button>
     </nav>
 
     <div id="vip-home" class="vip-panel active">
       <div class="vip-banner">
         <span style="color:#c4b5fd;font-size:13px;letter-spacing:2px;">SIMONE PARIS</span>
         <h3 style="font-size:26px;letter-spacing:2px;margin:10px 0;font-weight:800;">PRIVATE CLUB</h3>
-        <p style="color:#c4b5fd;font-size:13.5px;">Un espace réservé à nos membres</p>
+        <p style="color:#c4b5fd;font-size:13.5px;" data-i18n="vip_reserved">Un espace réservé à nos membres</p>
       </div>
-      <p style="color:#b6a9c5;font-size:14.5px;">Retrouvez ici vos offres et votre sélection exclusive.</p>
+      <p style="color:#b6a9c5;font-size:14.5px;" data-i18n="vip_find">Retrouvez ici vos offres et votre sélection exclusive.</p>
     </div>
 
     <div id="vip-offers" class="vip-panel">
-      <h3 style="margin-bottom:14px;font-size:18px;">Offres exclusives</h3>
+      <h3 style="margin-bottom:14px;font-size:18px;" data-i18n="exclusive_offers">Offres exclusives</h3>
       <div class="vip-item">
         <span style="color:#c18aff;font-size:24px;">✦</span>
         <div>
-          <strong style="font-size:15px;">CODE PROMO -20%</strong>
-          <p style="color:#b6a9c5;font-size:13.5px;margin-top:5px;">Dispo jusqu’au 15 décembre à partir de 100€</p>
+          <strong style="font-size:15px;" data-i18n="promo_code">CODE PROMO -20%</strong>
+          <p style="color:#b6a9c5;font-size:13.5px;margin-top:5px;" data-i18n="promo_desc">Dispo jusqu’au 15 décembre à partir de 100€</p>
         </div>
       </div>
-      <a class="vip-telegram" href="https://t.me/simoneparis75" target="_blank" rel="noopener">✦ CONTACT PRIVÉ</a>
+      <a class="vip-telegram" href="https://t.me/simoneparis75" target="_blank" rel="noopener" data-i18n="private_contact">✦ CONTACT PRIVÉ</a>
     </div>
 
     <div id="vip-menu" class="vip-panel">
-      <h3 style="margin-bottom:8px;font-size:18px;">♛ MENU VIP</h3>
-      <p style="color:#b6a9c5;font-size:13.5px;margin-bottom:14px;">Découvrez notre sélection exclusive.</p>
+      <h3 style="margin-bottom:8px;font-size:18px;" data-i18n="menu_vip">♛ MENU VIP</h3>
+      <p style="color:#b6a9c5;font-size:13.5px;margin-bottom:14px;" data-i18n="discover_exclusive">Découvrez notre sélection exclusive.</p>
       <div class="vip-gallery">
         <div class="vip-photo-card">
           <img src="p1.jpg" alt="Pineapple">
@@ -1255,19 +1292,19 @@ input:focus, textarea:focus {
         </div>
       </div>
       <div style="margin-top:20px;text-align:center;">
-        <a class="vip-telegram" href="https://t.me/simoneparis75" target="_blank" rel="noopener">💬 CONTACTER SIMONE</a>
-        <a class="vip-offer" href="https://t.me/simoneparis75" target="_blank" rel="noopener">✦ FAIRE UNE DEMANDE</a>
+        <a class="vip-telegram" href="https://t.me/simoneparis75" target="_blank" rel="noopener" data-i18n="contact_simone">💬 CONTACTER SIMONE</a>
+        <a class="vip-offer" href="https://t.me/simoneparis75" target="_blank" rel="noopener" data-i18n="make_request">✦ FAIRE UNE DEMANDE</a>
       </div>
     </div>
 
-    <button onclick="logoutVIP()" style="width:100%;padding:14px;margin-top:24px;border:0;border-radius:13px;background:#251f35;color:white;font-weight:700;font-size:14px;">
+    <button onclick="logoutVIP()" style="width:100%;padding:14px;margin-top:24px;border:0;border-radius:13px;background:#251f35;color:white;font-weight:700;font-size:14px;" data-i18n="leave_vip">
       QUITTER L'ESPACE VIP
     </button>
   </section>
 
   <section class="contact" id="contact">
     <h2>SIMONE PARIS</h2>
-    <p>Retrouvez notre actualité sur nos réseaux officiels.</p>
+    <p data-i18n="contact_desc">Retrouvez notre actualité sur nos réseaux officiels.</p>
     <a href="https://t.me/simoneparis75" target="_blank" rel="noopener">TELEGRAM →</a>
     <a href="https://t.me/+mOrDH6pYbXRjMjM0" target="_blank" rel="noopener">TELEGRAM CANAL →</a>
     <a href="https://whatsapp.com/channel/0029Vb8lGIzJZg4ECjxZ5q0J" target="_blank" rel="noopener">WHATSAPP CANAL →</a>
@@ -1282,10 +1319,10 @@ input:focus, textarea:focus {
 </footer>
 
 <nav class="bottom-nav">
-  <a href="#accueil"><span>⌂</span>ACCUEIL</a>
-  <a href="#boutique"><span>✧</span>SÉLECTION</a>
+  <a href="#accueil"><span>⌂</span><span data-i18n="nav_home">ACCUEIL</span></a>
+  <a href="#boutique"><span>✧</span><span data-i18n="nav_selection">SÉLECTION</span></a>
   <a href="#vipContent" onclick="openVIP()"><span>♛</span>VIP</a>
-  <a href="#contact"><span>✉</span>CONTACT</a>
+  <a href="#contact"><span>✉</span><span data-i18n="nav_contact">CONTACT</span></a>
 </nav>
 
 <div id="cartFloat" onclick="openCart()"></div>
@@ -1295,7 +1332,7 @@ input:focus, textarea:focus {
   <div class="product-detail">
     <div class="product-detail-header">
       <button class="close-btn" onclick="closeProduct()">×</button>
-      <div class="product-detail-title">PRODUIT</div>
+      <div class="product-detail-title" data-i18n="product">PRODUIT</div>
       <div style="width:40px;"></div>
     </div>
     <div class="product-media-wrap" id="productMedia"></div>
@@ -1307,12 +1344,12 @@ input:focus, textarea:focus {
       <div class="product-variants" id="productVariants"></div>
       <div class="product-price-big" id="productPrice"></div>
       <div class="product-actions">
-        <button class="btn-add" id="btnAddDetail" onclick="addFromDetail()">🛒 AJOUTER AU PANIER</button>
-        <button class="btn-buy" onclick="addFromDetail(); openCart(); closeProduct();">COMMANDER →</button>
+        <button class="btn-add" id="btnAddDetail" onclick="addFromDetail()" data-i18n="add_cart">🛒 AJOUTER AU PANIER</button>
+        <button class="btn-buy" onclick="addFromDetail(); openCart(); closeProduct();" data-i18n="order_now">COMMANDER →</button>
       </div>
 
       <div class="similar-section" id="similarSection">
-        <div class="similar-title">✦ PRODUITS SIMILAIRES</div>
+        <div class="similar-title" data-i18n="similar">✦ PRODUITS SIMILAIRES</div>
         <div class="similar-grid" id="similarProducts"></div>
       </div>
     </div>
@@ -1324,10 +1361,10 @@ input:focus, textarea:focus {
   <div class="vip-login">
     <button class="vip-close" onclick="closeVIP()">×</button>
     <div style="font-size:42px;color:var(--gold);">♛</div>
-    <h2>PRIVATE ACCESS</h2>
-    <p style="color:#ccc;font-size:14px;margin:10px 0 16px;">Bienvenue chez SIMONE PARIS</p>
-    <input id="vipCode" type="password" placeholder="Code d'accès" autocomplete="off">
-    <button onclick="checkVIP()" style="width:100%;padding:15px;border:0;border-radius:13px;background:var(--gold);color:#140e1c;font-weight:800;margin-top:10px;font-size:15px;">
+    <h2 data-i18n="private_access">PRIVATE ACCESS</h2>
+    <p style="color:#ccc;font-size:14px;margin:10px 0 16px;" data-i18n="welcome_simone">Bienvenue chez SIMONE PARIS</p>
+    <input id="vipCode" type="password" data-i18n-placeholder="access_code" placeholder="Code d'accès" autocomplete="off">
+    <button onclick="checkVIP()" style="width:100%;padding:15px;border:0;border-radius:13px;background:var(--gold);color:#140e1c;font-weight:800;margin-top:10px;font-size:15px;" data-i18n="unlock">
       DÉVERROUILLER
     </button>
     <p id="loginError"></p>
@@ -1337,49 +1374,42 @@ input:focus, textarea:focus {
 <!-- Cart Modal -->
 <div id="cartModal" class="modal">
   <div class="cart-box">
-    <h2>🛒 Mon panier</h2>
+    <h2 data-i18n="my_cart">🛒 Mon panier</h2>
     <div id="cartItems"></div>
     
     <div style="margin:16px 0 6px;font-size:18px;font-weight:800;" id="cartTotal">TOTAL : 0€</div>
     
-    <!-- CADEAU OFFERT -->
-    <div class="gift-progress" id="giftProgress"></div>
-    <div class="gift-box" id="giftBox">
-      <div class="gift-icon">🎁</div>
-      <div class="gift-title">Cadeau offert</div>
-      <div class="gift-desc">Un petit surprise t’attend avec ta commande</div>
-    </div>
-
     <div id="shippingLine" style="font-size:13px;color:#a78bfa;margin-bottom:12px;display:none;"></div>
 
     <!-- MODE DE RÉCEPTION -->
-    <div class="mode-title">MODE DE RÉCEPTION</div>
+    <div class="mode-title" data-i18n="reception_mode">MODE DE RÉCEPTION</div>
     <div class="mode-row">
       <button class="mode-btn active" id="modeLivraison" onclick="setMode('livraison')">
         <span>🚚</span>
-        LIVRAISON
+        <span data-i18n="delivery">LIVRAISON</span>
       </button>
       <button class="mode-btn" id="modeColis" onclick="setMode('colis')">
         <span>📦</span>
-        ENVOI COLIS
+        <span data-i18n="parcel">ENVOI COLIS</span>
       </button>
     </div>
 
-    <div class="colis-note" id="colisNote">
+    <div class="colis-note" id="colisNote" data-i18n="colis_note">
       Le suivi d'envoi colis sera confirmé avec vous dans la conversation après validation.
     </div>
-    <div class="discreet-badge" id="discreetBadge">🔒 Emballage discret & sécurisé</div>
+    <div class="discreet-badge" id="discreetBadge" data-i18n="discreet">🔒 Emballage discret & sécurisé</div>
 
     <!-- TOURNÉE -->
     <div id="tourneeBlock">
-      <div class="pay-title">🚚 CHOISIS TA TOURNÉE :</div>
+      <div class="pay-title" data-i18n="choose_tour">🚚 CHOISIS TA TOURNÉE :</div>
       <div class="tournee-row">
         <button id="tour13" class="tournee-btn" onclick="setTournee('13H')">🕐 13H</button>
         <button id="tour18" class="tournee-btn active" onclick="setTournee('18H')">🕕 18H</button>
         <button id="tour23" class="tournee-btn" onclick="setTournee('23H')">🕚 23H</button>
+        <button id="tourMeme" class="tournee-btn meme-site" onclick="setTournee('MEME')">＋ Même site</button>
       </div>
       <p style="font-size:13px;color:#a78bfa;margin:8px 0 12px;text-align:center;">
-        Tournée choisie : <b id="tourneeLabel" style="color:#e879f9">18H</b>
+        <span data-i18n="chosen_tour">Tournée choisie :</span> <b id="tourneeLabel" style="color:#e879f9">18H</b>
       </p>
     </div>
 
@@ -1390,24 +1420,24 @@ input:focus, textarea:focus {
           <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         </div>
         <div class="express-text">
-          <div class="express-title">Livraison express</div>
-          <div class="express-desc">Priorité maximale, livré au plus vite (+10€)</div>
+          <div class="express-title" data-i18n="express_title">Livraison express</div>
+          <div class="express-desc" data-i18n="express_desc">Priorité maximale, livré au plus vite (+10€)</div>
         </div>
         <div class="express-radio"></div>
       </div>
     </div>
 
-    <input id="clientName" placeholder="Ton numéro de téléphone">
-    <input id="clientCity" placeholder="Adresse exacte + code postal">
-    <input id="promoCode" placeholder="Code promo (optionnel)" style="text-transform:uppercase;" oninput="applyPromo()">
+    <input id="clientName" data-i18n-placeholder="phone" placeholder="Ton numéro de téléphone">
+    <input id="clientCity" data-i18n-placeholder="address" placeholder="Adresse exacte + code postal">
+    <input id="promoCode" data-i18n-placeholder="promo" placeholder="Code promo (optionnel)" style="text-transform:uppercase;" oninput="applyPromo()">
     <div id="promoFeedback" style="font-size:12.5px;margin:4px 0 8px;min-height:18px;"></div>
-    <textarea id="clientNote" placeholder="Message pour Simone (optionnel)" rows="2"></textarea>
+    <textarea id="clientNote" data-i18n-placeholder="note" placeholder="Message pour Simone (optionnel)" rows="2"></textarea>
 
-    <button class="commander" id="checkoutBtn" onclick="checkout()">🔵 ENVOYER MA COMMANDE SUR TELEGRAM →</button>
-    <button class="commander" id="checkoutWhatsAppBtn" onclick="checkoutWhatsApp()">🟢 ENVOYER MA COMMANDE SUR WHATSAPP →</button>
+    <button class="commander" id="checkoutBtn" onclick="checkout()" data-i18n="send_telegram">🔵 ENVOYER MA COMMANDE SUR TELEGRAM →</button>
+    <button class="commander" id="checkoutWhatsAppBtn" onclick="checkoutWhatsApp()" data-i18n="send_whatsapp">🟢 ENVOYER MA COMMANDE SUR WHATSAPP →</button>
 
-    <button onclick="closeCart()" style="background:#251f35;color:#fff;border:0;padding:13px;border-radius:13px;width:100%;margin-top:12px;font-weight:600;">Continuer mes achats</button>
-    <button onclick="clearCart()" style="background:transparent;color:#ff6b6b;border:1px solid rgba(255,107,107,0.5);padding:12px;border-radius:13px;width:100%;margin-top:8px;font-weight:600;">Vider le panier</button>
+    <button onclick="closeCart()" style="background:#251f35;color:#fff;border:0;padding:13px;border-radius:13px;width:100%;margin-top:12px;font-weight:600;" data-i18n="continue_shopping">Continuer mes achats</button>
+    <button onclick="clearCart()" style="background:transparent;color:#ff6b6b;border:1px solid rgba(255,107,107,0.5);padding:12px;border-radius:13px;width:100%;margin-top:8px;font-weight:600;" data-i18n="empty_cart">Vider le panier</button>
   </div>
 </div>
 
@@ -1415,9 +1445,9 @@ input:focus, textarea:focus {
 <div id="successBox">
   <div class="success-card">
     <div style="font-size:46px;margin-bottom:12px;">✅</div>
-    <h2>Commande envoyée !</h2>
+    <h2 data-i18n="order_sent">Commande envoyée !</h2>
     <p id="successText" style="color:#ccc;font-size:14.5px;line-height:1.6;margin:14px 0;"></p>
-    <button onclick="closeSuccess()" style="width:100%;padding:15px;border:0;border-radius:13px;background:var(--gold);color:#140e1c;font-weight:800;margin-top:12px;font-size:15px;">
+    <button onclick="closeSuccess()" style="width:100%;padding:15px;border:0;border-radius:13px;background:var(--gold);color:#140e1c;font-weight:800;margin-top:12px;font-size:15px;" data-i18n="open_telegram">
       OUVRIR TELEGRAM
     </button>
   </div>
@@ -1487,6 +1517,307 @@ const PRODUCTS = [
   }
 ];
 
+// ==================== I18N ====================
+const translations = {
+  fr: {
+    hero_label: "✦ ÉDITION EXCLUSIVE ✦",
+    hero_title: "NEW YEAR<br><span>2027</span>",
+    hero_desc: "Une nouvelle année, une nouvelle ambiance.<br>Bienvenue dans l'univers SIMONE PARIS.",
+    hero_btn: "DÉCOUVRIR L'UNIVERS →",
+    collection: "COLLECTION",
+    selection_title: "Notre sélection",
+    selection_desc: "Clique sur un produit pour voir les détails et la vidéo.",
+    empty_products: "Aucun produit disponible pour le moment.",
+    vip_access: "♛ ACCÈS VIP",
+    vip_member: "MEMBRE VIP",
+    vip_welcome: "Bienvenue dans le club privé",
+    vip_space: "Votre espace exclusif vous attend",
+    tab_home: "Accueil",
+    tab_offers: "Offres",
+    tab_menu: "Menu VIP",
+    vip_reserved: "Un espace réservé à nos membres",
+    vip_find: "Retrouvez ici vos offres et votre sélection exclusive.",
+    exclusive_offers: "Offres exclusives",
+    promo_code: "CODE PROMO -20%",
+    promo_desc: "Dispo jusqu’au 15 décembre à partir de 100€",
+    private_contact: "✦ CONTACT PRIVÉ",
+    menu_vip: "♛ MENU VIP",
+    discover_exclusive: "Découvrez notre sélection exclusive.",
+    contact_simone: "💬 CONTACTER SIMONE",
+    make_request: "✦ FAIRE UNE DEMANDE",
+    leave_vip: "QUITTER L'ESPACE VIP",
+    contact_desc: "Retrouvez notre actualité sur nos réseaux officiels.",
+    nav_home: "ACCUEIL",
+    nav_selection: "SÉLECTION",
+    nav_contact: "CONTACT",
+    product: "PRODUIT",
+    add_cart: "🛒 AJOUTER AU PANIER",
+    order_now: "COMMANDER →",
+    similar: "✦ PRODUITS SIMILAIRES",
+    private_access: "PRIVATE ACCESS",
+    welcome_simone: "Bienvenue chez SIMONE PARIS",
+    access_code: "Code d'accès",
+    unlock: "DÉVERROUILLER",
+    my_cart: "🛒 Mon panier",
+    reception_mode: "MODE DE RÉCEPTION",
+    delivery: "LIVRAISON",
+    parcel: "ENVOI COLIS",
+    colis_note: "Le suivi d'envoi colis sera confirmé avec vous dans la conversation après validation.",
+    discreet: "🔒 Emballage discret & sécurisé",
+    choose_tour: "🚚 CHOISIS TA TOURNÉE :",
+    chosen_tour: "Tournée choisie :",
+    express_title: "Livraison express",
+    express_desc: "Priorité maximale, livré au plus vite (+10€)",
+    phone: "Ton numéro de téléphone",
+    address: "Adresse exacte + code postal",
+    promo: "Code promo (optionnel)",
+    note: "Message pour Simone (optionnel)",
+    send_telegram: "🔵 ENVOYER MA COMMANDE SUR TELEGRAM →",
+    send_whatsapp: "🟢 ENVOYER MA COMMANDE SUR WHATSAPP →",
+    continue_shopping: "Continuer mes achats",
+    empty_cart: "Vider le panier",
+    order_sent: "Commande envoyée !",
+    open_telegram: "OUVRIR TELEGRAM",
+    in_stock: "✅ En stock",
+    low_stock: "⚠️ Plus que",
+    out_stock: "⚠️ Rupture",
+    out_stock_full: "⚠️ Rupture de stock",
+    from: "À partir de",
+    see_video: "👁 VOIR LA VIDÉO →",
+    already_cart: "✅ DÉJÀ DANS LE PANIER",
+    empty_cart_msg: "Ton panier est vide.",
+    total: "TOTAL :",
+    shipping_free: "📦 Frais de port : <b style=\"color:#4ade80\">OFFERTS</b> (dès 100€)",
+    shipping_fee: "📦 Frais de port : <b>+{fee}€</b>",
+    express_fee: "⚡ Livraison express : <b>+10€</b>",
+    meme_site: "＋ Même site",
+    code_applied: "✓ Code {code} appliqué (−{percent}%)",
+    code_invalid: "Code invalide",
+    put_phone_address: "Mets ton numéro et ton adresse stp",
+    cart_empty: "Ton panier est vide",
+    tour_meme: "Même site"
+  },
+  en: {
+    hero_label: "✦ EXCLUSIVE EDITION ✦",
+    hero_title: "NEW YEAR<br><span>2027</span>",
+    hero_desc: "A new year, a new vibe.<br>Welcome to the SIMONE PARIS universe.",
+    hero_btn: "DISCOVER THE UNIVERSE →",
+    collection: "COLLECTION",
+    selection_title: "Our selection",
+    selection_desc: "Click on a product to see details and video.",
+    empty_products: "No products available at the moment.",
+    vip_access: "♛ VIP ACCESS",
+    vip_member: "VIP MEMBER",
+    vip_welcome: "Welcome to the private club",
+    vip_space: "Your exclusive space awaits you",
+    tab_home: "Home",
+    tab_offers: "Offers",
+    tab_menu: "VIP Menu",
+    vip_reserved: "A space reserved for our members",
+    vip_find: "Find your offers and exclusive selection here.",
+    exclusive_offers: "Exclusive offers",
+    promo_code: "PROMO CODE -20%",
+    promo_desc: "Available until December 15 from €100",
+    private_contact: "✦ PRIVATE CONTACT",
+    menu_vip: "♛ VIP MENU",
+    discover_exclusive: "Discover our exclusive selection.",
+    contact_simone: "💬 CONTACT SIMONE",
+    make_request: "✦ MAKE A REQUEST",
+    leave_vip: "LEAVE VIP AREA",
+    contact_desc: "Follow our news on our official networks.",
+    nav_home: "HOME",
+    nav_selection: "SELECTION",
+    nav_contact: "CONTACT",
+    product: "PRODUCT",
+    add_cart: "🛒 ADD TO CART",
+    order_now: "ORDER →",
+    similar: "✦ SIMILAR PRODUCTS",
+    private_access: "PRIVATE ACCESS",
+    welcome_simone: "Welcome to SIMONE PARIS",
+    access_code: "Access code",
+    unlock: "UNLOCK",
+    my_cart: "🛒 My cart",
+    reception_mode: "RECEPTION MODE",
+    delivery: "DELIVERY",
+    parcel: "PARCEL SHIPPING",
+    colis_note: "Parcel tracking will be confirmed with you in the conversation after validation.",
+    discreet: "🔒 Discreet & secure packaging",
+    choose_tour: "🚚 CHOOSE YOUR ROUND :",
+    chosen_tour: "Selected round :",
+    express_title: "Express delivery",
+    express_desc: "Maximum priority, delivered ASAP (+€10)",
+    phone: "Your phone number",
+    address: "Exact address + postal code",
+    promo: "Promo code (optional)",
+    note: "Message for Simone (optional)",
+    send_telegram: "🔵 SEND MY ORDER ON TELEGRAM →",
+    send_whatsapp: "🟢 SEND MY ORDER ON WHATSAPP →",
+    continue_shopping: "Continue shopping",
+    empty_cart: "Empty cart",
+    order_sent: "Order sent !",
+    open_telegram: "OPEN TELEGRAM",
+    in_stock: "✅ In stock",
+    low_stock: "⚠️ Only",
+    out_stock: "⚠️ Out of stock",
+    out_stock_full: "⚠️ Out of stock",
+    from: "From",
+    see_video: "👁 SEE VIDEO →",
+    already_cart: "✅ ALREADY IN CART",
+    empty_cart_msg: "Your cart is empty.",
+    total: "TOTAL :",
+    shipping_free: "📦 Shipping : <b style=\"color:#4ade80\">FREE</b> (from €100)",
+    shipping_fee: "📦 Shipping : <b>+{fee}€</b>",
+    express_fee: "⚡ Express delivery : <b>+€10</b>",
+    meme_site: "＋ Same site",
+    code_applied: "✓ Code {code} applied (−{percent}%)",
+    code_invalid: "Invalid code",
+    put_phone_address: "Please enter your number and address",
+    cart_empty: "Your cart is empty",
+    tour_meme: "Same site"
+  },
+  de: {
+    hero_label: "✦ EXKLUSIVE EDITION ✦",
+    hero_title: "NEW YEAR<br><span>2027</span>",
+    hero_desc: "Ein neues Jahr, eine neue Stimmung.<br>Willkommen im Universum von SIMONE PARIS.",
+    hero_btn: "UNIVERSUM ENTDECKEN →",
+    collection: "KOLLEKTION",
+    selection_title: "Unsere Auswahl",
+    selection_desc: "Klicke auf ein Produkt, um Details und Video zu sehen.",
+    empty_products: "Derzeit keine Produkte verfügbar.",
+    vip_access: "♛ VIP ZUGANG",
+    vip_member: "VIP MITGLIED",
+    vip_welcome: "Willkommen im privaten Club",
+    vip_space: "Dein exklusiver Bereich erwartet dich",
+    tab_home: "Start",
+    tab_offers: "Angebote",
+    tab_menu: "VIP Menü",
+    vip_reserved: "Ein Bereich für unsere Mitglieder",
+    vip_find: "Hier findest du deine Angebote und exklusive Auswahl.",
+    exclusive_offers: "Exklusive Angebote",
+    promo_code: "PROMO CODE -20%",
+    promo_desc: "Verfügbar bis 15. Dezember ab 100€",
+    private_contact: "✦ PRIVATER KONTAKT",
+    menu_vip: "♛ VIP MENÜ",
+    discover_exclusive: "Entdecke unsere exklusive Auswahl.",
+    contact_simone: "💬 SIMONE KONTAKTIEREN",
+    make_request: "✦ ANFRAGE STELLEN",
+    leave_vip: "VIP BEREICH VERLASSEN",
+    contact_desc: "Folge unseren Neuigkeiten auf unseren offiziellen Netzwerken.",
+    nav_home: "START",
+    nav_selection: "AUSWAHL",
+    nav_contact: "KONTAKT",
+    product: "PRODUKT",
+    add_cart: "🛒 IN DEN WARENKORB",
+    order_now: "BESTELLEN →",
+    similar: "✦ ÄHNLICHE PRODUKTE",
+    private_access: "PRIVATER ZUGANG",
+    welcome_simone: "Willkommen bei SIMONE PARIS",
+    access_code: "Zugangscode",
+    unlock: "ENTSCHLÜSSELN",
+    my_cart: "🛒 Mein Warenkorb",
+    reception_mode: "EMPFANGSMODUS",
+    delivery: "LIEFERUNG",
+    parcel: "PAKETVERSAND",
+    colis_note: "Die Paketverfolgung wird nach der Bestätigung im Gespräch mit dir bestätigt.",
+    discreet: "🔒 Diskrete & sichere Verpackung",
+    choose_tour: "🚚 WÄHLE DEINE TOURNEE :",
+    chosen_tour: "Gewählte Tournee :",
+    express_title: "Express-Lieferung",
+    express_desc: "Maximale Priorität, so schnell wie möglich (+10€)",
+    phone: "Deine Telefonnummer",
+    address: "Genaue Adresse + Postleitzahl",
+    promo: "Promo-Code (optional)",
+    note: "Nachricht an Simone (optional)",
+    send_telegram: "🔵 BESTELLUNG PER TELEGRAM SENDEN →",
+    send_whatsapp: "🟢 BESTELLUNG PER WHATSAPP SENDEN →",
+    continue_shopping: "Weiter einkaufen",
+    empty_cart: "Warenkorb leeren",
+    order_sent: "Bestellung gesendet !",
+    open_telegram: "TELEGRAM ÖFFNEN",
+    in_stock: "✅ Auf Lager",
+    low_stock: "⚠️ Nur noch",
+    out_stock: "⚠️ Ausverkauft",
+    out_stock_full: "⚠️ Ausverkauft",
+    from: "Ab",
+    see_video: "👁 VIDEO ANSEHEN →",
+    already_cart: "✅ BEREITS IM WARENKORB",
+    empty_cart_msg: "Dein Warenkorb ist leer.",
+    total: "GESAMT :",
+    shipping_free: "📦 Versand : <b style=\"color:#4ade80\">KOSTENLOS</b> (ab 100€)",
+    shipping_fee: "📦 Versand : <b>+{fee}€</b>",
+    express_fee: "⚡ Express-Lieferung : <b>+10€</b>",
+    meme_site: "＋ Gleicher Ort",
+    code_applied: "✓ Code {code} angewendet (−{percent}%)",
+    code_invalid: "Ungültiger Code",
+    put_phone_address: "Bitte gib deine Nummer und Adresse ein",
+    cart_empty: "Dein Warenkorb ist leer",
+    tour_meme: "Gleicher Ort"
+  }
+};
+
+let currentLang = localStorage.getItem('simone_lang') || 'fr';
+
+function t(key) {
+  return (translations[currentLang] && translations[currentLang][key]) || translations.fr[key] || key;
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('simone_lang', lang);
+  document.documentElement.lang = lang;
+  
+  // Update flag
+  const flags = { fr: '🇫🇷', en: '🇬🇧', de: '🇩🇪' };
+  document.getElementById('langBtn').textContent = flags[lang];
+  
+  // Update active option
+  document.querySelectorAll('.lang-option').forEach(opt => {
+    opt.classList.toggle('active', opt.dataset.lang === lang);
+  });
+  
+  // Close dropdown
+  document.getElementById('langDropdown').classList.remove('open');
+  
+  // Apply all translations
+  applyTranslations();
+  render();
+  updateCartFloat();
+  if (document.getElementById('cartModal').classList.contains('open')) openCart();
+}
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (key === 'hero_title') {
+      el.innerHTML = t(key);
+    } else {
+      el.textContent = t(key);
+    }
+  });
+  
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    el.placeholder = t(key);
+  });
+  
+  // Update meme site button text
+  const memeBtn = document.getElementById('tourMeme');
+  if (memeBtn) memeBtn.textContent = t('meme_site');
+}
+
+function toggleLangDropdown() {
+  document.getElementById('langDropdown').classList.toggle('open');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  const switcher = document.querySelector('.lang-switch');
+  if (switcher && !switcher.contains(e.target)) {
+    document.getElementById('langDropdown').classList.remove('open');
+  }
+});
+
+// ==================== APP LOGIC ====================
 let products = JSON.parse(JSON.stringify(PRODUCTS));
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('simone_cart') || '[]'); } catch(e){ cart = []; }
@@ -1540,7 +1871,7 @@ function addToCart(id){
   if(existing) existing.qty++;
   else cart.push({ key, id:p.id, name:p.name, variant:v.label, price:Number(v.price), img:p.img, qty:1 });
   save();
-  showToast('✅ ' + p.name + ' - ' + v.label + ' ajouté');
+  showToast('✅ ' + p.name + ' - ' + v.label);
 }
 function cartSubtotal(){ return cart.reduce((a,c) => a + c.price * c.qty, 0); }
 function cartCount(){ return cart.reduce((a,c) => a + c.qty, 0); }
@@ -1567,8 +1898,6 @@ function cartTotal(){
 function updateCartTotals(){
   const totalEl = document.getElementById('cartTotal');
   const shipEl = document.getElementById('shippingLine');
-  const giftBox = document.getElementById('giftBox');
-  const giftProgress = document.getElementById('giftProgress');
   if(!totalEl) return;
 
   const sub = cartSubtotal();
@@ -1576,38 +1905,23 @@ function updateCartTotals(){
   const ship = getShippingFee();
   const total = cartTotal();
 
-  let html = `TOTAL : ${total}€`;
-  if(disc > 0) html = `TOTAL : <span style="text-decoration:line-through;opacity:0.6;font-size:15px;">${sub}€</span> ${total}€`;
+  let html = `${t('total')} ${total}€`;
+  if(disc > 0) html = `${t('total')} <span style="text-decoration:line-through;opacity:0.6;font-size:15px;">${sub}€</span> ${total}€`;
   totalEl.innerHTML = html;
 
   // Shipping
   if(selectedMode === 'colis'){
     shipEl.style.display = 'block';
     if(ship === 0){
-      shipEl.innerHTML = `📦 Frais de port : <b style="color:#4ade80">OFFERTS</b> (dès 100€)`;
+      shipEl.innerHTML = t('shipping_free');
     } else {
-      shipEl.innerHTML = `📦 Frais de port : <b>+${ship}€</b>`;
+      shipEl.innerHTML = t('shipping_fee').replace('{fee}', ship);
     }
   } else if(selectedMode === 'livraison' && selectedExpress){
     shipEl.style.display = 'block';
-    shipEl.innerHTML = `⚡ Livraison express : <b>+10€</b>`;
+    shipEl.innerHTML = t('express_fee');
   } else {
     shipEl.style.display = 'none';
-  }
-
-  // Cadeau dès 100€
-  if(sub >= 100){
-    giftBox.classList.add('show');
-    giftProgress.classList.remove('show');
-  } else {
-    giftBox.classList.remove('show');
-    if(sub > 0){
-      const reste = 100 - sub;
-      giftProgress.classList.add('show');
-      giftProgress.innerHTML = `Encore <b>${reste}€</b> pour débloquer ton cadeau 🎁`;
-    } else {
-      giftProgress.classList.remove('show');
-    }
   }
 }
 
@@ -1625,10 +1939,10 @@ function applyPromo(){
   
   if(PROMO_CODES[code]){
     appliedPromo = { code, percent: PROMO_CODES[code] };
-    feedback.innerHTML = `<span style="color:#4ade80">✓ Code ${code} appliqué (−${PROMO_CODES[code]}%)</span>`;
+    feedback.innerHTML = `<span style="color:#4ade80">${t('code_applied').replace('{code}', code).replace('{percent}', PROMO_CODES[code])}</span>`;
   } else {
     appliedPromo = null;
-    feedback.innerHTML = `<span style="color:#f87171">Code invalide</span>`;
+    feedback.innerHTML = `<span style="color:#f87171">${t('code_invalid')}</span>`;
   }
   updateCartTotals();
 }
@@ -1651,7 +1965,7 @@ function setMode(mode){
     if(expressBlock) expressBlock.style.display = 'block';
     colisNote.classList.remove('show');
     discreet.classList.remove('show');
-    cityInput.placeholder = 'Adresse exacte + code postal';
+    cityInput.placeholder = t('address');
   } else {
     selectedExpress = false;
     const expressEl = document.getElementById('expressOption');
@@ -1663,7 +1977,7 @@ function setMode(mode){
     if(expressBlock) expressBlock.style.display = 'none';
     colisNote.classList.add('show');
     discreet.classList.add('show');
-    cityInput.placeholder = 'Adresse complète de livraison (nom + rue + CP + ville)';
+    cityInput.placeholder = t('address');
   }
   updateCartTotals();
 }
@@ -1689,9 +2003,9 @@ function render(){
   products.forEach(p => {
     const {idx, v} = getSel(p);
     let stockClass = 'ok';
-    let stockTxt = '✅ En stock';
-    if(p.stock <= 0){ stockClass = 'out'; stockTxt = '⚠️ Rupture'; }
-    else if(p.stock <= 3){ stockClass = 'low'; stockTxt = '⚠️ Plus que ' + p.stock; }
+    let stockTxt = t('in_stock');
+    if(p.stock <= 0){ stockClass = 'out'; stockTxt = t('out_stock'); }
+    else if(p.stock <= 3){ stockClass = 'low'; stockTxt = t('low_stock') + ' ' + p.stock; }
 
     box.innerHTML += `
       <div class="card" onclick="openProduct(${p.id})">
@@ -1705,8 +2019,8 @@ function render(){
               `<button class="chip ${i===idx?'active':''}" onclick="selectVariant(${p.id},${i})">${esc(vv.label)} ${vv.price}€</button>`
             ).join('')}
           </div>
-          <div class="price">À partir de ${v.price}€</div>
-          <button class="voir-btn" onclick="event.stopPropagation(); openProduct(${p.id})">👁 VOIR LA VIDÉO →</button>
+          <div class="price">${t('from')} ${v.price}€</div>
+          <button class="voir-btn" onclick="event.stopPropagation(); openProduct(${p.id})">${t('see_video')}</button>
         </div>
       </div>`;
   });
@@ -1719,9 +2033,9 @@ function openProduct(id){
   const {idx, v} = getSel(p);
   
   let stockClass = 'ok';
-  let stockTxt = '✅ En stock';
-  if(p.stock <= 0){ stockClass = 'out'; stockTxt = '⚠️ Rupture de stock'; }
-  else if(p.stock <= 3){ stockClass = 'low'; stockTxt = '⚠️ Plus que ' + p.stock + ' en stock'; }
+  let stockTxt = t('in_stock');
+  if(p.stock <= 0){ stockClass = 'out'; stockTxt = t('out_stock_full'); }
+  else if(p.stock <= 3){ stockClass = 'low'; stockTxt = t('low_stock') + ' ' + p.stock; }
 
   document.getElementById('productMedia').innerHTML = 
     `<video src="${mediaSrc(p.video)}" muted playsinline controls preload="metadata" style="width:100%;max-height:350px;border-radius:18px;"></video>`;
@@ -1738,7 +2052,7 @@ function openProduct(id){
   ).join('');
 
   const inCart = cart.filter(c => c.id === p.id).reduce((a,c) => a + c.qty, 0);
-  document.getElementById('btnAddDetail').textContent = inCart ? `✅ DÉJÀ DANS LE PANIER (${inCart})` : '🛒 AJOUTER AU PANIER';
+  document.getElementById('btnAddDetail').textContent = inCart ? `${t('already_cart')} (${inCart})` : t('add_cart');
 
   const similar = products.filter(x => x.id !== p.id).slice(0, 2);
   const similarBox = document.getElementById('similarProducts');
@@ -1753,7 +2067,7 @@ function openProduct(id){
           <img src="${mediaSrc(s.img)}" alt="${esc(s.name)}" onerror="this.style.background='#1a1225'">
           <div class="similar-card-body">
             <h4>${esc(s.name)}</h4>
-            <div class="similar-price">À partir de ${minPrice}€</div>
+            <div class="similar-price">${t('from')} ${minPrice}€</div>
           </div>
         </div>`;
     }).join('');
@@ -1776,7 +2090,7 @@ function addFromDetail(){
   const p = products.find(x => x.id === currentProductId);
   if(p){
     const inCart = cart.filter(c => c.id === p.id).reduce((a,c) => a + c.qty, 0);
-    document.getElementById('btnAddDetail').textContent = inCart ? `✅ DÉJÀ DANS LE PANIER (${inCart})` : '🛒 AJOUTER AU PANIER';
+    document.getElementById('btnAddDetail').textContent = inCart ? `${t('already_cart')} (${inCart})` : t('add_cart');
   }
 }
 
@@ -1784,12 +2098,12 @@ function updateCartFloat(){
   const b = document.getElementById('cartFloat');
   if(cart.length === 0){ b.style.display = 'none'; return; }
   b.style.display = 'block';
-  b.textContent = `🛒 VOIR MON PANIER (${cartCount()}) - ${cartTotal()}€ →`;
+  b.textContent = `🛒 ${t('my_cart').replace('🛒 ','')} (${cartCount()}) - ${cartTotal()}€ →`;
 }
 function openCart(){
   const box = document.getElementById('cartItems');
   if(cart.length === 0){
-    box.innerHTML = '<p style="color:#aaa;text-align:center;padding:26px;">Ton panier est vide.</p>';
+    box.innerHTML = `<p style="color:#aaa;text-align:center;padding:26px;">${t('empty_cart_msg')}</p>`;
   } else {
     box.innerHTML = cart.map((c,i) => `
       <div class="cart-item">
@@ -1823,7 +2137,10 @@ function setTournee(h){
   document.getElementById('tour13').classList.toggle('active', h==='13H');
   document.getElementById('tour18').classList.toggle('active', h==='18H');
   document.getElementById('tour23').classList.toggle('active', h==='23H');
-  document.getElementById('tourneeLabel').textContent = h;
+  document.getElementById('tourMeme').classList.toggle('active', h==='MEME');
+  
+  const label = h === 'MEME' ? t('tour_meme') : h;
+  document.getElementById('tourneeLabel').textContent = label;
 }
 
 function buildCartMessage(){
@@ -1834,7 +2151,8 @@ function buildCartMessage(){
   
   let modeLine = '';
   if(selectedMode === 'livraison'){
-    modeLine = `🚚 Mode : LIVRAISON\n🕐 Tournée : ${selectedTournee}`;
+    const tourLabel = selectedTournee === 'MEME' ? t('tour_meme') : selectedTournee;
+    modeLine = `🚚 Mode : LIVRAISON\n🕐 Tournée : ${tourLabel}`;
     if(selectedExpress){
       modeLine += `\n⚡ Livraison express : OUI (+10€) — Priorité maximale`;
     }
@@ -1852,24 +2170,19 @@ function buildCartMessage(){
     ? (ship > 0 ? `\n📦 Frais de port : ${ship}€` : `\n📦 Frais de port : OFFERTS`) 
     : (selectedExpress ? `\n⚡ Livraison express : +10€` : '');
 
-  let giftLine = '';
-  if(cartSubtotal() >= 100){
-    giftLine = `\n🎁 Cadeau offert : OUI (dès 100€)`;
-  }
-
-  return `🛒 COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}\n\n📦 PRODUITS :\n${lines}${giftLine}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
+  return `🛒 COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
 }
 
 function checkout(){
   if(isSending) return;
-  if(cart.length === 0){ showToast('Ton panier est vide'); return; }
+  if(cart.length === 0){ showToast(t('cart_empty')); return; }
   const name = document.getElementById('clientName').value.trim();
   const city = document.getElementById('clientCity').value.trim();
-  if(!name || !city){ alert('Mets ton numéro et ton adresse stp'); return; }
+  if(!name || !city){ alert(t('put_phone_address')); return; }
 
   isSending = true;
   const btn = document.getElementById('checkoutBtn');
-  btn.disabled = true; btn.textContent = '⏳ ENVOI...';
+  btn.disabled = true; btn.textContent = '⏳ ...';
 
   const msg = buildCartMessage();
   const oldId = orderId;
@@ -1884,15 +2197,16 @@ function checkout(){
   closeCart();
   orderId = 'SP-' + Math.floor(10000 + Math.random()*89999);
 
+  const tourLabel = selectedTournee === 'MEME' ? t('tour_meme') : selectedTournee;
   const modeTxt = selectedMode === 'livraison' 
-    ? `Tournée ${selectedTournee}${selectedExpress ? ' + Express' : ''}` 
+    ? `Tournée ${tourLabel}${selectedExpress ? ' + Express' : ''}` 
     : 'Envoi Colis';
   document.getElementById('successText').innerHTML = 
     `Commande <b>${oldId}</b><br>Total : <b>${total}€</b><br>${modeTxt}<br><br>Clique sur le bouton pour ouvrir Telegram et envoyer ta commande.`;
   document.getElementById('successBox').style.display = 'flex';
 
   btn.disabled = false;
-  btn.textContent = '🔵 ENVOYER MA COMMANDE SUR TELEGRAM →';
+  btn.textContent = t('send_telegram');
   isSending = false;
 }
 
@@ -1906,10 +2220,10 @@ function closeSuccess(){
 }
 
 function checkoutWhatsApp(){
-  if(cart.length === 0){ showToast('Ton panier est vide'); return; }
+  if(cart.length === 0){ showToast(t('cart_empty')); return; }
   const name = document.getElementById('clientName').value.trim();
   const city = document.getElementById('clientCity').value.trim();
-  if(!name || !city){ alert('Mets ton numéro et ton adresse stp'); return; }
+  if(!name || !city){ alert(t('put_phone_address')); return; }
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildCartMessage())}`, '_blank');
 }
 
@@ -1968,6 +2282,8 @@ document.addEventListener('keydown', e => {
   }
 })();
 
+// Init
+setLanguage(currentLang);
 render();
 updateCartFloat();
 </script>
