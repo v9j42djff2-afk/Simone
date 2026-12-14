@@ -755,28 +755,7 @@ footer span { color: var(--gold); font-weight: 600; }
 .date-selector-wrap {
   position: relative;
   flex: 1;
-  min-width: 90px;
-}
-.date-btn {
-  width: 100%;
-  padding: 12px 6px;
-  border-radius: 14px;
-  border: 1px solid rgba(168, 85, 247, 0.28);
-  background: #1a1628;
-  color: #ccc;
-  font-size: 12.5px;
-  font-weight: 600;
-  transition: all 0.15s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
-.date-btn.active {
-  background: linear-gradient(135deg, #a855f7, #c026d3);
-  border-color: transparent;
-  color: white;
-  box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+  min-width: 70px;
 }
 .date-dropdown {
   display: none;
@@ -1460,9 +1439,9 @@ input:focus, textarea:focus {
         <button id="tour18" class="tournee-btn active" onclick="setTournee('18H')">🕕 18H</button>
         <button id="tour23" class="tournee-btn" onclick="setTournee('23H')">🕚 23H</button>
         
-        <!-- BOUTON DATE -->
+        <!-- BOUTON DATE (même taille) -->
         <div class="date-selector-wrap">
-          <button class="date-btn" id="dateBtn" onclick="toggleDateDropdown()">
+          <button class="tournee-btn" id="dateBtn" onclick="toggleDateDropdown()">
             <span id="dateBtnText">📅 Aujourd'hui</span>
           </button>
           <div class="date-dropdown" id="dateDropdown"></div>
@@ -1891,13 +1870,9 @@ function buildDateOptions() {
   
   let html = '';
   
-  // Aujourd'hui
   html += `<button class="date-option ${selectedDate === 'today' ? 'active' : ''}" onclick="selectDate('today', '${t('today')}')">${t('today')}</button>`;
-  
-  // Demain
   html += `<button class="date-option ${selectedDate === 'tomorrow' ? 'active' : ''}" onclick="selectDate('tomorrow', '${t('tomorrow')}')">${t('tomorrow')}</button>`;
   
-  // Prochains jours
   for (let i = 2; i <= 7; i++) {
     const d = new Date(now);
     d.setDate(now.getDate() + i);
@@ -1911,7 +1886,6 @@ function buildDateOptions() {
   
   dropdown.innerHTML = html;
   
-  // Update button text
   document.getElementById('dateBtnText').textContent = '📅 ' + selectedDateLabel;
   document.getElementById('dateLabel').textContent = selectedDateLabel;
 }
