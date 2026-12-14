@@ -41,7 +41,6 @@ body {
 button, a { -webkit-tap-highlight-color: transparent; cursor: pointer; }
 img { max-width: 100%; display: block; }
 
-/* ========== HEADER ========== */
 header {
   position: sticky;
   top: 0;
@@ -74,7 +73,6 @@ header {
   box-shadow: 0 0 18px rgba(232, 201, 135, 0.12);
 }
 
-/* ========== HERO ========== */
 .hero {
   margin: 18px 14px 32px;
   border-radius: 28px;
@@ -176,7 +174,6 @@ header {
   box-shadow: 0 6px 18px rgba(232, 201, 135, 0.25);
 }
 
-/* ========== SECTIONS ========== */
 .section { margin: 36px 14px; }
 .section-heading { margin-bottom: 20px; }
 .section-heading small {
@@ -198,7 +195,6 @@ header {
   line-height: 1.5;
 }
 
-/* ========== PRODUCTS ========== */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
@@ -305,7 +301,6 @@ header {
   box-shadow: 0 2px 12px rgba(168, 85, 247, 0.25);
 }
 
-/* ========== VIP BUTTON ========== */
 .vip-btn-wrap {
   text-align: center;
   margin: 40px 14px;
@@ -329,7 +324,6 @@ header {
   box-shadow: 0 0 25px rgba(168, 85, 247, 0.3);
 }
 
-/* ========== CONTACT ========== */
 .contact {
   text-align: center;
   padding: 40px 18px;
@@ -369,7 +363,6 @@ header {
   box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
 }
 
-/* ========== FOOTER ========== */
 footer {
   padding: 30px 20px;
   text-align: center;
@@ -380,7 +373,6 @@ footer {
 }
 footer span { color: var(--gold); font-weight: 600; }
 
-/* ========== BOTTOM NAV ========== */
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -415,7 +407,6 @@ footer span { color: var(--gold); font-weight: 600; }
 }
 .bottom-nav a:active { color: var(--gold); }
 
-/* ========== CART FLOAT ========== */
 #cartFloat {
   position: fixed;
   bottom: 86px;
@@ -436,7 +427,6 @@ footer span { color: var(--gold); font-weight: 600; }
   letter-spacing: 0.3px;
 }
 
-/* ========== MODALS ========== */
 .modal {
   display: none;
   position: fixed;
@@ -450,7 +440,6 @@ footer span { color: var(--gold); font-weight: 600; }
 }
 .modal.open { display: flex; }
 
-/* PRODUCT DETAIL */
 #productModal {
   z-index: 110;
   padding: 0;
@@ -592,7 +581,6 @@ footer span { color: var(--gold); font-weight: 600; }
   box-shadow: 0 6px 22px rgba(168, 85, 247, 0.35);
 }
 
-/* ========== PRODUITS SIMILAIRES ========== */
 .similar-section {
   margin-top: 32px;
   padding-top: 24px;
@@ -642,7 +630,6 @@ footer span { color: var(--gold); font-weight: 600; }
   font-weight: 600;
 }
 
-/* CART MODAL */
 .cart-box {
   width: 100%;
   max-width: 400px;
@@ -709,7 +696,6 @@ footer span { color: var(--gold); font-weight: 600; }
   box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
 }
 
-/* MODE DE RÉCEPTION */
 .mode-title {
   font-size: 13px;
   margin: 18px 0 12px;
@@ -778,7 +764,7 @@ footer span { color: var(--gold); font-weight: 600; }
 }
 .discreet-badge.show { display: block; }
 
-/* ========== LIVRAISON EXPRESS ========== */
+/* LIVRAISON EXPRESS */
 .express-option {
   display: flex;
   align-items: center;
@@ -856,6 +842,48 @@ footer span { color: var(--gold); font-weight: 600; }
   box-shadow: 0 0 8px rgba(232, 201, 135, 0.6);
 }
 
+/* CADEAU OFFERT */
+.gift-box {
+  display: none;
+  margin: 14px 0 8px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(74, 222, 128, 0.12), rgba(168, 85, 247, 0.08));
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  text-align: center;
+}
+.gift-box.show {
+  display: block;
+}
+.gift-box .gift-icon {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+.gift-box .gift-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #4ade80;
+  letter-spacing: 0.3px;
+}
+.gift-box .gift-desc {
+  font-size: 12.5px;
+  color: #a7f3d0;
+  margin-top: 3px;
+}
+.gift-progress {
+  display: none;
+  margin: 12px 0 4px;
+  font-size: 12.5px;
+  color: #9f91b5;
+  text-align: center;
+}
+.gift-progress.show {
+  display: block;
+}
+.gift-progress b {
+  color: #e879f9;
+}
+
 input, textarea {
   width: 100%;
   padding: 14px;
@@ -895,7 +923,6 @@ input:focus, textarea:focus {
 }
 #checkoutWhatsAppBtn { background: #25D366; }
 
-/* VIP MODAL */
 .vip-login {
   width: 100%;
   max-width: 360px;
@@ -932,7 +959,6 @@ input:focus, textarea:focus {
   margin: 10px 0;
 }
 
-/* VIP CONTENT */
 #vipContent {
   margin: 28px 14px;
   padding: 26px;
@@ -1043,7 +1069,6 @@ input:focus, textarea:focus {
   background: linear-gradient(135deg, #54307a, #2e1545);
 }
 
-/* TOAST */
 #toast {
   position: fixed;
   bottom: 115px;
@@ -1063,7 +1088,6 @@ input:focus, textarea:focus {
 }
 #toast.show { opacity: 1; }
 
-/* SUCCESS */
 #successBox {
   display: none;
   position: fixed;
@@ -1091,7 +1115,6 @@ input:focus, textarea:focus {
   text-shadow: 0 0 18px rgba(232, 201, 135, 0.3);
 }
 
-/* SNOW */
 #simone-snow {
   position: fixed;
   inset: 0;
@@ -1123,7 +1146,6 @@ input:focus, textarea:focus {
   font-size: 14px;
 }
 
-/* DESKTOP */
 @media (min-width: 720px) {
   .hero, .section, #vipContent {
     max-width: 880px;
@@ -1289,7 +1311,6 @@ input:focus, textarea:focus {
         <button class="btn-buy" onclick="addFromDetail(); openCart(); closeProduct();">COMMANDER →</button>
       </div>
 
-      <!-- PRODUITS SIMILAIRES -->
       <div class="similar-section" id="similarSection">
         <div class="similar-title">✦ PRODUITS SIMILAIRES</div>
         <div class="similar-grid" id="similarProducts"></div>
@@ -1318,7 +1339,17 @@ input:focus, textarea:focus {
   <div class="cart-box">
     <h2>🛒 Mon panier</h2>
     <div id="cartItems"></div>
+    
     <div style="margin:16px 0 6px;font-size:18px;font-weight:800;" id="cartTotal">TOTAL : 0€</div>
+    
+    <!-- CADEAU OFFERT -->
+    <div class="gift-progress" id="giftProgress"></div>
+    <div class="gift-box" id="giftBox">
+      <div class="gift-icon">🎁</div>
+      <div class="gift-title">Cadeau offert</div>
+      <div class="gift-desc">Un petit surprise t’attend avec ta commande</div>
+    </div>
+
     <div id="shippingLine" style="font-size:13px;color:#a78bfa;margin-bottom:12px;display:none;"></div>
 
     <!-- MODE DE RÉCEPTION -->
@@ -1339,7 +1370,7 @@ input:focus, textarea:focus {
     </div>
     <div class="discreet-badge" id="discreetBadge">🔒 Emballage discret & sécurisé</div>
 
-    <!-- TOURNÉE (uniquement pour livraison) -->
+    <!-- TOURNÉE -->
     <div id="tourneeBlock">
       <div class="pay-title">🚚 CHOISIS TA TOURNÉE :</div>
       <div class="tournee-row">
@@ -1536,6 +1567,8 @@ function cartTotal(){
 function updateCartTotals(){
   const totalEl = document.getElementById('cartTotal');
   const shipEl = document.getElementById('shippingLine');
+  const giftBox = document.getElementById('giftBox');
+  const giftProgress = document.getElementById('giftProgress');
   if(!totalEl) return;
 
   const sub = cartSubtotal();
@@ -1547,6 +1580,7 @@ function updateCartTotals(){
   if(disc > 0) html = `TOTAL : <span style="text-decoration:line-through;opacity:0.6;font-size:15px;">${sub}€</span> ${total}€`;
   totalEl.innerHTML = html;
 
+  // Shipping
   if(selectedMode === 'colis'){
     shipEl.style.display = 'block';
     if(ship === 0){
@@ -1559,6 +1593,21 @@ function updateCartTotals(){
     shipEl.innerHTML = `⚡ Livraison express : <b>+10€</b>`;
   } else {
     shipEl.style.display = 'none';
+  }
+
+  // Cadeau dès 100€
+  if(sub >= 100){
+    giftBox.classList.add('show');
+    giftProgress.classList.remove('show');
+  } else {
+    giftBox.classList.remove('show');
+    if(sub > 0){
+      const reste = 100 - sub;
+      giftProgress.classList.add('show');
+      giftProgress.innerHTML = `Encore <b>${reste}€</b> pour débloquer ton cadeau 🎁`;
+    } else {
+      giftProgress.classList.remove('show');
+    }
   }
 }
 
@@ -1803,7 +1852,12 @@ function buildCartMessage(){
     ? (ship > 0 ? `\n📦 Frais de port : ${ship}€` : `\n📦 Frais de port : OFFERTS`) 
     : (selectedExpress ? `\n⚡ Livraison express : +10€` : '');
 
-  return `🛒 COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
+  let giftLine = '';
+  if(cartSubtotal() >= 100){
+    giftLine = `\n🎁 Cadeau offert : OUI (dès 100€)`;
+  }
+
+  return `🛒 COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}\n\n📦 PRODUITS :\n${lines}${giftLine}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
 }
 
 function checkout(){
