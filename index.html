@@ -455,6 +455,7 @@ header {
 }
 .contact p {
   color: var(--muted);
+
   font-size: 13.5px;
   margin-bottom: 20px;
 }
@@ -1571,7 +1572,7 @@ const PRODUCTS = [
     img:"m1.jpg",
     video:"avant.mov",
     stock:10,
-    badge: null,
+    badge: null,          // pas de badge
     variants:[
       {label:"10g",price:50},
       {label:"25g",price:100},
@@ -1585,7 +1586,7 @@ const PRODUCTS = [
     img:"mustang.jpg",
     video:"mumu.MP4",
     stock:4,
-    badge: "new",
+    badge: "new",         // NOUVEAU
     variants:[
       {label:"10g",price:60},
       {label:"25g",price:100},
@@ -1599,7 +1600,7 @@ const PRODUCTS = [
     img:"p1.jpg",
     video:"ppp.mov",
     stock:13,
-    badge: "low",
+    badge: "low",         // STOCK LIMITÉ
     variants:[{label:"4g",price:60}]
   },
   {
@@ -2072,7 +2073,7 @@ function updateCartTotals(){
       shipEl.innerHTML = t('shipping_fee').replace('{fee}', ship);
     }
   } else if(selectedMode === 'livraison' && selectedExpress){
-    shipEl.style.display = 'block';
+    banneEl.style.display = 'block';
     shipEl.innerHTML = t('express_fee');
   } else {
     shipEl.style.display = 'none';
