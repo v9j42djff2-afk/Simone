@@ -1272,35 +1272,6 @@ input:focus, textarea:focus {
 <div id="simone-snow"></div>
 <div id="toast"></div>
 
-<!-- AUDIO BACKGROUND -->
-<audio id="bgMusic" loop playsinline preload="auto"></audio>
-
-<header>
-  <div class="header-left">
-    <div class="lang-switch">
-      <button class="lang-btn" id="langBtn" onclick="toggleLangDropdown()">🇫🇷</button>
-      <div class="lang-dropdown" id="langDropdown">
-        <button class="lang-option active" data-lang="fr" onclick="setLanguage('fr')">🇫🇷 Français</button>
-        <button class="lang-option" data-lang="en" onclick="setLanguage('en')">🇬🇧 English</button>
-        <button class="lang-option" data-lang="de" onclick="setLanguage('de')">🇩🇪 Deutsch</button>
-      </div>
-    </div>
-
-    <div class="music-switch">
-      <button class="music-btn" id="musicBtn" onclick="toggleMusicDropdown()" title="Musique">🔊</button>
-      <div class="music-dropdown" id="musicDropdown">
-        <button class="music-option active" data-track="0" onclick="setMusic(0)">🎵 Sommet</button>
-        <button class="music-option" data-track="1" onclick="setMusic(1)">🎵 Pakistan</button>
-        <button class="music-option" data-track="2" onclick="setMusic(2)">🎵 ParadisFiscaux</button>
-        <button class="music-option" onclick="togglePlayPause()" id="playPauseBtn">⏸ Pause</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="brand">SIMONE <span>PARIS</span></div>
-  <div class="year">2027</div>
-</header>
-
 <main>
   <section class="hero" id="accueil">
     <img class="hero-photo" src="app2027.png" alt="Simone Paris">
@@ -1407,7 +1378,34 @@ input:focus, textarea:focus {
     <a href="https://www.instagram.com/simoneparis750?dmpr=MXF2MWc3c3Zrdjl6aQ%3D%3D&utm_source=qr" target="_blank" rel="noopener">INSTAGRAM →</a>
   </section>
 </main>
+<!-- AUDIO BACKGROUND -->
+<audio id="bgMusic" loop playsinline preload="auto"></audio>
 
+<header>
+  <div class="header-left">
+    <div class="lang-switch">
+      <button class="lang-btn" id="langBtn" onclick="toggleLangDropdown()">🇫🇷</button>
+      <div class="lang-dropdown" id="langDropdown">
+        <button class="lang-option active" data-lang="fr" onclick="setLanguage('fr')">🇫🇷 Français</button>
+        <button class="lang-option" data-lang="en" onclick="setLanguage('en')">🇬🇧 English</button>
+        <button class="lang-option" data-lang="de" onclick="setLanguage('de')">🇩🇪 Deutsch</button>
+      </div>
+    </div>
+
+    <div class="music-switch">
+      <button class="music-btn" id="musicBtn" onclick="toggleMusicDropdown()" title="Musique">🔊</button>
+      <div class="music-dropdown" id="musicDropdown">
+        <button class="music-option active" data-track="0" onclick="setMusic(0)">🎵 Sommet</button>
+        <button class="music-option" data-track="1" onclick="setMusic(1)">🎵 Pakistan</button>
+        <button class="music-option" data-track="2" onclick="setMusic(2)">🎵 ParadisFiscaux</button>
+        <button class="music-option" onclick="togglePlayPause()" id="playPauseBtn">⏸ Pause</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand">SIMONE <span>PARIS</span></div>
+  <div class="year">2027</div>
+</header>
 <footer>
   <span>SIMONE PARIS</span> © 2027<br><br>
   NEW YEAR EDITION ✦ PARIS<br>
