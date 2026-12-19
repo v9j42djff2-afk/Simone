@@ -1278,11 +1278,8 @@ input:focus, textarea:focus {
 <div id="simone-snow"></div>
 <div id="toast"></div>
 
-<!-- AUDIO DE NOËL -->
-<audio id="xmasAudio" loop preload="auto">
-<source src="Barbe.mp4" type="audio/mpeg">
-<source src="Barbe.mp4" type="audio/mpeg">
-</audio>
+<!-- AUDIO -->
+<audio id="musicPlayer" loop preload="auto"></audio>
 
 <header>
   <div class="header-left">
@@ -1294,19 +1291,20 @@ input:focus, textarea:focus {
         <button class="lang-option" data-lang="de" onclick="setLanguage('de')">🇩🇪 Deutsch</button>
       </div>
     </div>
-<!-- BOUTON MUSIQUE -->
-<div class="music-switch">
-  <button class="music-btn" id="musicBtn" onclick="toggleMusicDropdown()">🎵</button>
-  <div class="music-dropdown" id="musicDropdown">
-    <button class="music-option active" data-track="barbe1" onclick="setMusic('barbe1')">🎅 Barbe Blanche</button>
-    <button class="music-option" data-track="barbe2" onclick="setMusic('barbe2')">🎄 Noël Classique</button>
-    <button class="music-option" data-track="barbe3" onclick="setMusic('barbe3')">✨ Ambiance 2027</button>
+
+    <!-- BOUTON MUSIQUE -->
+    <div class="music-switch">
+      <button class="music-btn" id="musicBtn" onclick="toggleMusicDropdown()" title="Musique">🎵</button>
+      <div class="music-dropdown" id="musicDropdown">
+        <button class="music-option active" data-track="1" onclick="setMusic('1')">Barbe Noire</button>
+        <button class="music-option" data-track="2" onclick="setMusic('2')">Barbe Noire</button>
+        <button class="music-option" data-track="3" onclick="setMusic('3')">Barbe Noire</button>
+      </div>
+    </div>
   </div>
-</div>
   <div class="brand">SIMONE <span>PARIS</span></div>
   <div class="year">2027</div>
 </header>
-
 <main>
   <section class="hero" id="accueil">
     <img class="hero-photo" src="app2027.png" alt="Simone Paris">
@@ -1942,63 +1940,47 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// ==================== MUSIQUE DE NOËL ====================
-const xmasAudio = document.getElementById('xmasAudio');
+// ==================== MUSIQUE ====================
+const musicPlayer = document.getElementById('musicPlayer');
 const musicBtn = document.getElementById('musicBtn');
+
+let currentTrack = '1';
 let musicPlaying = false;
-let musicStarted = false;
 
-xmasAudio.volume = 0.35;
+musicPlayer.volume = 0.35;
+musicPlayer.src = 'Barbe.mp4';
 
-function updateMusicBtn() {
-  if (musicPlaying) {
+function toggleMusicDropdown() {
+  document.getElementById('musicDropdown').classList.toggle('open');
+  document.getElementById('langDropdown')?.classList.remove('open');
+}
+
+function setMusic(id) {
+  document.querySelectorAll('.music-option').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.track === id);
+  });
+
+  currentTrack = id;
+  musicPlayer.src = 'Barbe.mp4'; // toujours la même musique
+
+  musicPlayer.play().then(() => {
+    musicPlaying = true;
     musicBtn.textContent = '🔇';
     musicBtn.classList.add('playing');
-    musicBtn.title = 'Couper la musique';
-  } else {
-    musicBtn.textContent = '🎵';
-    musicBtn.classList.remove('playing');
-    musicBtn.title = 'Lancer la musique de Noël';
-  }
-}
-
-function toggleMusic() {
-  if (musicPlaying) {
-    xmasAudio.pause();
-    musicPlaying = false;
-  } else {
-    xmasAudio.play().then(() => {
-      musicPlaying = true;
-      musicStarted = true;
-    }).catch(() => {
-      showToast('Clique pour lancer la musique 🎄');
-    });
-  }
-  updateMusicBtn();
-}
-
-function tryAutoPlayMusic() {
-  xmasAudio.play().then(() => {
-    musicPlaying = true;
-    musicStarted = true;
-    updateMusicBtn();
   }).catch(() => {
-    // Autoplay bloqué → on attend le premier clic
-    const startOnInteraction = () => {
-      if (!musicStarted) {
-        xmasAudio.play().then(() => {
-          musicPlaying = true;
-          musicStarted = true;
-          updateMusicBtn();
-        }).catch(() => {});
-      }
-      document.removeEventListener('click', startOnInteraction);
-      document.removeEventListener('touchstart', startOnInteraction);
-    };
-    document.addEventListener('click', startOnInteraction, { once: true });
-    document.addEventListener('touchstart', startOnInteraction, { once: true });
+    showToast('Clique pour lancer la musique 🎄');
   });
+
+  document.getElementById('musicDropdown').classList.remove('open');
 }
+
+// Fermer le menu si on clique ailleurs
+document.addEventListener('click', (e) => {
+  const musicSwitch = document.querySelector('.music-switch');
+  if (musicSwitch && !musicSwitch.contains(e.target)) {
+    document.getElementById('musicDropdown')?.classList.remove('open');
+  }
+});
 
 // ==================== DATE SELECTOR ====================
 let selectedDate = 'today';
