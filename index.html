@@ -73,12 +73,17 @@ header {
   box-shadow: 0 0 18px rgba(232, 201, 135, 0.12);
 }
 
-/* LANGUAGE SWITCHER */
-.lang-switch {
+/* LANGUAGE + MUSIC SWITCHER */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lang-switch, .music-switch {
   position: relative;
   z-index: 80;
 }
-.lang-btn {
+.lang-btn, .music-btn {
   width: 42px;
   height: 42px;
   border-radius: 12px;
@@ -90,9 +95,15 @@ header {
   font-size: 20px;
   box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
   transition: all 0.15s;
+  color: white;
 }
-.lang-btn:active { transform: scale(0.95); }
-.lang-dropdown {
+.lang-btn:active, .music-btn:active { transform: scale(0.95); }
+.music-btn.playing {
+  border-color: rgba(232, 201, 135, 0.6);
+  box-shadow: 0 0 18px rgba(232, 201, 135, 0.35);
+  color: var(--gold);
+}
+.lang-dropdown, .music-dropdown {
   display: none;
   position: absolute;
   top: 50px;
@@ -101,12 +112,12 @@ header {
   border: 1px solid rgba(168, 85, 247, 0.35);
   border-radius: 14px;
   overflow: hidden;
-  min-width: 150px;
+  min-width: 160px;
   box-shadow: 0 12px 30px rgba(0,0,0,0.5);
   z-index: 90;
 }
-.lang-dropdown.open { display: block; }
-.lang-option {
+.lang-dropdown.open, .music-dropdown.open { display: block; }
+.lang-option, .music-option {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -120,11 +131,12 @@ header {
   text-align: left;
   transition: background 0.15s;
 }
-.lang-option:hover, .lang-option.active {
+.lang-option:hover, .lang-option.active,
+.music-option:hover, .music-option.active {
   background: rgba(168, 85, 247, 0.25);
   color: white;
 }
-.lang-option.active { color: #e879f9; }
+.lang-option.active, .music-option.active { color: #e879f9; }
 
 .hero {
   margin: 18px 14px 32px;
@@ -455,7 +467,6 @@ header {
 }
 .contact p {
   color: var(--muted);
-
   font-size: 13.5px;
   margin-bottom: 20px;
 }
@@ -1295,15 +1306,31 @@ input:focus, textarea:focus {
 <div id="simone-snow"></div>
 <div id="toast"></div>
 
+<!-- AUDIO BACKGROUND (hidden) -->
+<audio id="bgMusic" loop playsinline preload="auto"></audio>
+
 <header>
-  <div class="lang-switch">
-    <button class="lang-btn" id="langBtn" onclick="toggleLangDropdown()">🇫🇷</button>
-    <div class="lang-dropdown" id="langDropdown">
-      <button class="lang-option active" data-lang="fr" onclick="setLanguage('fr')">🇫🇷 Français</button>
-      <button class="lang-option" data-lang="en" onclick="setLanguage('en')">🇬🇧 English</button>
-      <button class="lang-option" data-lang="de" onclick="setLanguage('de')">🇩🇪 Deutsch</button>
+  <div class="header-left">
+    <div class="lang-switch">
+      <button class="lang-btn" id="langBtn" onclick="toggleLangDropdown()">🇫🇷</button>
+      <div class="lang-dropdown" id="langDropdown">
+        <button class="lang-option active" data-lang="fr" onclick="setLanguage('fr')">🇫🇷 Français</button>
+        <button class="lang-option" data-lang="en" onclick="setLanguage('en')">🇬🇧 English</button>
+        <button class="lang-option" data-lang="de" onclick="setLanguage('de')">🇩🇪 Deutsch</button>
+      </div>
+    </div>
+
+    <div class="music-switch">
+      <button class="music-btn" id="musicBtn" onclick="toggleMusicDropdown()" title="Musique">🔊</button>
+      <div class="music-dropdown" id="musicDropdown">
+        <button class="music-option active" data-track="0" onclick="setMusic(0)">🎵 Barbe</button>
+        <button class="music-option" data-track="1" onclick="setMusic(1)">🎵 PNL</button>
+        <button class="music-option" data-track="2" onclick="setMusic(2)">🎵 PNL 2</button>
+        <button class="music-option" onclick="togglePlayPause()" id="playPauseBtn">⏸ Pause</button>
+      </div>
     </div>
   </div>
+
   <div class="brand">SIMONE <span>PARIS</span></div>
   <div class="year">2027</div>
 </header>
@@ -1572,7 +1599,7 @@ const PRODUCTS = [
     img:"m1.jpg",
     video:"avant.mov",
     stock:10,
-    badge: null,          // pas de badge
+    badge: null,
     variants:[
       {label:"10g",price:50},
       {label:"25g",price:100},
@@ -1586,7 +1613,7 @@ const PRODUCTS = [
     img:"mustang.jpg",
     video:"mumu.MP4",
     stock:4,
-    badge: "new",         // NOUVEAU
+    badge: "new",
     variants:[
       {label:"10g",price:60},
       {label:"25g",price:100},
@@ -1600,7 +1627,7 @@ const PRODUCTS = [
     img:"p1.jpg",
     video:"ppp.mov",
     stock:1,
-    badge: "low",         // STOCK LIMITÉ
+    badge: "low",
     variants:[{label:"4g",price:80}]
   },
   {
@@ -1627,6 +1654,113 @@ const PRODUCTS = [
     ]
   }
 ];
+
+// ==================== MUSIC ====================
+const MUSIC_TRACKS = [
+  { name: "Barbe", file: "Barbe.mp4" },
+  { name: "PNL",   file: "Pnl.mov" },
+  { name: "PNL 2", file: "Pnl.MP4" }
+];
+
+let currentTrackIndex = 0;
+let isMusicPlaying = false;
+let musicStarted = false;
+const bgMusic = document.getElementById('bgMusic');
+
+function updateMusicUI() {
+  const btn = document.getElementById('musicBtn');
+  const playPause = document.getElementById('playPauseBtn');
+  
+  if (isMusicPlaying) {
+    btn.textContent = '🔊';
+    btn.classList.add('playing');
+    if (playPause) playPause.textContent = '⏸ Pause';
+  } else {
+    btn.textContent = '🔇';
+    btn.classList.remove('playing');
+    if (playPause) playPause.textContent = '▶ Play';
+  }
+
+  document.querySelectorAll('.music-option[data-track]').forEach(opt => {
+    opt.classList.toggle('active', Number(opt.dataset.track) === currentTrackIndex);
+  });
+}
+
+function setMusic(index) {
+  if (index < 0 || index >= MUSIC_TRACKS.length) return;
+  currentTrackIndex = index;
+  const track = MUSIC_TRACKS[index];
+  
+  bgMusic.src = encodeURI(track.file);
+  bgMusic.load();
+  
+  bgMusic.play().then(() => {
+    isMusicPlaying = true;
+    musicStarted = true;
+    updateMusicUI();
+  }).catch(() => {
+    isMusicPlaying = false;
+    updateMusicUI();
+  });
+  
+  document.getElementById('musicDropdown').classList.remove('open');
+  showToast('🎵 ' + track.name);
+}
+
+function togglePlayPause() {
+  if (isMusicPlaying) {
+    bgMusic.pause();
+    isMusicPlaying = false;
+  } else {
+    if (!bgMusic.src) {
+      setMusic(currentTrackIndex);
+      return;
+    }
+    bgMusic.play().then(() => {
+      isMusicPlaying = true;
+      musicStarted = true;
+    }).catch(() => {});
+  }
+  updateMusicUI();
+  document.getElementById('musicDropdown').classList.remove('open');
+}
+
+function toggleMusicDropdown() {
+  document.getElementById('musicDropdown').classList.toggle('open');
+  document.getElementById('langDropdown').classList.remove('open');
+}
+
+// Auto-start music on load (try) + fallback on first user interaction
+function tryAutoPlayMusic() {
+  // Random track on launch
+  const randomIndex = Math.floor(Math.random() * MUSIC_TRACKS.length);
+  currentTrackIndex = randomIndex;
+  bgMusic.src = encodeURI(MUSIC_TRACKS[randomIndex].file);
+  bgMusic.volume = 0.7;
+  
+  bgMusic.play().then(() => {
+    isMusicPlaying = true;
+    musicStarted = true;
+    updateMusicUI();
+  }).catch(() => {
+    // Autoplay blocked → wait for first click/touch
+    isMusicPlaying = false;
+    updateMusicUI();
+    
+    const unlock = () => {
+      if (musicStarted) return;
+      bgMusic.play().then(() => {
+        isMusicPlaying = true;
+        musicStarted = true;
+        updateMusicUI();
+      }).catch(() => {});
+      document.removeEventListener('click', unlock);
+      document.removeEventListener('touchstart', unlock);
+    };
+    document.addEventListener('click', unlock, { once: true });
+    document.addEventListener('touchstart', unlock, { once: true });
+  });
+}
 
 // ==================== I18N ====================
 const translations = {
@@ -1914,12 +2048,17 @@ function applyTranslations() {
 
 function toggleLangDropdown() {
   document.getElementById('langDropdown').classList.toggle('open');
+  document.getElementById('musicDropdown').classList.remove('open');
 }
 
 document.addEventListener('click', (e) => {
   const switcher = document.querySelector('.lang-switch');
   if (switcher && !switcher.contains(e.target)) {
     document.getElementById('langDropdown').classList.remove('open');
+  }
+  const musicSwitcher = document.querySelector('.music-switch');
+  if (musicSwitcher && !musicSwitcher.contains(e.target)) {
+    document.getElementById('musicDropdown').classList.remove('open');
   }
   const dateWrap = document.querySelector('.date-selector-wrap');
   if (dateWrap && !dateWrap.contains(e.target)) {
@@ -2073,7 +2212,7 @@ function updateCartTotals(){
       shipEl.innerHTML = t('shipping_fee').replace('{fee}', ship);
     }
   } else if(selectedMode === 'livraison' && selectedExpress){
-    banneEl.style.display = 'block';
+    shipEl.style.display = 'block';
     shipEl.innerHTML = t('express_fee');
   } else {
     shipEl.style.display = 'none';
@@ -2162,7 +2301,6 @@ function render(){
     if(p.stock <= 0){ stockClass = 'out'; stockTxt = t('out_stock'); }
     else if(p.stock <= 3){ stockClass = 'low'; stockTxt = t('low_stock') + ' ' + p.stock; }
 
-    // Badge
     let badgeHtml = '';
     if(p.badge === 'new') {
       badgeHtml = `<div class="badge badge-new">NOUVEAU</div>`;
@@ -2417,7 +2555,7 @@ function logoutVIP(){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function showVipTab(tab, btn){
-  document.querySelectorAll('.vip-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.vip-tab').forEach(t => t.classList.remove('active');
   document.querySelectorAll('.vip-panel').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('vip-' + tab).classList.add('active');
@@ -2449,6 +2587,8 @@ setLanguage(currentLang);
 buildDateOptions();
 render();
 updateCartFloat();
+updateMusicUI();
+tryAutoPlayMusic();
 </script>
 </body>
 </html>
