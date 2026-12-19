@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#08060f">
-<title>SIMONE PARIS — 2027</title>
+<title>CBD SIMONE PARIS — 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1292,15 +1292,15 @@ input:focus, textarea:focus {
       </div>
     </div>
 
-    <!-- BOUTON MUSIQUE -->
-    <div class="music-switch">
-      <button class="music-btn" id="musicBtn" onclick="toggleMusicDropdown()" title="Musique">🎵</button>
-      <div class="music-dropdown" id="musicDropdown">
-        <button class="music-option active" data-track="1" onclick="setMusic('1')">Barbe Noire</button>
-        <button class="music-option" data-track="2" onclick="setMusic('2')">Barbe Noire</button>
-        <button class="music-option" data-track="3" onclick="setMusic('3')">Barbe Noire</button>
-      </div>
-    </div>
+<!-- BOUTON MUSIQUE -->
+<div class="music-switch">
+  <button class="music-btn" id="musicBtn" onclick="toggleMusicDropdown()" title="Musique">🎵</button>
+  <div class="music-dropdown" id="musicDropdown">
+    <button class="music-option active" data-track="barbe" onclick="setMusic('barbe')">🏴‍☠️ Barbe Noire</button>
+    <button class="music-option" data-track="noel1" onclick="setMusic('noel1')">🎄 Noël 1</button>
+    <button class="music-option" data-track="noel2" onclick="setMusic('noel2')">🎅 Noël 2</button>
+  </div>
+  </div>
   </div>
   <div class="brand">SIMONE <span>PARIS</span></div>
   <div class="year">2027</div>
@@ -1944,11 +1944,16 @@ document.addEventListener('click', (e) => {
 const musicPlayer = document.getElementById('musicPlayer');
 const musicBtn = document.getElementById('musicBtn');
 
-let currentTrack = '1';
+const MUSIC_TRACKS = {
+  barbe: 'Barbe.mp4',
+  noel1: 'noel1.mp3',   // ← remplace par ton vrai fichier Noël
+  noel2: 'noel2.mp3'    // ← remplace par ton vrai fichier Noël
+};
+
+let currentTrack = localStorage.getItem('simone_music') || 'barbe';
 let musicPlaying = false;
 
 musicPlayer.volume = 0.35;
-musicPlayer.src = 'Barbe.mp4';
 
 function toggleMusicDropdown() {
   document.getElementById('musicDropdown').classList.toggle('open');
@@ -1956,12 +1961,15 @@ function toggleMusicDropdown() {
 }
 
 function setMusic(id) {
+  // Met à jour le style actif
   document.querySelectorAll('.music-option').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.track === id);
   });
 
   currentTrack = id;
-  musicPlayer.src = 'Barbe.mp4'; // toujours la même musique
+  localStorage.setItem('simone_music', id);
+
+  musicPlayer.src = MUSIC_TRACKS[id] || MUSIC_TRACKS.barbe;
 
   musicPlayer.play().then(() => {
     musicPlaying = true;
@@ -1981,6 +1989,28 @@ document.addEventListener('click', (e) => {
     document.getElementById('musicDropdown')?.classList.remove('open');
   }
 });
+
+// Optionnel : clic sur le bouton 🎵 quand la musique joue → pause
+musicBtn.addEventListener('click', (e) => {
+  // Si le dropdown est déjà ouvert, on ne fait rien de plus
+  // (le toggle est géré par onclick)
+});
+
+// Pour pause/play simple si tu veux (optionnel)
+function togglePlayPause() {
+  if (musicPlaying) {
+    musicPlayer.pause();
+    musicPlaying = false;
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('playing');
+  } else {
+    musicPlayer.play().then(() => {
+      musicPlaying = true;
+      musicBtn.textContent = '🔇';
+      musicBtn.classList.add('playing');
+    });
+  }
+}
 
 // ==================== DATE SELECTOR ====================
 let selectedDate = 'today';
