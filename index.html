@@ -499,40 +499,6 @@ footer {
 }
 footer span { color: var(--gold); font-weight: 600; }
 
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 60;
-  display: flex;
-  justify-content: space-around;
-  padding: 11px 6px calc(13px + env(safe-area-inset-bottom));
-  background: rgba(10, 8, 18, 0.93);
-  border-top: 1px solid rgba(168, 85, 247, 0.2);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
-}
-.bottom-nav a {
-  color: #b0a0c4;
-  text-decoration: none;
-  text-align: center;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  padding: 4px 8px;
-  border-radius: 12px;
-  transition: color 0.15s;
-}
-.bottom-nav a span {
-  display: block;
-  font-size: 20px;
-  margin-bottom: 3px;
-  line-height: 1;
-}
-.bottom-nav a:active { color: var(--gold); }
-
 #cartFloat {
   position: fixed;
   bottom: 86px;
@@ -1306,7 +1272,7 @@ input:focus, textarea:focus {
 <div id="simone-snow"></div>
 <div id="toast"></div>
 
-<!-- AUDIO BACKGROUND (hidden) -->
+<!-- AUDIO BACKGROUND -->
 <audio id="bgMusic" loop playsinline preload="auto"></audio>
 
 <header>
@@ -1353,7 +1319,6 @@ input:focus, textarea:focus {
       <p data-i18n="selection_desc">Clique sur un produit pour voir les détails et la vidéo.</p>
     </div>
 
-    <!-- BANNIÈRE PROMO -->
     <div class="promo-banner">
       <div class="promo-icon">🔥</div>
       <div class="promo-text">
@@ -1505,7 +1470,6 @@ input:focus, textarea:focus {
     
     <div id="shippingLine" style="font-size:13px;color:#a78bfa;margin-bottom:12px;display:none;"></div>
 
-    <!-- MODE DE RÉCEPTION -->
     <div class="mode-title" data-i18n="reception_mode">MODE DE RÉCEPTION</div>
     <div class="mode-row">
       <button class="mode-btn active" id="modeLivraison" onclick="setMode('livraison')">
@@ -1523,7 +1487,6 @@ input:focus, textarea:focus {
     </div>
     <div class="discreet-badge" id="discreetBadge" data-i18n="discreet">🔒 Emballage discret & sécurisé</div>
 
-    <!-- TOURNÉE + DATE -->
     <div id="tourneeBlock">
       <div class="pay-title" data-i18n="choose_tour">🚚 CHOISIS TA TOURNÉE :</div>
       <div class="tournee-row">
@@ -1531,7 +1494,6 @@ input:focus, textarea:focus {
         <button id="tour18" class="tournee-btn active" onclick="setTournee('18H')">🕕 18H</button>
         <button id="tour23" class="tournee-btn" onclick="setTournee('23H')">🕚 23H</button>
         
-        <!-- BOUTON DATE (même taille) -->
         <div class="date-selector-wrap">
           <button class="tournee-btn" id="dateBtn" onclick="toggleDateDropdown()">
             <span id="dateBtnText">📅 Aujourd'hui</span>
@@ -1546,7 +1508,6 @@ input:focus, textarea:focus {
       </p>
     </div>
 
-    <!-- LIVRAISON EXPRESS -->
     <div id="expressBlock">
       <div class="express-option" id="expressOption" onclick="toggleExpress()">
         <div class="express-icon">
@@ -1657,9 +1618,9 @@ const PRODUCTS = [
 
 // ==================== MUSIC ====================
 const MUSIC_TRACKS = [
-  { name: "Barbe", file: "Barbe.mp4" },
-  { name: "PNL",   file: "Pakistan.mp4" },
-  { name: "PNL 2", file: "ParadisFiscaux.mp4" }
+  { name: "Sommet", file: "Barbe.mp4" },
+  { name: "Pakistan", file: "Pakistan.mp4" },
+  { name: "ParadisFiscaux", file: "ParadisFiscaux.mp4" }
 ];
 
 let currentTrackIndex = 0;
@@ -1730,9 +1691,7 @@ function toggleMusicDropdown() {
   document.getElementById('langDropdown').classList.remove('open');
 }
 
-// Auto-start music on load (try) + fallback on first user interaction
 function tryAutoPlayMusic() {
-  // Random track on launch
   const randomIndex = Math.floor(Math.random() * MUSIC_TRACKS.length);
   currentTrackIndex = randomIndex;
   bgMusic.src = encodeURI(MUSIC_TRACKS[randomIndex].file);
@@ -1743,7 +1702,6 @@ function tryAutoPlayMusic() {
     musicStarted = true;
     updateMusicUI();
   }).catch(() => {
-    // Autoplay blocked → wait for first click/touch
     isMusicPlaying = false;
     updateMusicUI();
     
@@ -1792,9 +1750,6 @@ const translations = {
     make_request: "✦ FAIRE UNE DEMANDE",
     leave_vip: "QUITTER L'ESPACE VIP",
     contact_desc: "Retrouvez notre actualité sur nos réseaux officiels.",
-    nav_home: "ACCUEIL",
-    nav_selection: "SÉLECTION",
-    nav_contact: "CONTACT",
     product: "PRODUIT",
     add_cart: "🛒 AJOUTER AU PANIER",
     order_now: "COMMANDER →",
@@ -1871,9 +1826,6 @@ const translations = {
     make_request: "✦ MAKE A REQUEST",
     leave_vip: "LEAVE VIP AREA",
     contact_desc: "Follow our news on our official networks.",
-    nav_home: "HOME",
-    nav_selection: "SELECTION",
-    nav_contact: "CONTACT",
     product: "PRODUCT",
     add_cart: "🛒 ADD TO CART",
     order_now: "ORDER →",
@@ -1950,9 +1902,6 @@ const translations = {
     make_request: "✦ ANFRAGE STELLEN",
     leave_vip: "VIP BEREICH VERLASSEN",
     contact_desc: "Folge unseren Neuigkeiten auf unseren offiziellen Netzwerken.",
-    nav_home: "START",
-    nav_selection: "AUSWAHL",
-    nav_contact: "KONTAKT",
     product: "PRODUKT",
     add_cart: "🛒 IN DEN WARENKORB",
     order_now: "BESTELLEN →",
@@ -2554,8 +2503,10 @@ function logoutVIP(){
   document.getElementById('vipContent').style.display = 'none';
   window.scrollTo({top:0, behavior:'smooth'});
 }
+
+// ===== CORRECTION ICI (parenthèse manquante) =====
 function showVipTab(tab, btn){
-  document.querySelectorAll('.vip-tab').forEach(t => t.classList.remove('active');
+  document.querySelectorAll('.vip-tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.vip-panel').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('vip-' + tab).classList.add('active');
