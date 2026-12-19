@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#08060f">
-<title>CBD SIMONE PARIS — 2027</title>
+<title>SIMONE PARIS — 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ header {
   box-shadow: 0 0 18px rgba(232, 201, 135, 0.12);
 }
 
-/* LANGUAGE + MUSIC SWITCHER */
+/* LANGUAGE + MUSIC */
 .header-left {
   display: flex;
   align-items: center;
@@ -1280,9 +1280,7 @@ input:focus, textarea:focus {
 
 <!-- AUDIO DE NOËL -->
 <audio id="xmasAudio" loop preload="auto">
-  <!-- Musique de Noël publique domaine (Jingle Bells - US Coast Guard) -->
   <source src="https://archive.org/download/JingleBells_381/JingleBells.mp3" type="audio/mpeg">
-  <!-- Fallback si besoin -->
   <source src="https://ia801605.us.archive.org/15/items/JingleBells_381/JingleBells.mp3" type="audio/mpeg">
 </audio>
 
@@ -1345,13 +1343,11 @@ input:focus, textarea:focus {
     </div>
     <h2 style="margin-bottom:6px;font-size:22px;" data-i18n="vip_welcome">Bienvenue dans le club privé</h2>
     <p style="color:#b6a9c5;font-size:14px;margin-bottom:16px;" data-i18n="vip_space">Votre espace exclusif vous attend</p>
-
     <nav class="vip-tabs">
       <button class="vip-tab active" onclick="showVipTab('home',this)" data-i18n="tab_home">Accueil</button>
       <button class="vip-tab" onclick="showVipTab('offers',this)" data-i18n="tab_offers">Offres</button>
       <button class="vip-tab" onclick="showVipTab('menu',this)" data-i18n="tab_menu">Menu VIP</button>
     </nav>
-
     <div id="vip-home" class="vip-panel active">
       <div class="vip-banner">
         <span style="color:#c4b5fd;font-size:13px;letter-spacing:2px;">SIMONE PARIS</span>
@@ -1360,7 +1356,6 @@ input:focus, textarea:focus {
       </div>
       <p style="color:#b6a9c5;font-size:14.5px;" data-i18n="vip_find">Retrouvez ici vos offres et votre sélection exclusive.</p>
     </div>
-
     <div id="vip-offers" class="vip-panel">
       <h3 style="margin-bottom:14px;font-size:18px;" data-i18n="exclusive_offers">Offres exclusives</h3>
       <div class="vip-item">
@@ -1372,7 +1367,6 @@ input:focus, textarea:focus {
       </div>
       <a class="vip-telegram" href="https://t.me/simoneparis75" target="_blank" rel="noopener" data-i18n="private_contact">✦ CONTACT PRIVÉ</a>
     </div>
-
     <div id="vip-menu" class="vip-panel">
       <h3 style="margin-bottom:8px;font-size:18px;" data-i18n="menu_vip">♛ MENU VIP</h3>
       <p style="color:#b6a9c5;font-size:13.5px;margin-bottom:14px;" data-i18n="discover_exclusive">Découvrez notre sélection exclusive.</p>
@@ -1395,7 +1389,6 @@ input:focus, textarea:focus {
         <a class="vip-offer" href="https://t.me/simoneparis75" target="_blank" rel="noopener" data-i18n="make_request">✦ FAIRE UNE DEMANDE</a>
       </div>
     </div>
-
     <button onclick="logoutVIP()" style="width:100%;padding:14px;margin-top:24px;border:0;border-radius:13px;background:#251f35;color:white;font-weight:700;font-size:14px;" data-i18n="leave_vip">
       QUITTER L'ESPACE VIP
     </button>
@@ -1439,7 +1432,6 @@ input:focus, textarea:focus {
         <button class="btn-add" id="btnAddDetail" onclick="addFromDetail()" data-i18n="add_cart">🛒 AJOUTER AU PANIER</button>
         <button class="btn-buy" onclick="addFromDetail(); openCart(); closeProduct();" data-i18n="order_now">COMMANDER →</button>
       </div>
-
       <div class="similar-section" id="similarSection">
         <div class="similar-title" data-i18n="similar">✦ PRODUITS SIMILAIRES</div>
         <div class="similar-grid" id="similarProducts"></div>
@@ -1489,6 +1481,7 @@ input:focus, textarea:focus {
     <div class="colis-note" id="colisNote" data-i18n="colis_note">
       Le suivi d'envoi colis sera confirmé avec vous dans la conversation après validation.
     </div>
+
     <div class="discreet-badge" id="discreetBadge" data-i18n="discreet">🔒 Emballage discret & sécurisé</div>
 
     <!-- TOURNÉE + DATE -->
@@ -1499,7 +1492,7 @@ input:focus, textarea:focus {
         <button id="tour18" class="tournee-btn active" onclick="setTournee('18H')">🕕 18H</button>
         <button id="tour23" class="tournee-btn" onclick="setTournee('23H')">🕚 23H</button>
         
-        <!-- BOUTON DATE (même taille) -->
+        <!-- BOUTON DATE -->
         <div class="date-selector-wrap">
           <button class="tournee-btn" id="dateBtn" onclick="toggleDateDropdown()">
             <span id="dateBtnText">📅 Aujourd'hui</span>
@@ -1536,7 +1529,6 @@ input:focus, textarea:focus {
 
     <button class="commander" id="checkoutBtn" onclick="checkout()" data-i18n="send_telegram">🔵 ENVOYER MA COMMANDE SUR TELEGRAM →</button>
     <button class="commander" id="checkoutWhatsAppBtn" onclick="checkoutWhatsApp()" data-i18n="send_whatsapp">🟢 ENVOYER MA COMMANDE SUR WHATSAPP →</button>
-
     <button onclick="closeCart()" style="background:#251f35;color:#fff;border:0;padding:13px;border-radius:13px;width:100%;margin-top:12px;font-weight:600;" data-i18n="continue_shopping">Continuer mes achats</button>
     <button onclick="clearCart()" style="background:transparent;color:#ff6b6b;border:1px solid rgba(255,107,107,0.5);padding:12px;border-radius:13px;width:100%;margin-top:8px;font-weight:600;" data-i18n="empty_cart">Vider le panier</button>
   </div>
@@ -1567,7 +1559,7 @@ const PRODUCTS = [
     img:"m1.jpg",
     video:"avant.mov",
     stock:10,
-    badge: null,          // pas de badge
+    badge: null,
     variants:[
       {label:"10g",price:50},
       {label:"25g",price:100},
@@ -1581,7 +1573,7 @@ const PRODUCTS = [
     img:"mustang.jpg",
     video:"mumu.MP4",
     stock:4,
-    badge: "new",         // NOUVEAU
+    badge: "new",
     variants:[
       {label:"10g",price:60},
       {label:"25g",price:100},
@@ -1595,7 +1587,7 @@ const PRODUCTS = [
     img:"hhus .png",
     video:"fresh .mov",
     stock:4,
-    badge: "low",         // NOUVEAU
+    badge: "low",
     variants:[
       {label:"2g",price:50},
     ]
@@ -1617,7 +1609,7 @@ const PRODUCTS = [
     img:"p1.jpg",
     video:"ppp.mov",
     stock:3,
-    badge: "low",         // STOCK LIMITÉ
+    badge: "low",
     variants:[{label:"4g",price:80}]
   },
   {
@@ -1944,6 +1936,64 @@ document.addEventListener('click', (e) => {
   }
 });
 
+// ==================== MUSIQUE DE NOËL ====================
+const xmasAudio = document.getElementById('xmasAudio');
+const musicBtn = document.getElementById('musicBtn');
+let musicPlaying = false;
+let musicStarted = false;
+
+xmasAudio.volume = 0.35;
+
+function updateMusicBtn() {
+  if (musicPlaying) {
+    musicBtn.textContent = '🔇';
+    musicBtn.classList.add('playing');
+    musicBtn.title = 'Couper la musique';
+  } else {
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('playing');
+    musicBtn.title = 'Lancer la musique de Noël';
+  }
+}
+
+function toggleMusic() {
+  if (musicPlaying) {
+    xmasAudio.pause();
+    musicPlaying = false;
+  } else {
+    xmasAudio.play().then(() => {
+      musicPlaying = true;
+      musicStarted = true;
+    }).catch(() => {
+      showToast('Clique pour lancer la musique 🎄');
+    });
+  }
+  updateMusicBtn();
+}
+
+function tryAutoPlayMusic() {
+  xmasAudio.play().then(() => {
+    musicPlaying = true;
+    musicStarted = true;
+    updateMusicBtn();
+  }).catch(() => {
+    // Autoplay bloqué → on attend le premier clic
+    const startOnInteraction = () => {
+      if (!musicStarted) {
+        xmasAudio.play().then(() => {
+          musicPlaying = true;
+          musicStarted = true;
+          updateMusicBtn();
+        }).catch(() => {});
+      }
+      document.removeEventListener('click', startOnInteraction);
+      document.removeEventListener('touchstart', startOnInteraction);
+    };
+    document.addEventListener('click', startOnInteraction, { once: true });
+    document.addEventListener('touchstart', startOnInteraction, { once: true });
+  });
+}
+
 // ==================== DATE SELECTOR ====================
 let selectedDate = 'today';
 let selectedDateLabel = 'Aujourd\'hui';
@@ -2012,12 +2062,14 @@ const PROMO_CODES = {
 
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function mediaSrc(name){ return encodeURI(name || ''); }
+
 function showToast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 1800);
 }
+
 function save(){
   try { localStorage.setItem('simone_cart', JSON.stringify(cart)); } catch(e){}
   render();
@@ -2030,11 +2082,13 @@ function getSel(p){
   if(idx >= p.variants.length) idx = 0;
   return { idx, v: p.variants[idx] };
 }
+
 function selectVariant(pid, idx){
   selectedVariant[pid] = idx;
   render();
   if(currentProductId === pid) openProduct(pid);
 }
+
 function addToCart(id){
   const p = products.find(x => x.id === id);
   if(!p) return;
@@ -2046,6 +2100,7 @@ function addToCart(id){
   save();
   showToast('✅ ' + p.name + ' - ' + v.label);
 }
+
 function cartSubtotal(){ return cart.reduce((a,c) => a + c.price * c.qty, 0); }
 function cartCount(){ return cart.reduce((a,c) => a + c.qty, 0); }
 
@@ -2072,16 +2127,16 @@ function updateCartTotals(){
   const totalEl = document.getElementById('cartTotal');
   const shipEl = document.getElementById('shippingLine');
   if(!totalEl) return;
-
+  
   const sub = cartSubtotal();
   const disc = getDiscount();
   const ship = getShippingFee();
   const total = cartTotal();
-
+  
   let html = `${t('total')} ${total}€`;
   if(disc > 0) html = `${t('total')} <span style="text-decoration:line-through;opacity:0.6;font-size:15px;">${sub}€</span> ${total}€`;
   totalEl.innerHTML = html;
-
+  
   if(selectedMode === 'colis'){
     shipEl.style.display = 'block';
     if(ship === 0){
@@ -2090,7 +2145,7 @@ function updateCartTotals(){
       shipEl.innerHTML = t('shipping_fee').replace('{fee}', ship);
     }
   } else if(selectedMode === 'livraison' && selectedExpress){
-    banneEl.style.display = 'block';
+    shipEl.style.display = 'block';
     shipEl.innerHTML = t('express_fee');
   } else {
     shipEl.style.display = 'none';
@@ -2128,7 +2183,7 @@ function setMode(mode){
   const colisNote = document.getElementById('colisNote');
   const discreet = document.getElementById('discreetBadge');
   const cityInput = document.getElementById('clientCity');
-
+  
   if(mode === 'livraison'){
     livBtn.classList.add('active');
     livBtn.classList.remove('colis-active');
@@ -2142,7 +2197,6 @@ function setMode(mode){
     selectedExpress = false;
     const expressEl = document.getElementById('expressOption');
     if(expressEl) expressEl.classList.remove('active');
-
     livBtn.classList.remove('active');
     colBtn.classList.add('active', 'colis-active');
     tourneeBlock.style.display = 'none';
@@ -2166,20 +2220,20 @@ function render(){
   const box = document.getElementById('products');
   const empty = document.getElementById('empty');
   box.innerHTML = '';
+  
   if(products.length === 0){
     empty.style.display = 'block';
     return;
   }
   empty.style.display = 'none';
-
+  
   products.forEach(p => {
     const {idx, v} = getSel(p);
     let stockClass = 'ok';
     let stockTxt = t('in_stock');
     if(p.stock <= 0){ stockClass = 'out'; stockTxt = t('out_stock'); }
     else if(p.stock <= 3){ stockClass = 'low'; stockTxt = t('low_stock') + ' ' + p.stock; }
-
-    // Badge
+    
     let badgeHtml = '';
     if(p.badge === 'new') {
       badgeHtml = `<div class="badge badge-new">NOUVEAU</div>`;
@@ -2188,7 +2242,7 @@ function render(){
     } else if(p.badge === 'low' || (p.stock > 0 && p.stock <= 3)) {
       badgeHtml = `<div class="badge badge-low">STOCK LIMITÉ</div>`;
     }
-
+    
     box.innerHTML += `
       <div class="card" onclick="openProduct(${p.id})">
         ${badgeHtml}
@@ -2219,24 +2273,24 @@ function openProduct(id){
   let stockTxt = t('in_stock');
   if(p.stock <= 0){ stockClass = 'out'; stockTxt = t('out_stock_full'); }
   else if(p.stock <= 3){ stockClass = 'low'; stockTxt = t('low_stock') + ' ' + p.stock; }
-
+  
   document.getElementById('productMedia').innerHTML = 
     `<video src="${mediaSrc(p.video)}" muted playsinline controls preload="metadata" style="width:100%;max-height:350px;border-radius:18px;"></video>`;
-
+  
   document.getElementById('productName').textContent = p.name;
   document.getElementById('productBadge').textContent = v.label;
   document.getElementById('productDesc').textContent = p.desc;
   document.getElementById('productStock').className = 'product-stock ' + stockClass;
   document.getElementById('productStock').textContent = stockTxt;
   document.getElementById('productPrice').textContent = v.price + ' €';
-
+  
   document.getElementById('productVariants').innerHTML = p.variants.map((vv,i) => 
     `<button class="chip ${i===idx?'active':''}" onclick="selectVariant(${p.id},${i})">${esc(vv.label)} — ${vv.price}€</button>`
   ).join('');
-
+  
   const inCart = cart.filter(c => c.id === p.id).reduce((a,c) => a + c.qty, 0);
   document.getElementById('btnAddDetail').textContent = inCart ? `${t('already_cart')} (${inCart})` : t('add_cart');
-
+  
   const similar = products.filter(x => x.id !== p.id).slice(0, 2);
   const similarBox = document.getElementById('similarProducts');
   if(similar.length === 0){
@@ -2255,7 +2309,7 @@ function openProduct(id){
         </div>`;
     }).join('');
   }
-
+  
   document.getElementById('productModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -2283,6 +2337,7 @@ function updateCartFloat(){
   b.style.display = 'block';
   b.textContent = `🛒 ${t('my_cart').replace('🛒 ','')} (${cartCount()}) - ${cartTotal()}€ →`;
 }
+
 function openCart(){
   const box = document.getElementById('cartItems');
   if(cart.length === 0){
@@ -2306,15 +2361,26 @@ function openCart(){
   buildDateOptions();
   document.getElementById('cartModal').classList.add('open');
 }
+
 function closeCart(){ document.getElementById('cartModal').classList.remove('open'); }
+
 function changeQty(i,d){
   cart[i].qty += d;
   if(cart[i].qty <= 0) cart.splice(i,1);
   save();
   openCart();
 }
+
 function removeFromCart(i){ cart.splice(i,1); save(); openCart(); }
-function clearCart(){ cart = []; appliedPromo = null; document.getElementById('promoCode').value = ''; document.getElementById('promoFeedback').textContent = ''; save(); openCart(); }
+
+function clearCart(){ 
+  cart = []; 
+  appliedPromo = null; 
+  document.getElementById('promoCode').value = ''; 
+  document.getElementById('promoFeedback').textContent = ''; 
+  save(); 
+  openCart(); 
+}
 
 function setTournee(h){
   selectedTournee = h;
@@ -2339,17 +2405,17 @@ function buildCartMessage(){
   } else {
     modeLine = `📦 Mode : ENVOI COLIS\n🔒 Emballage discret\nℹ️ Le suivi sera confirmé dans la conversation après validation`;
   }
-
+  
   let promoLine = '';
   if(appliedPromo){
     promoLine = `\n🏷️ Code promo : ${appliedPromo.code} (−${appliedPromo.percent}%)`;
   }
-
+  
   const ship = getShippingFee();
   const shipLine = selectedMode === 'colis' 
     ? (ship > 0 ? `\n📦 Frais de port : ${ship}€` : `\n📦 Frais de port : OFFERTS`) 
     : (selectedExpress ? `\n⚡ Livraison express : +10€` : '');
-
+  
   return `🛒 COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
 }
 
@@ -2359,31 +2425,33 @@ function checkout(){
   const name = document.getElementById('clientName').value.trim();
   const city = document.getElementById('clientCity').value.trim();
   if(!name || !city){ alert(t('put_phone_address')); return; }
-
+  
   isSending = true;
   const btn = document.getElementById('checkoutBtn');
   btn.disabled = true; btn.textContent = '⏳ ...';
-
+  
   const msg = buildCartMessage();
   const oldId = orderId;
   const total = cartTotal();
   pendingMsg = msg;
-
+  
   cart = [];
   appliedPromo = null;
   document.getElementById('promoCode').value = '';
   document.getElementById('promoFeedback').textContent = '';
   save();
   closeCart();
+  
   orderId = 'SP-' + Math.floor(10000 + Math.random()*89999);
-
+  
   const modeTxt = selectedMode === 'livraison' 
     ? `Tournée ${selectedTournee} • ${selectedDateLabel}${selectedExpress ? ' + Express' : ''}` 
     : 'Envoi Colis';
+  
   document.getElementById('successText').innerHTML = 
     `Commande <b>${oldId}</b><br>Total : <b>${total}€</b><br>${modeTxt}<br><br>Clique sur le bouton pour ouvrir Telegram et envoyer ta commande.`;
   document.getElementById('successBox').style.display = 'flex';
-
+  
   btn.disabled = false;
   btn.textContent = t('send_telegram');
   isSending = false;
@@ -2410,10 +2478,12 @@ function openVIP(){
   document.getElementById('vipModal').classList.add('open');
   document.getElementById('vipCode').focus();
 }
+
 function closeVIP(){
   document.getElementById('vipModal').classList.remove('open');
   document.getElementById('loginError').textContent = '';
 }
+
 function checkVIP(){
   const code = document.getElementById('vipCode').value.trim();
   const err = document.getElementById('loginError');
@@ -2429,10 +2499,12 @@ function checkVIP(){
     document.getElementById('vipCode').value = '';
   }
 }
+
 function logoutVIP(){
   document.getElementById('vipContent').style.display = 'none';
   window.scrollTo({top:0, behavior:'smooth'});
 }
+
 function showVipTab(tab, btn){
   document.querySelectorAll('.vip-tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.vip-panel').forEach(p => p.classList.remove('active'));
@@ -2443,6 +2515,7 @@ function showVipTab(tab, btn){
 document.getElementById('vipCode').addEventListener('keydown', e => {
   if(e.key === 'Enter') checkVIP();
 });
+
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape') closeProduct();
 });
@@ -2466,6 +2539,11 @@ setLanguage(currentLang);
 buildDateOptions();
 render();
 updateCartFloat();
+
+// Lancer la musique de Noël
+window.addEventListener('load', () => {
+  setTimeout(tryAutoPlayMusic, 800);
+});
 </script>
 </body>
 </html>
