@@ -1294,9 +1294,15 @@ input:focus, textarea:focus {
         <button class="lang-option" data-lang="de" onclick="setLanguage('de')">🇩🇪 Deutsch</button>
       </div>
     </div>
-    <!-- BOUTON MUSIQUE -->
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Musique de Noël">🎵</button>
+<!-- BOUTON MUSIQUE -->
+<div class="music-switch">
+  <button class="music-btn" id="musicBtn" onclick="toggleMusicDropdown()">🎵</button>
+  <div class="music-dropdown" id="musicDropdown">
+    <button class="music-option active" data-track="barbe1" onclick="setMusic('barbe1')">🎅 Barbe Blanche</button>
+    <button class="music-option" data-track="barbe2" onclick="setMusic('barbe2')">🎄 Noël Classique</button>
+    <button class="music-option" data-track="barbe3" onclick="setMusic('barbe3')">✨ Ambiance 2027</button>
   </div>
+</div>
   <div class="brand">SIMONE <span>PARIS</span></div>
   <div class="year">2027</div>
 </header>
