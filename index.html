@@ -1278,7 +1278,7 @@ input:focus, textarea:focus {
     <div class="hero-content">
       <div class="hero-label" data-i18n="hero_label">✦ ÉDITION EXCLUSIVE ✦</div>
       <h1 data-i18n="hero_title">NEW YEAR<br><span>2027</span></h1>
-      <p data-i18n="hero_desc">Une nouvelle année, une nouvelle ambiance.<br>Bienvenue dans l'univers SIMONE PARIS.</p>
+      <p data-i18n="hero_desc">Une nouvelle année, une nouvelle ambiance</p>
       <a class="primary-btn" href="#boutique" data-i18n="hero_btn">DÉCOUVRIR L'UNIVERS →</a>
     </div>
   </section>
@@ -1581,7 +1581,7 @@ const PRODUCTS = [
   {
     id:3,
     name:"PINEAPPLE",
-    desc:"🍏 CALIWEED - Nouvelle arrivage",
+    desc:"🍏 CALIWEED - Variete  Us apple sour sweet gout très puissant en bouche 2 DERNIER POCHTON MOITIE EMIETTE",
     img:"p1.jpg",
     video:"ppp.mov",
     stock:1,
@@ -1591,7 +1591,7 @@ const PRODUCTS = [
   {
     id:4,
     name:"FROZEN",
-    desc:"🧊FRESH FROZEN - Hash ultra puissant",
+    desc:"🧊FRESH FROZEN - Hash ultra puissant Full Melt texture encore fraiche",
     img:"hhus .png",
     video:"fff.MOV",
     stock:2,
@@ -1615,7 +1615,7 @@ const PRODUCTS = [
   { 
     id:6,
     name:"AMNESIA",
-    desc:"🍀 Amnesia indoor - Qualité premium",
+    desc:"🍀 Amnesia indoor - Qualité premium gout citron frais et zestes d'agrumes",
     img:"a1.jpg",
     video:"amn.MP4",
     stock:2,
@@ -1731,256 +1731,6 @@ function tryAutoPlayMusic() {
   });
 }
 
-
-<style>
-/* ===== BOUTONS INFO ET PROMO ===== */
-.extra-buttons {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.extra-buttons button {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.25);
-  background: rgba(20,20,20,.85);
-  color: white;
-  font-size: 19px;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.extra-buttons button:hover {
-  background: #d6b36a;
-  color: black;
-  transform: scale(1.08);
-}
-
-/* ===== PAGES ===== */
-.custom-page {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: #090909;
-  color: white;
-  overflow-y: auto;
-  padding: 35px 20px;
-  box-sizing: border-box;
-}
-
-.custom-page.open {
-  display: block;
-}
-
-.page-container {
-  max-width: 850px;
-  margin: 35px auto;
-}
-
-.page-close {
-  position: fixed;
-  top: 20px;
-  right: 22px;
-  background: #222;
-  border: 1px solid #555;
-  color: white;
-  font-size: 22px;
-  border-radius: 50%;
-  width: 42px;
-  height: 42px;
-  cursor: pointer;
-}
-
-.page-title {
-  font-size: 34px;
-  letter-spacing: 5px;
-  margin-bottom: 12px;
-}
-
-.page-subtitle {
-  color: #d6b36a;
-  letter-spacing: 3px;
-  margin-bottom: 35px;
-}
-
-.info-card {
-  background: #171717;
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 18px;
-}
-
-.info-card h2 {
-  color: #d6b36a;
-  font-size: 17px;
-  letter-spacing: 2px;
-}
-
-.info-card p {
-  color: #ccc;
-  line-height: 1.8;
-  font-size: 14px;
-}
-
-/* ===== VIDEOS PROMO ===== */
-.promo-video-card {
-  background: #171717;
-  padding: 15px;
-  border-radius: 14px;
-  margin-bottom: 25px;
-  border: 1px solid #333;
-}
-
-.promo-video-card video {
-  display: block;
-  width: 100%;
-  max-height: 450px;
-  background: black;
-  border-radius: 9px;
-}
-
-.promo-video-card h2 {
-  color: #d6b36a;
-  font-size: 16px;
-  letter-spacing: 2px;
-}
-</style>
-
-<!-- ===== BOUTONS ===== -->
-<div class="extra-buttons">
-
-  <button type="button"
-    onclick="openCustomPage('infoPage')"
-    title="Informations">ℹ️</button>
-
-  <button type="button"
-    onclick="openCustomPage('promoPage')"
-    title="Promotions">🎁</button>
-
-</div>
-
-<!-- ===== PAGE INFO ===== -->
-<div id="infoPage" class="custom-page">
-
-  <button class="page-close"
-    onclick="closeCustomPages()">✕</button>
-
-  <div class="page-container">
-
-    <div class="page-title">INFORMATIONS</div>
-    <div class="page-subtitle">TOUT CE QU'IL FAUT SAVOIR</div>
-
-    <div class="info-card">
-      <h2>01 — BIENVENUE</h2>
-      <p>
-        Bienvenue sur notre plateforme.
-        Découvrez notre univers, nos activités
-        et tout ce que nous avons à vous proposer.
-      </p>
-    </div>
-
-    <div class="info-card">
-      <h2>02 — NOTRE HISTOIRE</h2>
-      <p>
-        Notre aventure repose sur la passion,
-        l'ambition et la volonté de proposer
-        une expérience unique.
-        Nous avançons avec des objectifs précis
-        et une vision tournée vers l'avenir.
-      </p>
-    </div>
-
-    <div class="info-card">
-      <h2>03 — NOS SERVICES</h2>
-      <p>
-        Retrouvez ici la présentation de nos services,
-        nos différentes prestations et nos nouveautés.
-      </p>
-    </div>
-
-    <div class="info-card">
-      <h2>04 — ACTUALITÉS</h2>
-      <p>
-        Retrouvez nos dernières annonces,
-        nos événements et nos nouveautés.
-      </p>
-    </div>
-
-    <div class="info-card">
-      <h2>05 — CONTACT</h2>
-      <p>
-        Pour toute question ou demande d'information,
-        retrouvez ici nos coordonnées et nos moyens
-        de contact.
-      </p>
-    </div>
-
-  </div>
-</div>
-
-<!-- ===== PAGE PROMO ===== -->
-<div id="promoPage" class="custom-page">
-
-  <button class="page-close"
-    onclick="closeCustomPages()">✕</button>
-
-  <div class="page-container">
-
-    <div class="page-title">PROMOTIONS</div>
-    <div class="page-subtitle">DÉCOUVREZ NOS CONTENUS</div>
-
-    <div class="promo-video-card">
-      <h2>🎬 VIDÉO PROMOTIONNELLE</h2>
-      <video controls playsinline preload="metadata">
-        <source src="promo.mp4" type="video/mp4">
-        Votre navigateur ne supporte pas cette vidéo.
-      </video>
-    </div>
-
-    <div class="promo-video-card">
-      <h2>🎥 NOTRE DEUXIÈME VIDÉO</h2>
-      <video controls playsinline preload="metadata">
-        <source src="ppr.MOV" type="video/quicktime">
-        Votre navigateur ne supporte pas cette vidéo.
-      </video>
-    </div>
-
-  </div>
-</div>
-
-<script>
-// ===== OUVRIR UNE PAGE =====
-function openCustomPage(pageId) {
-
-  closeCustomPages();
-
-  document.getElementById('musicDropdown')
-    ?.classList.remove('open');
-
-  document.getElementById('langDropdown')
-    ?.classList.remove('open');
-
-  document.getElementById(pageId)
-    ?.classList.add('open');
-
-  document.body.style.overflow = 'hidden';
-}
-
-// ===== FERMER LES PAGES =====
-function closeCustomPages() {
-
-  document.querySelectorAll('.custom-page')
-    .forEach(page => page.classList.remove('open'));
-
-  document.querySelectorAll('.custom-page video')
-    .forEach(video => video.pause());
-
-  document.body.style.overflow = '';
-}
 // ==================== I18N ====================
 const translations = {
   fr: {
