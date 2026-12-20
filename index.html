@@ -73,17 +73,18 @@ header {
   box-shadow: 0 0 18px rgba(232, 201, 135, 0.12);
 }
 
-/* LANGUAGE + MUSIC SWITCHER */
+/* LANGUAGE + MUSIC + VIP + AVIS + INFO SWITCHER */
 .header-left {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
-.lang-switch, .music-switch {
+.lang-switch, .music-switch, .vip-switch, .avis-switch, .info-switch {
   position: relative;
   z-index: 80;
 }
-.lang-btn, .music-btn {
+.lang-btn, .music-btn, .vip-btn, .avis-btn, .info-btn {
   width: 42px;
   height: 42px;
   border-radius: 12px;
@@ -92,12 +93,12 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 18px;
   box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
   transition: all 0.15s;
   color: white;
 }
-.lang-btn:active, .music-btn:active { transform: scale(0.95); }
+.lang-btn:active, .music-btn:active, .vip-btn:active, .avis-btn:active, .info-btn:active { transform: scale(0.95); }
 .music-btn.playing {
   border-color: rgba(232, 201, 135, 0.6);
   box-shadow: 0 0 18px rgba(232, 201, 135, 0.35);
@@ -425,29 +426,6 @@ header {
 .voir-btn:active {
   opacity: 0.9;
   box-shadow: 0 2px 12px rgba(168, 85, 247, 0.25);
-}
-
-.vip-btn-wrap {
-  text-align: center;
-  margin: 40px 14px;
-}
-.vip-button {
-  background: linear-gradient(135deg, #a855f7, #6b21a8);
-  color: white;
-  border: 1px solid rgba(192, 132, 252, 0.5);
-  border-radius: 999px;
-  padding: 15px 30px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  font-size: 14px;
-  box-shadow: 
-    0 0 40px rgba(168, 85, 247, 0.4),
-    0 0 20px rgba(168, 85, 247, 0.25);
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-.vip-button:active {
-  transform: scale(0.97);
-  box-shadow: 0 0 25px rgba(168, 85, 247, 0.3);
 }
 
 .contact {
@@ -1018,7 +996,7 @@ input:focus, textarea:focus {
 }
 #checkoutWhatsAppBtn { background: #25D366; }
 
-.vip-login {
+.vip-login, .page-box {
   width: 100%;
   max-width: 360px;
   padding: 34px 26px;
@@ -1029,7 +1007,7 @@ input:focus, textarea:focus {
   position: relative;
   box-shadow: 0 0 50px rgba(232, 201, 135, 0.12);
 }
-.vip-login h2 {
+.vip-login h2, .page-box h2 {
   color: var(--gold);
   margin: 10px 0;
   font-size: 22px;
@@ -1037,7 +1015,7 @@ input:focus, textarea:focus {
   text-shadow: 0 0 20px rgba(232, 201, 135, 0.3);
 }
 .vip-login input { text-align: center; letter-spacing: 2px; }
-.vip-close {
+.vip-close, .page-close {
   position: absolute;
   right: 14px;
   top: 10px;
@@ -1052,6 +1030,37 @@ input:focus, textarea:focus {
   font-size: 13px;
   min-height: 20px;
   margin: 10px 0;
+}
+
+/* Contenu pages Avis / Info */
+.page-content {
+  text-align: left;
+  color: #c9b8e0;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+.page-content h3 {
+  color: var(--gold);
+  font-size: 15px;
+  margin: 16px 0 8px;
+}
+.review-item {
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.review-item .stars {
+  color: var(--gold);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.review-item .author {
+  font-size: 12px;
+  color: #9f91b5;
+  margin-top: 8px;
 }
 
 #vipContent {
@@ -1302,10 +1311,6 @@ input:focus, textarea:focus {
     <div id="empty" class="empty-note" style="display:none;" data-i18n="empty_products">Aucun produit disponible pour le moment.</div>
   </section>
 
-  <div class="vip-btn-wrap">
-    <button class="vip-button" onclick="openVIP()" data-i18n="vip_access">♛ ACCÈS VIP</button>
-  </div>
-
   <section id="vipContent">
     <div class="vip-header">
       <span>♛ VIP</span>
@@ -1401,10 +1406,24 @@ input:focus, textarea:focus {
         <button class="music-option" onclick="togglePlayPause()" id="playPauseBtn">⏸ Pause</button>
       </div>
     </div>
+
+    <!-- VIP -->
+    <div class="vip-switch">
+      <button class="vip-btn" onclick="openVIP()" title="Accès VIP">♛</button>
+    </div>
+
+    <!-- AVIS -->
+    <div class="avis-switch">
+      <button class="avis-btn" onclick="openAvis()" title="Avis">⭐</button>
+    </div>
+
+    <!-- INFO -->
+    <div class="info-switch">
+      <button class="info-btn" onclick="openInfo()" title="Infos">ℹ️</button>
+    </div>
   </div>
-
-
 </header>
+
 <footer>
   <span>SIMONE PARIS</span> © 2027<br><br>
   NEW YEAR EDITION ✦ PARIS<br>
@@ -1454,6 +1473,71 @@ input:focus, textarea:focus {
       DÉVERROUILLER
     </button>
     <p id="loginError"></p>
+  </div>
+</div>
+
+<!-- AVIS Modal -->
+<div id="avisModal" class="modal">
+  <div class="page-box" style="max-width:400px;">
+    <button class="page-close" onclick="closeAvis()">×</button>
+    <div style="font-size:36px;color:var(--gold);">⭐</div>
+    <h2>Avis clients</h2>
+    <p style="color:#ccc;font-size:13px;margin-bottom:10px;">Simone Paris</p>
+    
+    <div class="page-content">
+      <!-- Tu peux modifier ces avis librement -->
+      <div class="review-item">
+        <div class="stars">★★★★★</div>
+        <p>Qualité au top, livraison rapide. Je recommande à 100% !</p>
+        <div class="author">— Thomas</div>
+      </div>
+      <div class="review-item">
+        <div class="stars">★★★★★</div>
+        <p>Le Mustang est exceptionnel. meilleur service a paris service au top.</p>
+        <div class="author">— Léa</div>
+      </div>
+      <div class="review-item">
+        <div class="stars">★★★★☆</div>
+        <p>Très bon produit, communication claire. Je reviendrai.</p>
+        <div class="author">— Kap</div>
+      </div>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:#9f91b5;">
+        avis ici.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- INFO Modal -->
+<div id="infoModal" class="modal">
+  <div class="page-box" style="max-width:400px;">
+    <button class="page-close" onclick="closeInfo()">×</button>
+    <div style="font-size:36px;color:var(--gold);">ℹ️</div>
+    <h2>Informations</h2>
+    <p style="color:#ccc;font-size:13px;margin-bottom:10px;">Livraison dans tout Paris 13h 23h Precommande obligatoire</p>
+    
+    <div class="page-content">
+      <!-- Tu peux modifier ce texte librement -->
+      <h3>À propos</h3>
+      <p>SIMONE PARIS — Édition New Year 2027.<br>
+      Sélection exclusive, qualité premium et service discret.</p>
+
+      <h3>Livraison</h3>
+      <p>• Livraison en main propre sur Paris<br>
+      • Envoi colis discret partout en France<br>
+      • Tournées : 13h / 18h / 23h</p>
+
+      <h3>Paiement</h3>
+      <p>Espèces à la livraison ou btc pour les colis nous ne fesont pas de bon de commande a vous de le faire.</p>
+
+      <h3>Contact</h3>
+      <p>Telegram : @simoneparis75<br>
+      WhatsApp & Instagram disponibles sur le site.</p>
+
+      <p style="margin-top:18px;font-size:12.5px;color:#9f91b5;text-align:center;">
+        DISPONIBLE A PARTIR DE 50e
+      </p>
+    </div>
   </div>
 </div>
 
@@ -2514,6 +2598,20 @@ function logoutVIP(){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
+// ===== AVIS & INFO =====
+function openAvis(){
+  document.getElementById('avisModal').classList.add('open');
+}
+function closeAvis(){
+  document.getElementById('avisModal').classList.remove('open');
+}
+function openInfo(){
+  document.getElementById('infoModal').classList.add('open');
+}
+function closeInfo(){
+  document.getElementById('infoModal').classList.remove('open');
+}
+
 // ===== CORRECTION ICI (parenthèse manquante) =====
 function showVipTab(tab, btn){
   document.querySelectorAll('.vip-tab').forEach(t => t.classList.remove('active'));
@@ -2526,7 +2624,12 @@ document.getElementById('vipCode').addEventListener('keydown', e => {
   if(e.key === 'Enter') checkVIP();
 });
 document.addEventListener('keydown', e => {
-  if(e.key === 'Escape') closeProduct();
+  if(e.key === 'Escape') {
+    closeProduct();
+    closeVIP();
+    closeAvis();
+    closeInfo();
+  }
 });
 
 (function(){
