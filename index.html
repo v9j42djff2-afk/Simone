@@ -28,11 +28,17 @@ html { scroll-behavior: smooth; }
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   color: var(--white);
-  background: #08060f;
+  background-color: #08060f;
   background-image: 
+    linear-gradient(rgba(8, 6, 15, 0.72), rgba(8, 6, 15, 0.82)),
     radial-gradient(ellipse 100% 70% at 50% -35%, rgba(168, 85, 247, 0.22), transparent 70%),
     radial-gradient(ellipse 50% 40% at 85% 15%, rgba(232, 201, 135, 0.07), transparent),
-    radial-gradient(ellipse 40% 30% at 15% 60%, rgba(168, 85, 247, 0.06), transparent);
+    radial-gradient(ellipse 40% 30% at 15% 60%, rgba(168, 85, 247, 0.06), transparent),
+    url('pli2.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   padding-bottom: 110px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -349,6 +355,33 @@ header {
 }
 .badge-low {
   background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+
+/* ===== NOUVEAUX BADGES CATÉGORIE ===== */
+.badge-cat {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+.badge-hash {
+  background: linear-gradient(135deg, #e8c987, #d4a84b);
+  color: #1a1208;
+}
+.badge-weed {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: #052e16;
+}
+.badge-pack {
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
   color: white;
 }
 
@@ -1485,7 +1518,6 @@ input:focus, textarea:focus {
     <p style="color:#ccc;font-size:13px;margin-bottom:10px;">Simone Paris</p>
     
     <div class="page-content">
-      <!-- Tu peux modifier ces avis librement -->
       <div class="review-item">
         <div class="stars">★★★★★</div>
         <p>Qualité au top, livraison rapide. Je recommande à 100% !</p>
@@ -1519,7 +1551,6 @@ input:focus, textarea:focus {
       Precommande obligatoire 2h a l'avance</p>
     
     <div class="page-content">
-      <!-- Tu peux modifier ce texte librement -->
       <h3>À propos</h3>
       <p>SIMONE PARIS — Édition New Year 2027.<br>
       Sélection exclusive, qualité premium et service discret.</p>
@@ -1639,6 +1670,7 @@ const PRODUCTS = [
   {
     id:1,
     name:"MOUSSEUX",
+    category: "HASH",
     desc:"🧽 Mousse maroco top qualité 10g 30€ a partir de 100g",
     img:"mp.jpg",
     video:"mns .MP4",
@@ -1653,6 +1685,7 @@ const PRODUCTS = [
   { 
     id:2,
     name:"MUSTANG",
+    category: "HASH",
     desc:"🧽Seulement 1kg dispo - Premuim mousseux sélection exclusif à la présentation soignée - Nouvelle arrivage",
     img:"mustang.jpg",
     video:"mumu.MP4",
@@ -1667,6 +1700,7 @@ const PRODUCTS = [
   {
     id:3,
     name:"PINEAPPLE",
+    category: "WEED",
     desc:"🍏 CALIWEED - Variete  Us apple sour sweet gout très puissant en bouche 2 DERNIER POCHTON MOITIE EMIETTE",
     img:"p1.jpg",
     video:"ppp.mov",
@@ -1677,6 +1711,7 @@ const PRODUCTS = [
   {
     id:4,
     name:"FROZEN",
+    category: "HASH",
     desc:"🧊FRESH FROZEN - Hash ultra puissant Full Melt texture encore fraiche",
     img:"hhus .png",
     video:"fff.MOV",
@@ -1687,6 +1722,7 @@ const PRODUCTS = [
   {
     id:5,
     name:"PACK",
+    category: "PACK",
     desc:"🎁 2 Pack top qualité",
     img:"Pp.png",
     video:"ppv.MOV",
@@ -1700,6 +1736,7 @@ const PRODUCTS = [
   { 
     id:6,
     name:"AMNESIA",
+    category: "WEED",
     desc:"🍀 Amnesia indoor - Qualité premium gout citron frais et zestes d'agrumes",
     img:"a1.jpg",
     video:"amn.MP4",
@@ -2355,9 +2392,20 @@ function render(){
       badgeHtml = `<div class="badge badge-low">STOCK LIMITÉ</div>`;
     }
 
+    // Bannière catégorie (HASH / WEED / PACK)
+    let catBadge = '';
+    if(p.category === 'HASH') {
+      catBadge = `<div class="badge-cat badge-hash">HASH</div>`;
+    } else if(p.category === 'WEED') {
+      catBadge = `<div class="badge-cat badge-weed">WEED</div>`;
+    } else if(p.category === 'PACK') {
+      catBadge = `<div class="badge-cat badge-pack">PACK</div>`;
+    }
+
     box.innerHTML += `
       <div class="card" onclick="openProduct(${p.id})">
         ${badgeHtml}
+        ${catBadge}
         <img src="${mediaSrc(p.img)}" alt="${esc(p.name)}" onerror="this.style.background='#1a1225'">
         <div class="card-body">
           <div class="stock ${stockClass}">${stockTxt}</div>
@@ -2614,7 +2662,6 @@ function closeInfo(){
   document.getElementById('infoModal').classList.remove('open');
 }
 
-// ===== CORRECTION ICI (parenthèse manquante) =====
 function showVipTab(tab, btn){
   document.querySelectorAll('.vip-tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.vip-panel').forEach(p => p.classList.remove('active'));
