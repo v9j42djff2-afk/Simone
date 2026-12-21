@@ -45,7 +45,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Amélioration fond sur mobile */
 @media (max-width: 900px) {
   body {
     background-attachment: scroll;
@@ -234,7 +233,7 @@ header {
 }
 .primary-btn:active { transform: scale(0.97); }
 
-/* ===== PROMO BANNER ===== */
+/* ===== PROMO BANNER + PHOTO 3D ===== */
 .promo-banner {
   margin: 0 14px 20px;
   padding: 13px 16px;
@@ -243,10 +242,32 @@ header {
   border: 1px solid rgba(168,85,247,0.4);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   box-shadow: 0 0 25px rgba(168,85,247,0.15);
 }
-.promo-banner .promo-icon { font-size: 22px; }
+
+.promo-banner .promo-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(168, 85, 247, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: perspective(500px) rotateY(-10deg) rotateX(5deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.promo-banner .promo-icon:hover {
+  transform: perspective(500px) rotateY(0deg) rotateX(0deg) scale(1.1);
+  box-shadow: 
+    0 14px 32px rgba(0, 0, 0, 0.65),
+    0 0 25px rgba(168, 85, 247, 0.55);
+}
+
 .promo-banner .promo-title {
   font-size: 14px;
   font-weight: 800;
@@ -1232,13 +1253,13 @@ input:focus, textarea:focus {
       <p data-i18n="selection_desc">Clique sur un produit pour voir les détails et la vidéo.</p>
     </div>
 
-<div class="promo-banner">
-  <img class="promo-icon" src="mustang.jpg" alt="Mustang">
-  <div class="promo-text">
-    <div class="promo-title">NOUVELLE ARRIVAGE — MUSTANG</div>
-    <div class="promo-sub">Disponible maintenant • Stock limité</div>
-  </div>
-</div>
+    <div class="promo-banner">
+      <img class="promo-icon" src="mustang.jpg" alt="Mustang">
+      <div class="promo-text">
+        <div class="promo-title">NOUVELLE ARRIVAGE — MUSTANG</div>
+        <div class="promo-sub">Disponible maintenant • Stock limité</div>
+      </div>
+    </div>
 
     <div class="products-grid" id="products"></div>
     <div id="empty" class="empty-note" style="display:none;" data-i18n="empty_products">Aucun produit disponible pour le moment.</div>
@@ -1532,7 +1553,7 @@ input:focus, textarea:focus {
       </div>
     </div>
 
-    <!-- CHAMP NUMÉRO SUPPRIMÉ -->
+    <!-- CHAMP TÉLÉPHONE SUPPRIMÉ -->
     <input id="clientCity" data-i18n-placeholder="address" placeholder="Adresse exacte + code postal">
     <input id="promoCode" data-i18n-placeholder="promo" placeholder="Code promo (optionnel)" style="text-transform:uppercase;" oninput="applyPromo()">
     <div id="promoFeedback" style="font-size:12.5px;margin:4px 0 7px;min-height:17px;"></div>
@@ -1646,7 +1667,6 @@ const PRODUCTS = [
   }
 ];
 
-// ==================== MUSIC ====================
 const MUSIC_TRACKS = [
   { name: "Sommet", file: "Barbe.mp4" },
   { name: "Pakistan", file: "Pakistan.mp4" },
@@ -1750,7 +1770,6 @@ function tryAutoPlayMusic() {
   });
 }
 
-// ==================== I18N ====================
 const translations = {
   fr: {
     hero_label: "✦ ÉDITION EXCLUSIVE ✦",
@@ -1761,7 +1780,6 @@ const translations = {
     selection_title: "Notre sélection",
     selection_desc: "Clique sur un produit pour voir les détails et la vidéo.",
     empty_products: "Aucun produit disponible pour le moment.",
-    vip_access: "♛ ACCÈS VIP",
     vip_member: "MEMBRE VIP",
     vip_welcome: "Bienvenue dans le club privé",
     vip_space: "Votre espace exclusif vous attend",
@@ -1830,13 +1848,12 @@ const translations = {
   en: {
     hero_label: "✦ EXCLUSIVE EDITION ✦",
     hero_title: "NEW YEAR<br><span>2027</span>",
-    hero_desc: "A new year, a new vibe.<br>Welcome to the SIMONE PARIS universe.",
+    hero_desc: "A new year, a new vibe.",
     hero_btn: "DISCOVER THE UNIVERSE →",
     collection: "COLLECTION",
     selection_title: "Our selection",
     selection_desc: "Click on a product to see details and video.",
     empty_products: "No products available at the moment.",
-    vip_access: "♛ VIP ACCESS",
     vip_member: "VIP MEMBER",
     vip_welcome: "Welcome to the private club",
     vip_space: "Your exclusive space awaits you",
@@ -1905,13 +1922,12 @@ const translations = {
   de: {
     hero_label: "✦ EXKLUSIVE EDITION ✦",
     hero_title: "NEW YEAR<br><span>2027</span>",
-    hero_desc: "Ein neues Jahr, eine neue Stimmung.<br>Willkommen im Universum von SIMONE PARIS.",
+    hero_desc: "Ein neues Jahr, eine neue Stimmung.",
     hero_btn: "UNIVERSUM ENTDECKEN →",
     collection: "KOLLEKTION",
     selection_title: "Unsere Auswahl",
     selection_desc: "Klicke auf ein Produkt, um Details und Video zu sehen.",
     empty_products: "Derzeit keine Produkte verfügbar.",
-    vip_access: "♛ VIP ZUGANG",
     vip_member: "VIP MITGLIED",
     vip_welcome: "Willkommen im privaten Club",
     vip_space: "Dein exklusiver Bereich erwartet dich",
@@ -2042,7 +2058,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// ==================== DATE SELECTOR ====================
 let selectedDate = 'today';
 let selectedDateLabel = 'Aujourd\'hui';
 
@@ -2088,7 +2103,6 @@ function selectDate(value, label) {
   buildDateOptions();
 }
 
-// ==================== APP LOGIC ====================
 let products = JSON.parse(JSON.stringify(PRODUCTS));
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('simone_cart') || '[]'); } catch(e){ cart = []; }
