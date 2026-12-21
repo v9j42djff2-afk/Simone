@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#08060f">
-<title>SIMONE PARIS — 2027</title>
+<title>CBD SIMONE PARIS — 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -31,10 +31,10 @@ body {
   color: var(--white);
   background-color: #08060f;
   background-image: 
-    linear-gradient(rgba(8, 6, 15, 0.78), rgba(8, 6, 15, 0.88)),
-    radial-gradient(ellipse 100% 70% at 50% -35%, rgba(168, 85, 247, 0.25), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 85% 15%, rgba(232, 201, 135, 0.08), transparent),
-    radial-gradient(ellipse 40% 30% at 15% 60%, rgba(168, 85, 247, 0.07), transparent),
+    linear-gradient(rgba(8, 6, 15, 0.72), rgba(8, 6, 15, 0.85)),
+    radial-gradient(ellipse 100% 70% at 50% -35%, rgba(168, 85, 247, 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 15%, rgba(232, 201, 135, 0.07), transparent),
+    radial-gradient(ellipse 40% 30% at 15% 60%, rgba(168, 85, 247, 0.06), transparent),
     url('mini.png');
   background-size: cover;
   background-position: center center;
@@ -43,6 +43,15 @@ body {
   padding-bottom: 110px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Amélioration fond sur mobile */
+@media (max-width: 900px) {
+  body {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center top;
+  }
 }
 
 button, a { -webkit-tap-highlight-color: transparent; cursor: pointer; }
@@ -270,7 +279,7 @@ header {
   line-height: 1.5;
 }
 
-/* ===== PRODUCT CARDS (AMÉLIORÉES) ===== */
+/* ===== PRODUCT CARDS ===== */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
@@ -295,7 +304,6 @@ header {
   background: #1a1225;
 }
 
-/* Badges */
 .badge {
   position: absolute;
   top: 9px;
@@ -318,7 +326,6 @@ header {
   color: white;
 }
 
-/* Catégorie (HASH / WEED / PACK) */
 .badge-cat {
   position: absolute;
   top: 9px;
@@ -1525,7 +1532,7 @@ input:focus, textarea:focus {
       </div>
     </div>
 
-    <input id="clientName" data-i18n-placeholder="phone" placeholder="Ton numéro de téléphone">
+    <!-- CHAMP NUMÉRO SUPPRIMÉ -->
     <input id="clientCity" data-i18n-placeholder="address" placeholder="Adresse exacte + code postal">
     <input id="promoCode" data-i18n-placeholder="promo" placeholder="Code promo (optionnel)" style="text-transform:uppercase;" oninput="applyPromo()">
     <div id="promoFeedback" style="font-size:12.5px;margin:4px 0 7px;min-height:17px;"></div>
@@ -1792,7 +1799,6 @@ const translations = {
     chosen_date: "Date :",
     express_title: "Livraison express",
     express_desc: "Priorité maximale, livré au plus vite (+10€)",
-    phone: "Ton numéro de téléphone",
     address: "Adresse exacte + code postal",
     promo: "Code promo (optionnel)",
     note: "Message pour Simone (optionnel)",
@@ -1816,7 +1822,7 @@ const translations = {
     express_fee: "⚡ Livraison express : <b>+10€</b>",
     code_applied: "✓ Code {code} appliqué (−{percent}%)",
     code_invalid: "Code invalide",
-    put_phone_address: "Mets ton numéro et ton adresse stp",
+    put_address: "Mets ton adresse stp",
     cart_empty: "Ton panier est vide",
     today: "Aujourd'hui",
     tomorrow: "Demain"
@@ -1868,7 +1874,6 @@ const translations = {
     chosen_date: "Date :",
     express_title: "Express delivery",
     express_desc: "Maximum priority, delivered ASAP (+€10)",
-    phone: "Your phone number",
     address: "Exact address + postal code",
     promo: "Promo code (optional)",
     note: "Message for Simone (optional)",
@@ -1892,7 +1897,7 @@ const translations = {
     express_fee: "⚡ Express delivery : <b>+€10</b>",
     code_applied: "✓ Code {code} applied (−{percent}%)",
     code_invalid: "Invalid code",
-    put_phone_address: "Please enter your number and address",
+    put_address: "Please enter your address",
     cart_empty: "Your cart is empty",
     today: "Today",
     tomorrow: "Tomorrow"
@@ -1944,7 +1949,6 @@ const translations = {
     chosen_date: "Datum :",
     express_title: "Express-Lieferung",
     express_desc: "Maximale Priorität, so schnell wie möglich (+10€)",
-    phone: "Deine Telefonnummer",
     address: "Genaue Adresse + Postleitzahl",
     promo: "Promo-Code (optional)",
     note: "Nachricht an Simone (optional)",
@@ -1968,7 +1972,7 @@ const translations = {
     express_fee: "⚡ Express-Lieferung : <b>+10€</b>",
     code_applied: "✓ Code {code} angewendet (−{percent}%)",
     code_invalid: "Ungültiger Code",
-    put_phone_address: "Bitte gib deine Nummer und Adresse ein",
+    put_address: "Bitte gib deine Adresse ein",
     cart_empty: "Dein Warenkorb ist leer",
     today: "Heute",
     tomorrow: "Morgen"
@@ -2426,7 +2430,6 @@ function setTournee(h){
 }
 
 function buildCartMessage(){
-  const n = document.getElementById('clientName').value.trim() || 'Non renseigné';
   const c = document.getElementById('clientCity').value.trim() || 'Non renseigné';
   const note = document.getElementById('clientNote').value.trim();
   const lines = cart.map(x => `• ${x.name} - ${x.variant} x${x.qty} = ${x.price*x.qty}€`).join('\n');
@@ -2451,15 +2454,14 @@ function buildCartMessage(){
     ? (ship > 0 ? `\n📦 Frais de port : ${ship}€` : `\n📦 Frais de port : OFFERTS`) 
     : (selectedExpress ? `\n⚡ Livraison express : +10€` : '');
 
-  return `🛒 COMMANDE SIMONE PARIS\n\n📞 Num : ${n}\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
+  return `🛒 COMMANDE SIMONE PARIS\n\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
 }
 
 function checkout(){
   if(isSending) return;
   if(cart.length === 0){ showToast(t('cart_empty')); return; }
-  const name = document.getElementById('clientName').value.trim();
   const city = document.getElementById('clientCity').value.trim();
-  if(!name || !city){ alert(t('put_phone_address')); return; }
+  if(!city){ alert(t('put_address')); return; }
 
   isSending = true;
   const btn = document.getElementById('checkoutBtn');
@@ -2501,9 +2503,8 @@ function closeSuccess(){
 
 function checkoutWhatsApp(){
   if(cart.length === 0){ showToast(t('cart_empty')); return; }
-  const name = document.getElementById('clientName').value.trim();
   const city = document.getElementById('clientCity').value.trim();
-  if(!name || !city){ alert(t('put_phone_address')); return; }
+  if(!city){ alert(t('put_address')); return; }
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildCartMessage())}`, '_blank');
 }
 
