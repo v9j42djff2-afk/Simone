@@ -924,6 +924,100 @@ footer span { color: var(--gold); font-weight: 600; }
   background: #e8c987;
 }
 
+/* ===== FREE GIFT PROGRESS ===== */
+.gift-progress {
+  margin: 14px 0 18px;
+  background: #1a1628;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 14px;
+  padding: 14px;
+}
+.gift-progress.unlocked {
+  background: linear-gradient(90deg, rgba(74,222,128,0.12), rgba(168,85,247,0.1));
+  border-color: rgba(74,222,128,0.45);
+}
+.gift-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+.gift-progress-bar {
+  height: 8px;
+  background: #0c0a14;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.gift-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #a855f7, #e879f9);
+  border-radius: 99px;
+  transition: width 0.45s ease;
+}
+.gift-progress-text {
+  font-size: 12.5px;
+  color: #9f91b5;
+  margin-top: 8px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ===== CART UPSELL ===== */
+.cart-upsell {
+  margin: 16px 0 8px;
+  padding: 14px;
+  background: linear-gradient(165deg, #1c1729, #14101f);
+  border: 1px solid rgba(232, 201, 135, 0.35);
+  border-radius: 16px;
+}
+.cart-upsell-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  margin-bottom: 11px;
+  text-align: center;
+}
+.upsell-item {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.upsell-item:first-of-type { border-top: none; padding-top: 0; }
+.upsell-item img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 11px;
+  background: #1a1225;
+  flex-shrink: 0;
+}
+.upsell-info { flex: 1; min-width: 0; }
+.upsell-info strong {
+  font-size: 13.5px;
+  display: block;
+  margin-bottom: 2px;
+}
+.upsell-info span {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+}
+.upsell-add {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a855f7, #d946ef);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+}
+
 input, textarea {
   width: 100%;
   padding: 13px;
@@ -1498,6 +1592,12 @@ input:focus, textarea:focus {
     <h2 data-i18n="my_cart">🛒 Mon panier</h2>
     <div id="cartItems"></div>
     
+    <!-- FREE GIFT PROGRESS -->
+    <div id="giftProgressBox"></div>
+
+    <!-- UPSELL INTELLIGENT -->
+    <div id="cartUpsellBox"></div>
+    
     <div style="margin:14px 0 5px;font-size:17px;font-weight:800;" id="cartTotal">TOTAL : 0€</div>
     
     <div id="shippingLine" style="font-size:13px;color:#a78bfa;margin-bottom:11px;display:none;"></div>
@@ -1553,7 +1653,6 @@ input:focus, textarea:focus {
       </div>
     </div>
 
-    <!-- CHAMP TÉLÉPHONE SUPPRIMÉ -->
     <input id="clientCity" data-i18n-placeholder="address" placeholder="Adresse exacte + code postal">
     <input id="promoCode" data-i18n-placeholder="promo" placeholder="Code promo (optionnel)" style="text-transform:uppercase;" oninput="applyPromo()">
     <div id="promoFeedback" style="font-size:12.5px;margin:4px 0 7px;min-height:17px;"></div>
@@ -1672,6 +1771,14 @@ const MUSIC_TRACKS = [
   { name: "Pakistan", file: "Pakistan.mp4" },
   { name: "ParadisFiscaux", file: "ParadisFiscaux.mp4" }
 ];
+
+/* ===== FREE GIFT CONFIG ===== */
+const FREE_GIFT = {
+  threshold: 100,
+  name: "FILTRÉ",
+  variant: "2g",
+  label: "2g de filtré offerts"
+};
 
 let currentTrackIndex = 0;
 let isMusicPlaying = false;
@@ -2161,6 +2268,10 @@ function addToCart(id){
 function cartSubtotal(){ return cart.reduce((a,c) => a + c.price * c.qty, 0); }
 function cartCount(){ return cart.reduce((a,c) => a + c.qty, 0); }
 
+function isGiftUnlocked(){
+  return cartSubtotal() >= FREE_GIFT.threshold;
+}
+
 function getShippingFee(){
   if(selectedMode === 'colis'){
     const sub = cartSubtotal();
@@ -2272,6 +2383,91 @@ function toggleExpress(){
   const el = document.getElementById('expressOption');
   if(el) el.classList.toggle('active', selectedExpress);
   updateCartTotals();
+}
+
+function renderGiftProgress(){
+  const box = document.getElementById('giftProgressBox');
+  if(!box) return;
+  
+  const sub = cartSubtotal();
+  if(sub <= 0){
+    box.innerHTML = '';
+    return;
+  }
+
+  if(isGiftUnlocked()){
+    box.innerHTML = `
+      <div class="gift-progress unlocked">
+        <div class="gift-progress-top">
+          <span style="font-weight:700;color:#4ade80;">🎁 Cadeau débloqué</span>
+          <span style="color:#4ade80;font-weight:700;">${FREE_GIFT.label}</span>
+        </div>
+        <div style="font-size:13px;color:#c9b8e0;text-align:center;margin-top:4px;">
+          ${FREE_GIFT.name} ${FREE_GIFT.variant} offert avec ta commande
+        </div>
+      </div>`;
+  } else {
+    const missing = Math.ceil(FREE_GIFT.threshold - sub);
+    const percent = Math.min(100, Math.round((sub / FREE_GIFT.threshold) * 100));
+    box.innerHTML = `
+      <div class="gift-progress">
+        <div class="gift-progress-top">
+          <span>🎁 ${FREE_GIFT.label}</span>
+          <span style="color:#e879f9;font-weight:700;">${missing}€ restants</span>
+        </div>
+        <div class="gift-progress-bar">
+          <div class="gift-progress-fill" style="width:${percent}%;"></div>
+        </div>
+        <div class="gift-progress-text">
+          Encore <b style="color:#fff">${missing}€</b> pour recevoir <b style="color:#e8c987">${FREE_GIFT.name} ${FREE_GIFT.variant}</b>
+        </div>
+      </div>`;
+  }
+}
+
+function renderCartUpsell(){
+  const box = document.getElementById('cartUpsellBox');
+  if(!box) return;
+
+  if(cart.length === 0){
+    box.innerHTML = '';
+    return;
+  }
+
+  // Produits pas encore dans le panier
+  const inCartIds = new Set(cart.map(c => c.id));
+  const suggestions = products
+    .filter(p => !inCartIds.has(p.id) && p.stock > 0)
+    .slice(0, 2);
+
+  if(suggestions.length === 0){
+    box.innerHTML = '';
+    return;
+  }
+
+  box.innerHTML = `
+    <div class="cart-upsell">
+      <div class="cart-upsell-title">✦ LES CLIENTS ONT AUSSI PRIS</div>
+      ${suggestions.map(p => {
+        const minPrice = Math.min(...p.variants.map(v => v.price));
+        const firstVariant = p.variants[0];
+        return `
+          <div class="upsell-item">
+            <img src="${mediaSrc(p.img)}" alt="${esc(p.name)}" onerror="this.style.background='#1a1225'">
+            <div class="upsell-info">
+              <strong>${esc(p.name)}</strong>
+              <span>à partir de ${minPrice}€</span>
+            </div>
+            <button class="upsell-add" onclick="quickAddUpsell(${p.id}, 0)">+ Ajouter</button>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function quickAddUpsell(productId, variantIndex){
+  selectedVariant[productId] = variantIndex;
+  addToCart(productId);
+  openCart(); // refresh
 }
 
 function render(){
@@ -2402,6 +2598,7 @@ function updateCartFloat(){
   b.style.display = 'block';
   b.textContent = `🛒 ${t('my_cart').replace('🛒 ','')} (${cartCount()}) - ${cartTotal()}€ →`;
 }
+
 function openCart(){
   const box = document.getElementById('cartItems');
   if(cart.length === 0){
@@ -2421,10 +2618,27 @@ function openCart(){
         <button class="qty-btn" style="background:#ff4444;margin-left:4px;" onclick="removeFromCart(${i})">✕</button>
       </div>`).join('');
   }
+
+  // Afficher le cadeau gratuit s'il est débloqué
+  if(isGiftUnlocked() && cart.length > 0){
+    box.innerHTML += `
+      <div class="cart-item" style="border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.06);border-radius:12px;padding:12px;margin-top:6px;">
+        <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#4ade80,#22c55e);display:flex;align-items:center;justify-content:center;font-size:22px;">🎁</div>
+        <div style="flex:1">
+          <b style="color:#4ade80;">${esc(FREE_GIFT.name)}</b><br>
+          <span style="color:#86efac;font-size:12.5px;">⚖️ ${esc(FREE_GIFT.variant)} • OFFERT</span><br>
+          <b style="color:#4ade80;">0€</b>
+        </div>
+      </div>`;
+  }
+
+  renderGiftProgress();
+  renderCartUpsell();
   updateCartTotals();
   buildDateOptions();
   document.getElementById('cartModal').classList.add('open');
 }
+
 function closeCart(){ document.getElementById('cartModal').classList.remove('open'); }
 function changeQty(i,d){
   cart[i].qty += d;
@@ -2468,7 +2682,12 @@ function buildCartMessage(){
     ? (ship > 0 ? `\n📦 Frais de port : ${ship}€` : `\n📦 Frais de port : OFFERTS`) 
     : (selectedExpress ? `\n⚡ Livraison express : +10€` : '');
 
-  return `🛒 COMMANDE SIMONE PARIS\n\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
+  let giftLine = '';
+  if(isGiftUnlocked()){
+    giftLine = `\n🎁 CADEAU OFFERT : ${FREE_GIFT.name} ${FREE_GIFT.variant}`;
+  }
+
+  return `🛒 COMMANDE SIMONE PARIS\n\n📍 Adresse : ${c}\n${modeLine}${promoLine}${shipLine}${giftLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir` + (note ? `\n📝 Note : ${note}` : '');
 }
 
 function checkout(){
@@ -2497,8 +2716,11 @@ function checkout(){
   const modeTxt = selectedMode === 'livraison' 
     ? `Tournée ${selectedTournee} • ${selectedDateLabel}${selectedExpress ? ' + Express' : ''}` 
     : 'Envoi Colis';
+  
+  let giftTxt = isGiftUnlocked() ? `<br>🎁 ${FREE_GIFT.label}` : '';
+  
   document.getElementById('successText').innerHTML = 
-    `Commande <b>${oldId}</b><br>Total : <b>${total}€</b><br>${modeTxt}<br><br>Clique sur le bouton pour ouvrir Telegram et envoyer ta commande.`;
+    `Commande <b>${oldId}</b><br>Total : <b>${total}€</b><br>${modeTxt}${giftTxt}<br><br>Clique sur le bouton pour ouvrir Telegram et envoyer ta commande.`;
   document.getElementById('successBox').style.display = 'flex';
 
   btn.disabled = false;
