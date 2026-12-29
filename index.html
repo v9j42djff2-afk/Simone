@@ -310,6 +310,8 @@ header {
   object-fit: cover;
   background: #1a1225;
 }
+
+/* ===== BADGES AMÉLIORÉS ===== */
 .badge {
   position: absolute;
   top: 9px;
@@ -317,20 +319,22 @@ header {
   z-index: 5;
   font-size: 10px;
   font-weight: 800;
-  padding: 4px 9px;
+  padding: 5px 10px;
   border-radius: 999px;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.45);
 }
 .badge-new {
   background: linear-gradient(135deg, #a855f7, #d946ef);
   color: white;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
 }
 .badge-low {
   background: linear-gradient(135deg, #f59e0b, #d97706);
   color: white;
 }
+
 .badge-cat {
   position: absolute;
   top: 9px;
@@ -338,24 +342,29 @@ header {
   z-index: 5;
   font-size: 10px;
   font-weight: 800;
-  padding: 4px 9px;
+  padding: 5px 11px;
   border-radius: 999px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.15);
 }
 .badge-hash {
-  background: linear-gradient(135deg, #e8c987, #d4a84b);
+  background: linear-gradient(135deg, #e8c987, #c9a14a);
   color: #1a1208;
+  box-shadow: 0 0 14px rgba(232, 201, 135, 0.45);
 }
 .badge-weed {
-  background: linear-gradient(135deg, #4ade80, #22c55e);
+  background: linear-gradient(135deg, #4ade80, #16a34a);
   color: #052e16;
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.4);
 }
 .badge-pack {
   background: linear-gradient(135deg, #a855f7, #7c3aed);
   color: white;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.5);
 }
+
 .card-body { padding: 13px; }
 .card h3 {
   font-size: 15px;
@@ -544,14 +553,33 @@ footer span { color: var(--gold); font-weight: 600; }
   letter-spacing: 1.5px;
   color: #c4b5fd;
 }
+
+/* ===== VIDÉO ENCADRÉE VIOLETTE ===== */
 .product-media-wrap {
   width: 100%;
   background: #0d0b14;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 12px 8px;
+  padding: 16px 16px 12px;
   min-height: 260px;
+}
+.product-media-wrap .video-frame {
+  width: 100%;
+  border-radius: 18px;
+  padding: 4px;
+  background: linear-gradient(135deg, #a855f7, #c026d3, #7c3aed, #a855f7);
+  background-size: 300% 300%;
+  box-shadow: 
+    0 0 0 1px rgba(168, 85, 247, 0.5),
+    0 0 30px rgba(168, 85, 247, 0.45),
+    0 12px 40px rgba(0,0,0,0.5);
+  animation: borderGlow 4s ease infinite;
+}
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 .product-media-wrap video {
   width: 100%;
@@ -559,7 +587,9 @@ footer span { color: var(--gold); font-weight: 600; }
   object-fit: contain;
   border-radius: 14px;
   background: #100e18;
+  display: block;
 }
+
 .product-info {
   padding: 18px 18px 40px;
   flex: 1;
@@ -855,6 +885,33 @@ footer span { color: var(--gold); font-weight: 600; }
   font-weight: 600;
 }
 .discreet-badge.show { display: block; }
+
+/* POINTS BOX */
+.points-box {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(232, 201, 135, 0.12));
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 12px 0 4px;
+  text-align: center;
+}
+.points-box .pts-title {
+  font-size: 12px;
+  color: #c4b5fd;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.points-box .pts-value {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--gold);
+  margin-top: 4px;
+}
+.points-box .pts-rule {
+  font-size: 11px;
+  color: #9f91b5;
+  margin-top: 3px;
+}
 
 input, textarea {
   width: 100%;
@@ -1465,6 +1522,10 @@ input:focus, textarea:focus {
       <h3>Paiement</h3>
       <p>Espèces à la livraison ou btc pour les colis nous ne fesont pas de bon de commande a vous de le faire.</p>
 
+      <h3>Points fidélité</h3>
+      <p>50€ = 10 points<br>
+      Les points sont indiqués sur chaque commande. Le reste se gère en message privé.</p>
+
       <h3>Contact</h3>
       <p>Telegram : @simoneparis75<br>
       WhatsApp & Instagram disponibles sur le site.</p>
@@ -1476,13 +1537,20 @@ input:focus, textarea:focus {
   </div>
 </div>
 
-<!-- Cart Modal SIMPLIFIÉ -->
+<!-- Cart Modal -->
 <div id="cartModal" class="modal">
   <div class="cart-box">
     <h2 data-i18n="my_cart">🛒 Mon panier</h2>
     <div id="cartItems"></div>
     
     <div style="margin:16px 0 8px;font-size:18px;font-weight:800;" id="cartTotal">TOTAL : 0€</div>
+
+    <!-- POINTS -->
+    <div class="points-box" id="pointsBox">
+      <div class="pts-title">🎯 POINTS FIDÉLITÉ</div>
+      <div class="pts-value" id="pointsValue">0 pts</div>
+      <div class="pts-rule">50€ = 10 points • Le reste se gère en PV</div>
+    </div>
 
     <div class="mode-title" data-i18n="reception_mode">MODE DE RÉCEPTION</div>
     <div class="mode-row">
@@ -2085,10 +2153,22 @@ function cartSubtotal(){ return cart.reduce((a,c) => a + c.price * c.qty, 0); }
 function cartCount(){ return cart.reduce((a,c) => a + c.qty, 0); }
 function cartTotal(){ return cartSubtotal(); }
 
+/* ===== POINTS SYSTEM : 50€ = 10 points ===== */
+function calcPoints(total) {
+  return Math.floor(total / 50) * 10;
+}
+
 function updateCartTotals(){
   const totalEl = document.getElementById('cartTotal');
   if(!totalEl) return;
-  totalEl.innerHTML = `${t('total')} ${cartTotal()}€`;
+  const total = cartTotal();
+  totalEl.innerHTML = `${t('total')} ${total}€`;
+
+  const pts = calcPoints(total);
+  const ptsValue = document.getElementById('pointsValue');
+  if (ptsValue) {
+    ptsValue.textContent = pts + ' pts';
+  }
 }
 
 function setMode(mode){
@@ -2181,8 +2261,11 @@ function openProduct(id){
   if(p.stock <= 0){ stockClass = 'out'; stockTxt = t('out_stock_full'); }
   else if(p.stock <= 3){ stockClass = 'low'; stockTxt = t('low_stock') + ' ' + p.stock; }
 
-  document.getElementById('productMedia').innerHTML = 
-    `<video src="${mediaSrc(p.video)}" muted playsinline controls preload="metadata" style="width:100%;max-height:360px;border-radius:14px;"></video>`;
+  // Vidéo dans une case violette
+  document.getElementById('productMedia').innerHTML = `
+    <div class="video-frame">
+      <video src="${mediaSrc(p.video)}" muted playsinline controls preload="metadata"></video>
+    </div>`;
 
   document.getElementById('productName').textContent = p.name;
   document.getElementById('productBadge').textContent = v.label;
@@ -2291,6 +2374,8 @@ function setTournee(h){
 function buildCartMessage(){
   const c = document.getElementById('clientCity').value.trim() || 'Non renseigné';
   const lines = cart.map(x => `• ${x.name} - ${x.variant} x${x.qty} = ${x.price*x.qty}€`).join('\n');
+  const total = cartTotal();
+  const points = calcPoints(total);
   
   let modeLine = '';
   if(selectedMode === 'livraison'){
@@ -2299,7 +2384,7 @@ function buildCartMessage(){
     modeLine = `📦 Mode : ENVOI COLIS\n🔒 Emballage discret`;
   }
 
-  return `🛒 COMMANDE SIMONE PARIS\n\n📍 Adresse : ${c}\n${modeLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${cartTotal()}€\n💵 Paiement : Espèces / à convenir`;
+  return `🛒 COMMANDE SIMONE PARIS\n\n📍 Adresse : ${c}\n${modeLine}\n\n📦 PRODUITS :\n${lines}\n\n💰 TOTAL : ${total}€\n🎯 POINTS FIDÉLITÉ : ${points} pts (50€ = 10 pts)\n💵 Paiement : Espèces / à convenir`;
 }
 
 function checkout(){
@@ -2315,6 +2400,7 @@ function checkout(){
   const msg = buildCartMessage();
   const oldId = orderId;
   const total = cartTotal();
+  const points = calcPoints(total);
   pendingMsg = msg;
 
   cart = [];
@@ -2327,7 +2413,7 @@ function checkout(){
     : 'Envoi Colis';
   
   document.getElementById('successText').innerHTML = 
-    `Commande <b>${oldId}</b><br>Total : <b>${total}€</b><br>${modeTxt}<br><br>Clique sur le bouton pour ouvrir Telegram et envoyer ta commande.`;
+    `Commande <b>${oldId}</b><br>Total : <b>${total}€</b><br>Points : <b>${points} pts</b><br>${modeTxt}<br><br>Clique sur le bouton pour ouvrir Telegram et envoyer ta commande.`;
   document.getElementById('successBox').style.display = 'flex';
 
   btn.disabled = false;
