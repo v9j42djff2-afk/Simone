@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#08060f">
-<title>SIMONE PARIS — 2027</title>
+<title>CBD SIMONE PARIS — 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -567,18 +567,111 @@ footer span { color: var(--gold); font-weight: 600; }
   color: #c4b5fd;
 }
 
-/* ===== VIDÉO ENCADRÉE VIOLETTE ===== */
+/* ===== VIDÉO + BANDELETTES ===== */
 .product-media-wrap {
   width: 100%;
   background: #0d0b14;
   display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 12px 8px 14px;
+  min-height: 280px;
+  gap: 0;
+}
+.video-sides {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  align-items: stretch;
+  gap: 6px;
+}
+.bandelette {
+  width: 52px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 10px;
+  padding: 10px 4px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1a1428 0%, #120e1c 100%);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  overflow: hidden;
+  position: relative;
+}
+.bandelette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      -25deg,
+      transparent,
+      transparent 8px,
+      rgba(168, 85, 247, 0.04) 8px,
+      rgba(168, 85, 247, 0.04) 16px
+    );
+  pointer-events: none;
+}
+.sticker {
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 16px 12px;
-  min-height: 260px;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  line-height: 1.15;
+  padding: 7px 5px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  transform: rotate(-6deg);
+  white-space: pre-line;
+  border: 1px solid rgba(255,255,255,0.15);
+  position: relative;
+  z-index: 1;
 }
+.sticker:nth-child(even) {
+  transform: rotate(5deg);
+}
+.sticker-hash {
+  background: linear-gradient(135deg, #e8c987, #c9a14a);
+  color: #1a1208;
+  box-shadow: 0 0 12px rgba(232, 201, 135, 0.35);
+}
+.sticker-weed {
+  background: linear-gradient(135deg, #4ade80, #16a34a);
+  color: #052e16;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.35);
+}
+.sticker-usa {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+}
+.sticker-maroc {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: white;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
+}
+.sticker-gold {
+  background: linear-gradient(135deg, #f5e0b0, #e8c987);
+  color: #1a1208;
+}
+.sticker-purple {
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: white;
+}
+.sticker-pink {
+  background: linear-gradient(135deg, #e879f9, #c026d3);
+  color: white;
+}
+
 .product-media-wrap .video-frame {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   border-radius: 18px;
   padding: 4px;
   background: linear-gradient(135deg, #a855f7, #c026d3, #7c3aed, #a855f7);
@@ -588,6 +681,9 @@ footer span { color: var(--gold); font-weight: 600; }
     0 0 30px rgba(168, 85, 247, 0.45),
     0 12px 40px rgba(0,0,0,0.5);
   animation: borderGlow 4s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 @keyframes borderGlow {
   0% { background-position: 0% 50%; }
@@ -1409,6 +1505,8 @@ input:focus, textarea:focus {
     border-color: rgba(168, 85, 247, 0.45);
     box-shadow: 0 14px 36px rgba(0,0,0,0.4), 0 0 22px rgba(168, 85, 247, 0.15);
   }
+  .bandelette { width: 64px; }
+  .sticker { font-size: 10px; padding: 8px 6px; }
 }
 </style>
 </head>
@@ -2450,6 +2548,69 @@ function render(){
   });
 }
 
+/* ===== BANDELETTES / STICKERS selon le produit ===== */
+function getBandelettes(p) {
+  const name = (p.name || '').toUpperCase();
+  const cat = (p.category || 'HASH').toUpperCase();
+
+  // Stickers de gauche
+  let left = [];
+  // Stickers de droite
+  let right = [];
+
+  if (cat === 'WEED' || name.includes('CALI') || name.includes('USA') || name.includes('AMERICA')) {
+    left = [
+      { text: 'WEED\nUSA 🇺🇸', cls: 'sticker-usa' },
+      { text: 'CALI\n🔥', cls: 'sticker-weed' },
+      { text: 'PREMIUM', cls: 'sticker-gold' }
+    ];
+    right = [
+      { text: 'TOP\nSHELF', cls: 'sticker-purple' },
+      { text: 'USA\nQUALITY', cls: 'sticker-usa' },
+      { text: '★ 2027', cls: 'sticker-pink' }
+    ];
+  } else if (name.includes('FROZEN') || name.includes('FRESH')) {
+    left = [
+      { text: 'FULL\nMELT', cls: 'sticker-hash' },
+      { text: '🧊\nFRESH', cls: 'sticker-usa' },
+      { text: 'HASH\nMAROC', cls: 'sticker-maroc' }
+    ];
+    right = [
+      { text: 'ULTRA\nPUISSANT', cls: 'sticker-purple' },
+      { text: 'FROZEN', cls: 'sticker-gold' },
+      { text: 'TOP\nQUALITY', cls: 'sticker-pink' }
+    ];
+  } else if (name.includes('GOLDEN') || name.includes('GELATO')) {
+    left = [
+      { text: 'GOLDEN\nMOUSSE', cls: 'sticker-gold' },
+      { text: 'GELATO\n41', cls: 'sticker-hash' },
+      { text: 'HASH\nMAROC', cls: 'sticker-maroc' }
+    ];
+    right = [
+      { text: 'CALI\nNOTES', cls: 'sticker-weed' },
+      { text: 'PREMIUM', cls: 'sticker-purple' },
+      { text: '★ NEW', cls: 'sticker-pink' }
+    ];
+  } else {
+    // Défaut HASH MAROC / MOUSSEUX / CALIMOUSSE
+    left = [
+      { text: 'HASH\nMAROC 🇲🇦', cls: 'sticker-maroc' },
+      { text: 'MOUSSEUX', cls: 'sticker-hash' },
+      { text: 'TOP\nQUALITÉ', cls: 'sticker-gold' }
+    ];
+    right = [
+      { text: 'CALI\nVIBES', cls: 'sticker-weed' },
+      { text: 'PREMIUM', cls: 'sticker-purple' },
+      { text: '★ 2027', cls: 'sticker-pink' }
+    ];
+  }
+
+  const leftHtml = left.map(s => `<div class="sticker ${s.cls}">${s.text}</div>`).join('');
+  const rightHtml = right.map(s => `<div class="sticker ${s.cls}">${s.text}</div>`).join('');
+
+  return { leftHtml, rightHtml };
+}
+
 function openProduct(id){
   const p = products.find(x => x.id === id);
   if(!p) return;
@@ -2461,9 +2622,19 @@ function openProduct(id){
   if(p.stock <= 0){ stockClass = 'out'; stockTxt = t('out_stock_full'); }
   else if(p.stock <= 3){ stockClass = 'low'; stockTxt = t('low_stock') + ' ' + p.stock; }
 
+  const { leftHtml, rightHtml } = getBandelettes(p);
+
   document.getElementById('productMedia').innerHTML = `
-    <div class="video-frame">
-      <video src="${mediaSrc(p.video)}" muted playsinline controls preload="metadata"></video>
+    <div class="video-sides">
+      <div class="bandelette left">
+        ${leftHtml}
+      </div>
+      <div class="video-frame">
+        <video src="${mediaSrc(p.video)}" muted playsinline controls preload="metadata"></video>
+      </div>
+      <div class="bandelette right">
+        ${rightHtml}
+      </div>
     </div>`;
 
   document.getElementById('productName').textContent = p.name;
@@ -2833,7 +3004,6 @@ function spinWheel() {
 function openGame(){
   document.getElementById('gameModal').classList.add('open');
   document.getElementById('gameResult').classList.remove('show');
-  // Reset wheel position slightly for better feel
   if (!isSpinning) {
     document.getElementById('fortuneWheel').style.transition = 'none';
     document.getElementById('fortuneWheel').style.transform = 'rotate(0deg)';
