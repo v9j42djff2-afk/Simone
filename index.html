@@ -77,12 +77,14 @@ header {
   flex-wrap: wrap;
 }
 
-.lang-switch, .music-switch, .vip-switch, .avis-switch, .info-switch {
+.lang-switch, .music-switch, .vip-switch, .avis-switch, .info-switch,
+.offer-switch, .game-switch {
   position: relative;
   z-index: 80;
 }
 
-.lang-btn, .music-btn, .vip-btn, .avis-btn, .info-btn {
+.lang-btn, .music-btn, .vip-btn, .avis-btn, .info-btn,
+.offer-btn, .game-btn {
   width: 42px;
   height: 42px;
   border-radius: 12px;
@@ -96,11 +98,22 @@ header {
   transition: all 0.15s;
   color: white;
 }
-.lang-btn:active, .music-btn:active, .vip-btn:active, .avis-btn:active, .info-btn:active { transform: scale(0.95); }
+.lang-btn:active, .music-btn:active, .vip-btn:active, .avis-btn:active, .info-btn:active,
+.offer-btn:active, .game-btn:active { transform: scale(0.95); }
+
 .music-btn.playing {
   border-color: rgba(232, 201, 135, 0.6);
   box-shadow: 0 0 18px rgba(232, 201, 135, 0.35);
   color: var(--gold);
+}
+
+.offer-btn {
+  border-color: rgba(232, 201, 135, 0.45);
+  box-shadow: 0 0 15px rgba(232, 201, 135, 0.25);
+}
+.game-btn {
+  border-color: rgba(74, 222, 128, 0.4);
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);
 }
 
 .lang-dropdown, .music-dropdown {
@@ -1252,6 +1265,131 @@ input:focus, textarea:focus {
   font-size: 14px;
 }
 
+/* ===== OFFRES & JEU ===== */
+.offer-item {
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.offer-item .offer-title {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.offer-item .offer-desc {
+  font-size: 13px;
+  color: #c9b8e0;
+  line-height: 1.45;
+}
+.offer-code {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: rgba(232, 201, 135, 0.15);
+  border: 1px dashed var(--gold);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.btn-claim {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #a855f7, #d946ef);
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* Wheel / Game */
+.wheel-container {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 20px auto;
+}
+.wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 6px solid var(--gold);
+  box-shadow: 0 0 30px rgba(232, 201, 135, 0.4);
+  background: conic-gradient(
+    #a855f7 0deg 60deg,
+    #e8c987 60deg 120deg,
+    #7c3aed 120deg 180deg,
+    #4ade80 180deg 240deg,
+    #e879f9 240deg 300deg,
+    #f59e0b 300deg 360deg
+  );
+  transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  position: relative;
+}
+.wheel-labels {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.wheel-label {
+  position: absolute;
+  width: 50%;
+  left: 50%;
+  top: 50%;
+  transform-origin: 0 0;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  text-align: center;
+  padding-left: 18px;
+}
+.wheel-pointer {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  z-index: 5;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+.btn-spin {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #4ade80, #16a34a);
+  color: #052e16;
+  font-weight: 800;
+  font-size: 16px;
+  margin-top: 10px;
+  box-shadow: 0 6px 20px rgba(74, 222, 128, 0.35);
+}
+.btn-spin:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.game-result {
+  margin-top: 16px;
+  padding: 14px;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #86efac;
+  display: none;
+}
+.game-result.show { display: block; }
+
 @media (min-width: 720px) {
   .hero, .section, #vipContent {
     max-width: 880px;
@@ -1416,6 +1554,15 @@ input:focus, textarea:focus {
     <div class="info-switch">
       <button class="info-btn" onclick="openInfo()" title="Infos">ℹ️</button>
     </div>
+
+    <!-- NOUVEAUX BOUTONS -->
+    <div class="offer-switch">
+      <button class="offer-btn" onclick="openOffers()" title="Offres Flash">🎁</button>
+    </div>
+
+    <div class="game-switch">
+      <button class="game-btn" onclick="openGame()" title="Roue de la Fortune">🎲</button>
+    </div>
   </div>
 </header>
 
@@ -1534,6 +1681,74 @@ input:focus, textarea:focus {
         DISPONIBLE A PARTIR DE 50e
       </p>
     </div>
+  </div>
+</div>
+
+<!-- ===== NOUVEAU : OFFRES FLASH ===== -->
+<div id="offersModal" class="modal">
+  <div class="page-box" style="max-width:400px;">
+    <button class="page-close" onclick="closeOffers()">×</button>
+    <div style="font-size:34px;color:var(--gold);">🎁</div>
+    <h2>Offres Flash</h2>
+    <p style="color:#ccc;font-size:13px;margin-bottom:16px;">Profite des promotions du moment</p>
+    
+    <div class="offer-item">
+      <div class="offer-title">🔥 -15% sur ta 1ère commande</div>
+      <div class="offer-desc">Valable uniquement pour les nouveaux clients. À mentionner en message.</div>
+      <div class="offer-code">BIENVENUE15</div>
+    </div>
+
+    <div class="offer-item">
+      <div class="offer-title">🎄 Cadeau dans chaque commande</div>
+      <div class="offer-desc">Feuilles + briquet offerts à partir de 50€. Plus tu commandes, plus le cadeau est gros.</div>
+    </div>
+
+    <div class="offer-item">
+      <div class="offer-title">💎 Pack Duo -10%</div>
+      <div class="offer-desc">Prends 2 produits différents et bénéficie de -10% sur le total. Dis-le en passant commande.</div>
+      <div class="offer-code">DUO10</div>
+    </div>
+
+    <div class="offer-item">
+      <div class="offer-title">⭐ Points fidélité doublés</div>
+      <div class="offer-desc">Jusqu’au 5 janvier : 50€ = 20 points au lieu de 10.</div>
+    </div>
+
+    <button class="btn-claim" onclick="closeOffers(); document.getElementById('boutique').scrollIntoView({behavior:'smooth'});">
+      Voir les produits →
+    </button>
+  </div>
+</div>
+
+<!-- ===== NOUVEAU : ROUE DE LA FORTUNE ===== -->
+<div id="gameModal" class="modal">
+  <div class="page-box" style="max-width:400px;">
+    <button class="page-close" onclick="closeGame()">×</button>
+    <div style="font-size:34px;color:var(--gold);">🎲</div>
+    <h2>Roue de la Fortune</h2>
+    <p style="color:#ccc;font-size:13px;margin-bottom:8px;">Tourne et gagne un code promo !</p>
+
+    <div class="wheel-container">
+      <div class="wheel-pointer">▼</div>
+      <div class="wheel" id="fortuneWheel">
+        <div class="wheel-labels">
+          <div class="wheel-label" style="transform: rotate(30deg);">-10%</div>
+          <div class="wheel-label" style="transform: rotate(90deg);">CADEAU</div>
+          <div class="wheel-label" style="transform: rotate(150deg);">-5%</div>
+          <div class="wheel-label" style="transform: rotate(210deg);">RIEN</div>
+          <div class="wheel-label" style="transform: rotate(270deg);">-15%</div>
+          <div class="wheel-label" style="transform: rotate(330deg);">POINTS x2</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-spin" id="spinBtn" onclick="spinWheel()">TOURNER LA ROUE</button>
+    
+    <div class="game-result" id="gameResult"></div>
+
+    <p style="font-size:12px;color:#9f91b5;margin-top:14px;">
+      1 tour par jour • Code à donner en message
+    </p>
   </div>
 </div>
 
@@ -2261,7 +2476,6 @@ function openProduct(id){
   if(p.stock <= 0){ stockClass = 'out'; stockTxt = t('out_stock_full'); }
   else if(p.stock <= 3){ stockClass = 'low'; stockTxt = t('low_stock') + ' ' + p.stock; }
 
-  // Vidéo dans une case violette
   document.getElementById('productMedia').innerHTML = `
     <div class="video-frame">
       <video src="${mediaSrc(p.video)}" muted playsinline controls preload="metadata"></video>
@@ -2565,6 +2779,88 @@ function showVipTab(tab, btn){
   document.getElementById('vip-' + tab).classList.add('active');
 }
 
+/* ===== NOUVEAUX : OFFRES & JEU ===== */
+function openOffers(){
+  document.getElementById('offersModal').classList.add('open');
+}
+function closeOffers(){
+  document.getElementById('offersModal').classList.remove('open');
+}
+
+const PRIZES = [
+  { label: "-10%", code: "ROUE10", msg: "Bravo ! Code -10% : ROUE10" },
+  { label: "CADEAU", code: "CADEAU", msg: "🎁 Cadeau surprise ! Mentionne CADEAU en commande" },
+  { label: "-5%", code: "ROUE5", msg: "Tu gagnes -5% : code ROUE5" },
+  { label: "RIEN", code: null, msg: "Dommage... Réessaie demain !" },
+  { label: "-15%", code: "ROUE15", msg: "🔥 Jackpot ! -15% avec le code ROUE15" },
+  { label: "POINTS x2", code: "POINTSX2", msg: "⭐ Points doublés ! Code POINTSX2" }
+];
+
+let isSpinning = false;
+
+function canSpinToday() {
+  const last = localStorage.getItem('simone_last_spin');
+  if (!last) return true;
+  const today = new Date().toDateString();
+  return last !== today;
+}
+
+function spinWheel() {
+  if (isSpinning) return;
+  
+  if (!canSpinToday()) {
+    showToast('Tu as déjà tourné aujourd\'hui !');
+    document.getElementById('gameResult').textContent = 'Reviens demain pour un nouveau tour 🎲';
+    document.getElementById('gameResult').classList.add('show');
+    return;
+  }
+
+  isSpinning = true;
+  const btn = document.getElementById('spinBtn');
+  btn.disabled = true;
+  btn.textContent = '🎰 ...';
+
+  const wheel = document.getElementById('fortuneWheel');
+  const prizeIndex = Math.floor(Math.random() * 6);
+  const extraSpins = 5 + Math.floor(Math.random() * 3);
+  const deg = extraSpins * 360 + (prizeIndex * 60) + 30;
+
+  wheel.style.transform = `rotate(${deg}deg)`;
+
+  setTimeout(() => {
+    const prize = PRIZES[prizeIndex];
+    const resultEl = document.getElementById('gameResult');
+    resultEl.textContent = prize.msg;
+    resultEl.classList.add('show');
+
+    localStorage.setItem('simone_last_spin', new Date().toDateString());
+    if (prize.code) {
+      localStorage.setItem('simone_won_code', prize.code);
+    }
+
+    isSpinning = false;
+    btn.disabled = false;
+    btn.textContent = 'TOURNER LA ROUE';
+    showToast(prize.msg);
+  }, 4200);
+}
+
+function openGame(){
+  document.getElementById('gameModal').classList.add('open');
+  document.getElementById('gameResult').classList.remove('show');
+  // Reset wheel position slightly for better feel
+  if (!isSpinning) {
+    document.getElementById('fortuneWheel').style.transition = 'none';
+    document.getElementById('fortuneWheel').style.transform = 'rotate(0deg)';
+    setTimeout(() => {
+      document.getElementById('fortuneWheel').style.transition = 'transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+    }, 50);
+  }
+}
+function closeGame(){
+  document.getElementById('gameModal').classList.remove('open');
+}
+
 document.getElementById('vipCode').addEventListener('keydown', e => {
   if(e.key === 'Enter') checkVIP();
 });
@@ -2574,6 +2870,8 @@ document.addEventListener('keydown', e => {
     closeVIP();
     closeAvis();
     closeInfo();
+    closeOffers();
+    closeGame();
   }
 });
 
