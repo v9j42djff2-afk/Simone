@@ -324,7 +324,7 @@ header {
   background: #1a1225;
 }
 
-/* ===== BADGES AMÉLIORÉS ===== */
+/* ===== BADGES ===== */
 .badge {
   position: absolute;
   top: 9px;
@@ -567,15 +567,15 @@ footer span { color: var(--gold); font-weight: 600; }
   color: #c4b5fd;
 }
 
-/* ===== VIDÉO + BANDELETTES ===== */
+/* ===== VIDÉO + BANDELETTES (style Caliclub) ===== */
 .product-media-wrap {
   width: 100%;
   background: #0d0b14;
   display: flex;
   align-items: stretch;
   justify-content: center;
-  padding: 12px 8px 14px;
-  min-height: 280px;
+  padding: 10px 6px 12px;
+  min-height: 340px;
   gap: 0;
 }
 .video-sides {
@@ -583,20 +583,20 @@ footer span { color: var(--gold); font-weight: 600; }
   width: 100%;
   max-width: 100%;
   align-items: stretch;
-  gap: 6px;
+  gap: 5px;
 }
 .bandelette {
-  width: 52px;
+  width: 58px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
-  gap: 10px;
-  padding: 10px 4px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #1a1428 0%, #120e1c 100%);
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  gap: 8px;
+  padding: 12px 3px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #1e1630 0%, #14101f 100%);
+  border: 1px solid rgba(168, 85, 247, 0.22);
   overflow: hidden;
   position: relative;
 }
@@ -604,99 +604,123 @@ footer span { color: var(--gold); font-weight: 600; }
   content: "";
   position: absolute;
   inset: 0;
-  background: 
-    repeating-linear-gradient(
-      -25deg,
-      transparent,
-      transparent 8px,
-      rgba(168, 85, 247, 0.04) 8px,
-      rgba(168, 85, 247, 0.04) 16px
-    );
+  background: repeating-linear-gradient(
+    -25deg,
+    transparent,
+    transparent 8px,
+    rgba(168, 85, 247, 0.035) 8px,
+    rgba(168, 85, 247, 0.035) 16px
+  );
   pointer-events: none;
 }
+
+/* Stickers plus propres, plus colorés, moins de noir */
 .sticker {
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 800;
-  letter-spacing: 0.3px;
-  line-height: 1.15;
-  padding: 7px 5px;
-  border-radius: 8px;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  padding: 8px 5px;
+  border-radius: 9px;
   text-transform: uppercase;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-  transform: rotate(-6deg);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  transform: rotate(-5deg);
   white-space: pre-line;
-  border: 1px solid rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.2);
   position: relative;
   z-index: 1;
+  min-height: 38px;
 }
 .sticker:nth-child(even) {
-  transform: rotate(5deg);
+  transform: rotate(4deg);
 }
-.sticker-hash {
-  background: linear-gradient(135deg, #e8c987, #c9a14a);
-  color: #1a1208;
-  box-shadow: 0 0 12px rgba(232, 201, 135, 0.35);
-}
-.sticker-weed {
-  background: linear-gradient(135deg, #4ade80, #16a34a);
-  color: #052e16;
-  box-shadow: 0 0 12px rgba(74, 222, 128, 0.35);
-}
-.sticker-usa {
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-  color: white;
-  box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
-}
-.sticker-maroc {
-  background: linear-gradient(135deg, #ef4444, #b91c1c);
-  color: white;
-  box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
-}
-.sticker-gold {
-  background: linear-gradient(135deg, #f5e0b0, #e8c987);
-  color: #1a1208;
-}
-.sticker-purple {
-  background: linear-gradient(135deg, #a855f7, #7c3aed);
-  color: white;
-}
-.sticker-pink {
-  background: linear-gradient(135deg, #e879f9, #c026d3);
-  color: white;
+.sticker:nth-child(3) {
+  transform: rotate(-3deg);
 }
 
+.sticker-hash {
+  background: linear-gradient(135deg, #f0d78c, #d4a84b);
+  color: #1a1208;
+  box-shadow: 0 0 14px rgba(232, 201, 135, 0.45);
+}
+.sticker-weed {
+  background: linear-gradient(135deg, #5eead4, #22c55e);
+  color: #052e16;
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.4);
+}
+.sticker-usa {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  color: white;
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
+}
+.sticker-maroc {
+  background: linear-gradient(135deg, #f87171, #dc2626);
+  color: white;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.4);
+}
+.sticker-gold {
+  background: linear-gradient(135deg, #fef3c7, #f59e0b);
+  color: #1a1208;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+.sticker-purple {
+  background: linear-gradient(135deg, #c084fc, #9333ea);
+  color: white;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.5);
+}
+.sticker-pink {
+  background: linear-gradient(135deg, #f0abfc, #d946ef);
+  color: white;
+  box-shadow: 0 0 14px rgba(232, 121, 249, 0.45);
+}
+
+/* Cadre vidéo style Caliclub */
 .product-media-wrap .video-frame {
   flex: 1;
   min-width: 0;
-  border-radius: 18px;
-  padding: 4px;
+  border-radius: 20px;
+  padding: 3px;
   background: linear-gradient(135deg, #a855f7, #c026d3, #7c3aed, #a855f7);
   background-size: 300% 300%;
   box-shadow: 
-    0 0 0 1px rgba(168, 85, 247, 0.5),
-    0 0 30px rgba(168, 85, 247, 0.45),
-    0 12px 40px rgba(0,0,0,0.5);
+    0 0 0 1px rgba(168, 85, 247, 0.55),
+    0 0 35px rgba(168, 85, 247, 0.5),
+    0 14px 45px rgba(0,0,0,0.55);
   animation: borderGlow 4s ease infinite;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 @keyframes borderGlow {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
+
 .product-media-wrap video {
   width: 100%;
-  max-height: 360px;
-  object-fit: contain;
-  border-radius: 14px;
+  height: 100%;
+  max-height: 420px;
+  min-height: 300px;
+  object-fit: cover;
+  border-radius: 17px;
   background: #100e18;
   display: block;
+  /* Empêche le plein écran / ouverture en grand */
+  -webkit-playsinline: true;
+}
+
+/* Bloque le bouton plein écran sur mobile */
+video::-webkit-media-controls-fullscreen-button {
+  display: none !important;
+}
+video::-webkit-media-controls-enclosure {
+  overflow: hidden;
 }
 
 .product-info {
@@ -1505,8 +1529,10 @@ input:focus, textarea:focus {
     border-color: rgba(168, 85, 247, 0.45);
     box-shadow: 0 14px 36px rgba(0,0,0,0.4), 0 0 22px rgba(168, 85, 247, 0.15);
   }
-  .bandelette { width: 64px; }
-  .sticker { font-size: 10px; padding: 8px 6px; }
+  .bandelette { width: 68px; }
+  .sticker { font-size: 10.5px; padding: 9px 6px; }
+  .product-media-wrap { min-height: 400px; }
+  .product-media-wrap video { max-height: 480px; min-height: 360px; }
 }
 </style>
 </head>
@@ -1653,7 +1679,6 @@ input:focus, textarea:focus {
       <button class="info-btn" onclick="openInfo()" title="Infos">ℹ️</button>
     </div>
 
-    <!-- NOUVEAUX BOUTONS -->
     <div class="offer-switch">
       <button class="offer-btn" onclick="openOffers()" title="Offres Flash">🎁</button>
     </div>
@@ -1782,7 +1807,7 @@ input:focus, textarea:focus {
   </div>
 </div>
 
-<!-- ===== NOUVEAU : OFFRES FLASH ===== -->
+<!-- ===== OFFRES FLASH ===== -->
 <div id="offersModal" class="modal">
   <div class="page-box" style="max-width:400px;">
     <button class="page-close" onclick="closeOffers()">×</button>
@@ -1818,7 +1843,7 @@ input:focus, textarea:focus {
   </div>
 </div>
 
-<!-- ===== NOUVEAU : ROUE DE LA FORTUNE ===== -->
+<!-- ===== ROUE DE LA FORTUNE ===== -->
 <div id="gameModal" class="modal">
   <div class="page-box" style="max-width:400px;">
     <button class="page-close" onclick="closeGame()">×</button>
@@ -1858,7 +1883,6 @@ input:focus, textarea:focus {
     
     <div style="margin:16px 0 8px;font-size:18px;font-weight:800;" id="cartTotal">TOTAL : 0€</div>
 
-    <!-- POINTS -->
     <div class="points-box" id="pointsBox">
       <div class="pts-title">🎯 POINTS FIDÉLITÉ</div>
       <div class="pts-value" id="pointsValue">0 pts</div>
@@ -2481,7 +2505,6 @@ function cartSubtotal(){ return cart.reduce((a,c) => a + c.price * c.qty, 0); }
 function cartCount(){ return cart.reduce((a,c) => a + c.qty, 0); }
 function cartTotal(){ return cartSubtotal(); }
 
-/* ===== POINTS SYSTEM : 50€ = 10 points ===== */
 function calcPoints(total) {
   return Math.floor(total / 50) * 10;
 }
@@ -2578,17 +2601,15 @@ function render(){
   });
 }
 
-/* ===== BANDELETTES / STICKERS selon le produit ===== */
+/* ===== BANDELETTES / STICKERS ===== */
 function getBandelettes(p) {
   const name = (p.name || '').toUpperCase();
   const cat = (p.category || 'HASH').toUpperCase();
 
-  // Stickers de gauche
   let left = [];
-  // Stickers de droite
   let right = [];
 
-  if (cat === 'WEED' || name.includes('CALI') || name.includes('USA') || name.includes('AMERICA')) {
+  if (cat === 'WEED' || name.includes('CALI') || name.includes('USA') || name.includes('AMERICA') || name.includes('AMNESIA')) {
     left = [
       { text: 'WEED\nUSA 🇺🇸', cls: 'sticker-usa' },
       { text: 'CALI\n🔥', cls: 'sticker-weed' },
@@ -2622,7 +2643,6 @@ function getBandelettes(p) {
       { text: '★ NEW', cls: 'sticker-pink' }
     ];
   } else {
-    // Défaut HASH MAROC / MOUSSEUX / CALIMOUSSE
     left = [
       { text: 'HASH\nMAROC 🇲🇦', cls: 'sticker-maroc' },
       { text: 'MOUSSEUX', cls: 'sticker-hash' },
@@ -2654,18 +2674,43 @@ function openProduct(id){
 
   const { leftHtml, rightHtml } = getBandelettes(p);
 
+  // Vidéo avec poster = photo du produit (s'affiche pendant le chargement)
+  // controlsList bloque le plein écran
   document.getElementById('productMedia').innerHTML = `
     <div class="video-sides">
       <div class="bandelette left">
         ${leftHtml}
       </div>
       <div class="video-frame">
-        <video src="${mediaSrc(p.video)}" muted playsinline controls preload="metadata"></video>
+        <video 
+          src="${mediaSrc(p.video)}" 
+          poster="${mediaSrc(p.img)}"
+          muted 
+          playsinline 
+          controls 
+          preload="metadata"
+          controlsList="nofullscreen noremoteplayback noplaybackrate"
+          disablePictureInPicture
+        ></video>
       </div>
       <div class="bandelette right">
         ${rightHtml}
       </div>
     </div>`;
+
+  // Empêche le double-clic / long-press qui ouvre en grand sur certains mobiles
+  const vid = document.querySelector('#productMedia video');
+  if (vid) {
+    vid.addEventListener('webkitbeginfullscreen', (e) => {
+      e.preventDefault();
+      vid.webkitExitFullscreen && vid.webkitExitFullscreen();
+    });
+    vid.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement === vid) {
+        document.exitFullscreen && document.exitFullscreen();
+      }
+    });
+  }
 
   document.getElementById('productName').textContent = p.name;
   document.getElementById('productBadge').textContent = v.label;
@@ -2965,7 +3010,7 @@ function showVipTab(tab, btn){
   document.getElementById('vip-' + tab).classList.add('active');
 }
 
-/* ===== NOUVEAUX : OFFRES & JEU ===== */
+/* ===== OFFRES & JEU ===== */
 function openOffers(){
   document.getElementById('offersModal').classList.add('open');
 }
